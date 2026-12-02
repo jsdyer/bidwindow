@@ -1,74 +1,56 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Exercise the tender search, worked guides, exports and no-script entry points."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json, os, shutil, tempfile, threading
 from pathlib import Path
-import shutil
-import tempfile
-import sys
-import threading
-from playwright.sync_api import sync_playwright
-
+from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from build import build
 
-
-class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
 
 def main():
-    screenshots = ROOT / "browser-checks"
-    screenshots.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as temporary:
-        shutil.copytree(ROOT / "dist", Path(temporary) / "example-tool")
-        example = Path(temporary) / "preset-fixture"
-        example.mkdir()
-        shutil.copytree(ROOT / "web", example / "web")
-        shutil.copytree(ROOT / "examples/common-pages", example / "common-pages")
-        for name in ("tool.json", "README.md"):
-            shutil.copyfile(ROOT / name, example / name)
-        build(example)
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
-        threading.Thread(target=server.serve_forever, daemon=True).start()
+    snap=json.loads((ROOT/"dist/data/notices.json").read_text())
+    records=snap["notices"]
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copytree(ROOT/"dist", Path(tmp)/"bidwindow")
+        http=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=tmp))
+        threading.Thread(target=http.serve_forever,daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 1000})
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").input_value() == "Halifax\nLangley\nHalifax\nVancouver"
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert "1 duplicate removed" in page.locator("#status").inner_text()
-                page.locator("#input").fill('<img src=x onerror="alert(1)">\n<img src=x onerror="alert(1)">')
-                assert page.locator("#output").input_value() == '<img src=x onerror="alert(1)">'
-                assert page.locator("img").count() == 0
-                page.locator("#clear").click()
-                assert page.locator("#output").input_value() == ""
-                assert "Paste one item per line" in page.locator("#status").inner_text()
-                page.locator("#sample").click()
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").bounding_box()["y"] < 844
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
-                page.goto(f"http://127.0.0.1:{server.server_port}/preset-fixture/dist/remove-duplicate-cities/")
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.locator("#input").fill("Surrey\nSurrey\nOttawa")
-                assert page.locator("#output").input_value() == "Surrey\nOttawa"
-                page.get_by_role("button", name="Restore example").click()
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                assert not errors, errors
+                browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
+                page=browser.new_page(viewport={"width":1280,"height":860})
+                errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+                url=f"http://127.0.0.1:{http.server_port}/bidwindow/"
+                page.goto(url);expect(page.locator("#count")).to_contain_text(f"{len(records):,} of {len(records):,}")
+                region=next(label for row in records for label in row["delivery"])
+                page.locator("#region").select_option(region)
+                total=sum(region in r["delivery"] for r in records)
+                expect(page.locator("#count")).to_contain_text(f"{total:,} of")
+                page.locator("#clear").click();page.locator("#query").fill(records[0]["ref"])
+                expect(page.locator("#results")).to_contain_text(records[0]["ref"])
+                with page.expect_download() as exported: page.locator("#export").click()
+                assert records[0]["ref"] in Path(exported.value.path()).read_text()
+                page.locator("#query").fill("*no-such-tender-000000*")
+                expect(page.locator("#count")).to_contain_text("No notices match");expect(page.locator("#export")).to_be_disabled()
+                page.get_by_role("link",name="Check closing dates and amendments").click()
+                expect(page.locator("h1")).to_contain_text("closing dates")
+                page.get_by_role("link",name="Open this dated seven-day filter").click()
+                expect(page.locator("#window")).to_have_value("7")
+                page.set_viewport_size({"width":320,"height":760})
+                page.locator("#clear").click();expect(page.locator("#results article").first).to_be_visible()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                out=ROOT/"browser-checks";out.mkdir(exist_ok=True)
+                page.screenshot(path=str(out/"mobile.png"))
+                page.set_viewport_size({"width":1280,"height":860});page.screenshot(path=str(out/"desktop.png"))
+                no=browser.new_context(java_script_enabled=False).new_page()
+                no.goto(url);expect(no.locator(".stamp")).to_contain_text(f"{len(records):,} distinct notice references")
+                no.get_by_role("link",name="Find tenders by delivery region").click()
+                expect(no.locator("main")).to_contain_text("Nova Scotia")
+                assert not errors,errors
                 browser.close()
-            print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")
         finally:
-            server.shutdown()
+            http.shutdown()
+    print("Passed tender search, CSV, dates, no-JavaScript guides and narrow mobile layout")
 
-
-if __name__ == "__main__":
-    main()
+if __name__=="__main__": main()

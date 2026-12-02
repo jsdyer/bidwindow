@@ -1,40 +1,22 @@
 <!doctype html>
-<html lang="en-CA">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}">
+<title>Find open federal tenders in Canada · CoolCode</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
+<body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to tender search</a>
+<header><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav><a href="#guides">Tender guides</a><a href="#sources">Sources</a></nav></header>
+<main id="main"><div class="lead"><p class="eyebrow">FEDERAL PROCUREMENT / CANADABUYS</p><h1>{{TITLE}}</h1><p class="intro">Find federal tenders for the work you do and the places you deliver.</p>{{COMMITMENTS}}</div>
+<section class="search" aria-labelledby="search-heading"><div class="search-head"><h2 id="search-heading">Search tender notices</h2><span>Daily open-notices file</span></div>
+<div class="fields"><label class="words">Keywords or reference<input id="query" type="search" placeholder="e.g. engineering, ferry or a solicitation number" maxlength="240"></label>
+<label>Delivery region<select id="region"><option value="">Any listed region</option></select></label>
+<label>Procurement category<select id="category"><option value="">All categories</option></select></label>
+<label>Closing window<select id="window"><option value="">All source-listed dates</option><option value="7">Next 7 calendar dates</option><option value="30">Next 30 calendar dates</option><option value="past">Before the selected date</option></select></label>
+<label>Count dates from<input type="date" id="asof"></label><label class="tick"><input id="amended" type="checkbox"> Has an amendment date</label>
+</div><div class="bar"><button id="clear" type="button">Reset filters</button><button id="export" type="button" disabled>Export matches as CSV</button></div>
+<p class="help">Date windows include the selected day and use the file’s fixed UTC−05:00 clock. Confirm the deadline and submission instructions on the buyer’s notice.</p></section>
+<section class="matches"><h2>Matching notices</h2><p id="count" role="status">Loading tender filters…</p><div id="results"></div><button id="more" type="button" hidden>Show more notices</button></section>
+<section class="source-sample" aria-labelledby="snapshot-heading"><h2 id="snapshot-heading">Inside the latest federal file</h2><!-- snapshot --></section>
+<section id="guides"><h2>Tender guides</h2><div class="guide-links"><a href="./delivery-regions/">Find tenders by delivery region <span>↗</span></a><a href="./closing-dates/">Check closing dates and amendments <span>↗</span></a></div></section>
+<!-- common-use-links -->
+<section id="sources" class="sources"><h2>What the file covers</h2><p>Public Services and Procurement Canada publishes a daily list of notices from federal organizations. Other levels of government also post on the CanadaBuys website. The open-notices file includes proposals, requests for information and standing arrangements. Some entries carry a closing date that has already passed.</p><p>A delivery region describes where the buyer needs the goods or services. A region of opportunity is a separate source field. Blank regions remain unspecified. The amendment date and number come from the current notice. A previous closing date appears only when two retained file editions show different dates on the same reference.</p>
+<p><a href="https://open.canada.ca/data/en/dataset/6abd20d4-7a1c-4b38-baa2-9525d0bb2fd2">CanadaBuys dataset and open CSV</a> · <a href="https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/soutien-support-eng.html">Coverage and publication schedule</a> · <a href="https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/achatscanada-canadabuys-dd.xml">Source field definitions (XML)</a> · <a href="./data/status.json">Snapshot details</a></p></section>
+<noscript><p>The search controls need JavaScript. The snapshot, dated examples and tender guides above are available without it.</p></noscript></main>
+<footer><a href="{{SOURCE_URL}}">Code and collection history</a>{{ISSUE_LINK}}</footer></body></html>

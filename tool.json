@@ -1,16 +1,32 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "bidwindow",
+  "title": "Bid Window",
+  "description": "Search federal tender notices by delivery region, category, reference and closing date. Check amendments and open the original opportunity.",
+  "category": "disclosures",
+  "tags": [
+    "tenders",
+    "procurement",
+    "CanadaBuys",
+    "small business"
+  ],
+  "icon": "calendar-days",
+  "url": "/bidwindow/",
+  "source": "https://github.com/jsdyer/bidwindow",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
-  }
+    "mode": "snapshot",
+    "detail": "CanadaBuys daily open federal tender notices, with source closing times, delivery regions and amendments.",
+    "cadence": "Daily"
+  },
+  "use_cases": [
+    {
+      "path": "delivery-regions/",
+      "title": "Find federal tenders by delivery region"
+    },
+    {
+      "path": "closing-dates/",
+      "title": "Check federal tender closing dates and amendments"
+    }
+  ]
 }
