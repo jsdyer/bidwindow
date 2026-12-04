@@ -31,6 +31,17 @@ class CanadaBuysTests(unittest.TestCase):
         changed = transform(data({"closed":"2027-02-07T10:00:00"}), MOD, CHECKED, x)
         self.assertEqual(changed["notices"][0]["previous_close"], "2027-01-01T10:00:00")
         self.assertEqual(transform(data({"closed":"2027-02-07T10:00:00"}), MOD, CHECKED, changed), changed)
+    def test_identical_recheck_does_not_redate_observed_deadline_changes(self):
+        old=transform(data({}),MOD,CHECKED)
+        payload=data({"closed":"2027-02-07T10:00:00"})
+        changed=transform(payload,MOD,CHECKED,old)
+        again=transform(payload,"Wed, 02 Dec 2026 11:20:00 GMT",datetime(2026,12,2,tzinfo=timezone.utc),changed)
+        self.assertNotEqual(again["checked_at"],changed["checked_at"])
+        self.assertNotEqual(again["source_modified_at"],changed["source_modified_at"])
+        for key in ["changes_observed_at","edition_modified_at","notices"]:
+            self.assertEqual(again[key],changed[key])
+        next_file=transform(data({}),"Thu, 03 Dec 2026 11:20:00 GMT",datetime(2026,12,3,tzinfo=timezone.utc),again)
+        self.assertEqual(next_file["previous_source_modified_at"],changed["edition_modified_at"])
     def test_fails_on_wrong_source_duplicate_or_missing_title(self):
         for body in [b"unrelated,col\n1,2", data(), data({"status":"Closed"}),data({},{}),data({"title":""})]:
             with self.assertRaises(ValueError):

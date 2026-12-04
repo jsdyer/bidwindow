@@ -1,7 +1,7 @@
 {
   "id": "bidwindow",
   "title": "Bid Window",
-  "description": "Search federal tender notices by delivery region, category, reference and closing date. Check amendments and open the original opportunity.",
+  "description": "Explore CanadaBuys notices by buyer, delivery region and type. Find recent postings, upcoming closing dates and deadlines that moved earlier or later.",
   "category": "disclosures",
   "tags": [
     "tenders",
@@ -16,7 +16,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "CanadaBuys daily open federal tender notices, with source closing times, delivery regions and amendments.",
+    "detail": "The daily CanadaBuys open file supplies notices and closing times. Matching references across the last two distinct files reveal deadline changes.",
     "cadence": "Daily"
   },
   "use_cases": [
@@ -27,6 +27,10 @@
     {
       "path": "closing-dates/",
       "title": "Check federal tender closing dates and amendments"
+    },
+    {
+      "path": "explore/",
+      "title": "Browse buyers, regions and changed tender deadlines"
     }
   ]
 }

@@ -5,6 +5,7 @@ from html import escape
 import json
 from urllib.parse import urlencode
 
+from discovery import browse
 from collect import DATASET, DICTIONARY, OFFSET
 
 
@@ -42,7 +43,8 @@ def write_evidence(stage, capture, tool):
                 f'<time datetime="{edition}">{edition.replace("T"," ").replace("Z"," UTC")}</time>. '
                 f'Last successful download {capture["checked_at"].replace("T"," ").replace("Z"," UTC")}.</p>')
     root = stage / "index.html"
-    root.write_text(root.read_text().replace("<!-- snapshot -->", evidence + "<p>First five closing dates on or after the file’s edition date:</p>" + examples(upcoming)))
+    home,explore=browse(capture,day)
+    root.write_text(root.read_text().replace("<!-- discovery -->",home).replace("<!-- snapshot -->", evidence + "<p>These are the first five notices closing on or after the file’s edition date.</p>" + examples(upcoming)))
     catalogue = link(DATASET, "CanadaBuys dataset and open CSV")
     dictionary = link(DICTIONARY, "CanadaBuys field definitions (XML)")
     allregions = sorted(counts, key=lambda k: (-counts[k], k))
@@ -52,24 +54,27 @@ def write_evidence(stage, capture, tool):
         "Each reference counts once within a region and can appear in several regional counts. The source’s Canada and National Capital Region labels have their own filters.</p>"
         f"<p>The five most frequent delivery labels in this edition are {common or 'none'}. "
         f"{unknown:,} notices omit the delivery region. You can select “Delivery region unspecified” to find them.</p>"
-        f"<h2>Worked search: Nova Scotia</h2><p>{len(region_rows):,} of {len(notices):,} references explicitly list Nova Scotia among their delivery regions. "
+        f"<h2>Try Nova Scotia</h2><p>{len(region_rows):,} of {len(notices):,} references explicitly list Nova Scotia among their delivery regions. "
         "This filter includes multi-region notices that name Nova Scotia. A notice labelled only Canada will appear under Canada.</p>"
         + link("../?region=Nova+Scotia", "Open the Nova Scotia delivery filter") + examples(region_rows)
         + "<p>Read the original notice for detailed delivery instructions, submission locations and supplier eligibility.</p>")
     deadline = (
         "<p>The open CSV stores closing times at a fixed UTC−05:00 year-round. "
         "The source dictionary gives a summer example: a file time of 13:00 on August 1 corresponds to 14:00 in Ottawa during daylight saving time. In January, 13:00 in the file is 13:00 in Ottawa.</p>"
-        f"<h2>Worked search: seven calendar dates</h2><p>Counting the file’s edition date of {start} as day one through {end}, "
+        f"<h2>Try seven calendar dates</h2><p>Counting the file’s edition date of {start} as day one through {end}, "
         f"{len(week):,} of the {len(notices):,} references have a closing date in the window. Of these, {amended:,} carry a published amendment date. "
         "This counts whole dates and can include notices whose closing hour has passed.</p>"
         + link("../?" + urlencode({"window": "7", "asof": start}), "Open this dated seven-day filter") + examples(week)
         + "<h2>Reading an amendment</h2><p>The amendment number and amendment date are separate fields. "
         "An amendment can change instructions, specifications or the deadline. Its presence alone does not identify which changed.</p>")
+    if changes:
+        deadline += link('../?change=moved#matches','Open notices with changed closing times')
     if capture["previous_source_modified_at"]:
         deadline += f"<p>Comparing this file with the distinct file dated {escape(capture['previous_source_modified_at'])}, {changes:,} matching references have a different supplied closing time.</p>"
     else:
         deadline += "<p>This is the first retained source file. A closing-time comparison becomes available after a different file is captured.</p>"
-    pages = {"delivery-regions/": ("Find federal tenders by delivery region", "Check explicit CanadaBuys delivery labels, multi-region notices and a worked Nova Scotia search.", definition),
+    pages = {"explore/": ("Explore CanadaBuys notices by buyer, region and deadline change", "Open real tender examples, compare earlier and later deadlines and browse notice counts by buyer, delivery region, category and request type.", explore),
+             "delivery-regions/": ("Find federal tenders by delivery region", "Check explicit CanadaBuys delivery labels, multi-region notices and a worked Nova Scotia search.", definition),
              "closing-dates/": ("Check federal tender closing dates and amendments", "Read CanadaBuys closing times in UTC−05:00 and reproduce a dated seven-day tender search.", deadline)}
     for path, (title, desc, body) in pages.items():
         folder = stage / path

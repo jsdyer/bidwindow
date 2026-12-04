@@ -19,3 +19,17 @@ test('amendment supplied, accents, identifiers, terms and CSV formula escaping',
  const row=r('003',{title:'=SUM(1)',sol:'A & B'});assert.match(exportCsv([row]),/"'=SUM\(1\)"/);
  assert.ok(noticeSearch(row).endsWith('A%20%26%20B'));
 });
+test('deadline changes require both times and distinguish earlier from later',()=>{
+ const sample=[r('a',{previous_close:'2026-07-01T14:00:00'}),r('b',{previous_close:'2026-06-30T14:00:00'}),r('c',{amended:'2026-06-30'}),r('d',{previous_close:'2026-07-01T13:00:00'})];
+ const pick=change=>selectNotices(sample,{change,asof:'2026-07-01'}).map(x=>x.ref);
+ assert.deepEqual(pick('moved'),['a','b']);
+ assert.deepEqual(pick('earlier'),['a']);
+ assert.deepEqual(pick('later'),['b']);
+});
+test('publication windows count backward and exact reference, buyer and type narrow results',()=>{
+ const sample=[r('12',{published:'2026-06-25'}),r('123',{published:'2026-07-01'}),r('4',{published:'2026-06-24'}),r('5',{published:'2026-07-02'})];
+ const pick=extra=>selectNotices(sample,{published:'7',asof:'2026-07-01',...extra}).map(x=>x.ref);
+ assert.deepEqual(pick({}),['12','123']);
+ assert.deepEqual(pick({ref:'12',buyer:'Transport',type:'Request for Proposal'}),['12']);
+ assert.deepEqual(pick({buyer:'Other'}),[]);
+});

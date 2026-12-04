@@ -1,9 +1,14 @@
-import {dateAtSourceOffset, selectNotices, noticeSearch, exportCsv} from './model.mjs';
+import {dateAtSourceOffset, selectNotices, noticeSearch, exportCsv, direction} from './model.mjs';
 const $ = id => document.getElementById(id);
-const inputs = ['query','region','category','window','asof','amended'];
+const inputs = ['query','region','category','window','asof','amended','change','published','buyer','type','ref'];
 let capture, matched = [], visible = 0;
 const el = (tag,text) => { const n = document.createElement(tag); n.textContent = text; return n; };
 function link(name,href) { const a = el('a',name); a.href = href; return a; }
+function resultsLink(filters) {
+  const params=new URLSearchParams();
+  for(const [key,value] of Object.entries(filters)) if(value) params.set(key,value===true?'1':value);
+  return './?'+params+'#matches';
+}
 function details(r) {
   const box = document.createElement('article');
   const meta = el('p', [r.categories.join(', '),r.type].filter(Boolean).join(' / ') || 'Category unspecified'); meta.className = 'meta';
@@ -19,7 +24,15 @@ function details(r) {
   const actions = el('p',''); actions.className='links';
   actions.append(link('Find on CanadaBuys',noticeSearch(r)));
   if (r.url) actions.append(link('Buyer’s notice ↗',r.url));
-  box.append(meta,title,buyer,dl,actions); return box;
+  actions.append(link('Link to this notice',resultsLink({ref:r.ref})));
+  if (r.buyer) actions.append(link('More from this buyer',resultsLink({buyer:r.buyer})));
+  box.append(meta,title,buyer);
+  if(direction(r)) {
+    const flag=el('p','Closing moved '+direction(r)+' since the previous file');
+    flag.className='flag';
+    box.append(flag);
+  }
+  box.append(dl,actions); return box;
 }
 function next() {
   const end = Math.min(matched.length,visible + 18);
@@ -31,8 +44,23 @@ function render() {
   const filters = Object.fromEntries(inputs.map(key=>[key,key==='amended' ? $(key).checked : $(key).value]));
   filters.asof ||= dateAtSourceOffset();
   matched = selectNotices(capture.notices,filters);
+  $('share').href=resultsLink(filters);
+  const active=[];
+  for(const key of inputs) {
+    if(!filters[key] || key==='asof') continue;
+    if(key==='amended') active.push('Has an amendment date');
+    else active.push($(key).selectedOptions?.[0]?.text || filters[key]);
+  }
+  if(filters.window || filters.published) active.push('Selected date '+filters.asof);
+  if(filters.change && capture.previous_source_modified_at) active.push('Comparing '+capture.previous_source_modified_at.slice(0,10)+' and '+capture.edition_modified_at.slice(0,10));
+  $('selection').textContent=active.join(' · ')||'All notices in the saved file';
   visible=0; $('results').replaceChildren(); next();
-  $('count').textContent = matched.length ? `${matched.length.toLocaleString()} of ${capture.notice_count.toLocaleString()} notices match. Earliest current closing dates appear first.` : 'No notices match. Try removing a filter or searching a shorter phrase.';
+  if(filters.ref && !capture.notices.some(r=>r.ref.toLowerCase()===filters.ref.trim().toLowerCase())) {
+    const p=el('p','This reference is absent from the latest open file. Notices can leave the file. ');
+    p.append(link('Search CanadaBuys for the reference',noticeSearch({ref:filters.ref.trim()})));
+    $('results').append(p);
+  }
+  $('count').textContent = matched.length ? `${matched.length.toLocaleString()} of ${capture.notice_count.toLocaleString()} notices match. Closing dates on or after the selected date appear first.` : 'No notices match. Try removing a filter or searching a shorter phrase.';
   $('export').disabled = !matched.length;
 }
 function reset() {
@@ -47,16 +75,23 @@ $('export').addEventListener('click',()=>{const a=document.createElement('a');a.
 try {
   const response=await fetch('./data/notices.json'); if (!response.ok) throw Error();
   capture=await response.json();
-  for (const [key,field] of [['region','delivery'],['category','categories']]) {
-    for(const name of [...new Set(capture.notices.flatMap(r=>r[field]))].sort((a,b)=>a.localeCompare(b))) $(key).add(new Option(name,name));
+  for (const [key,field] of [['region','delivery'],['category','categories'],['buyer','buyer'],['type','type']]) {
+    for(const name of [...new Set(capture.notices.flatMap(r=>r[field]).filter(Boolean))].sort((a,b)=>a.localeCompare(b))) $(key).add(new Option(name,name));
   }
   $('region').add(new Option('Delivery region unspecified','unspecified'));
   reset();
   const params=new URLSearchParams(location.search);
   for(const key of inputs) if(params.has(key)) {
     if(key==='amended') $(key).checked = params.get(key)==='1';
-    else if(key!=='asof' || /^\d{4}-\d{2}-\d{2}$/.test(params.get(key))) $(key).value=params.get(key);
+    else if(key!=='asof' || /^\d{4}-\d{2}-\d{2}$/.test(params.get(key))) {
+      const value=params.get(key);
+      if(['buyer','type','region','category'].includes(key) && ![...$(key).options].some(o=>o.value===value)) {
+        $(key).add(new Option(value+' (absent from this file)',value));
+      }
+      $(key).value=value;
+    }
   }
-  for(const key of inputs) $(key).addEventListener(key==='query'?'input':'change',render);
+  for(const key of inputs) $(key).addEventListener(['query','ref'].includes(key)?'input':'change',render);
   render();
+  if(location.hash==='#matches') $('matches').scrollIntoView();
 } catch { $('count').textContent='The interactive file could not load. Use the dated snapshot and CanadaBuys links below.'; }

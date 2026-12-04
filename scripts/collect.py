@@ -48,7 +48,9 @@ def transform(payload, modified, checked, previous=None):
         raise ValueError("Source modification time predates retained capture")
     digest = hashlib.sha256(payload).hexdigest()
     if previous and digest == previous["csv_sha256"]:
-        return dict(previous, checked_at=stamp(checked), source_modified_at=edition)
+        return dict(previous, checked_at=stamp(checked), source_modified_at=edition,
+                    changes_observed_at=previous.get("changes_observed_at",previous["checked_at"]),
+                    edition_modified_at=previous.get("edition_modified_at",previous["source_modified_at"]))
     reader = csv.DictReader(io.StringIO(payload.decode("utf-8-sig"), newline=""), strict=True)
     if not set(FIELDS.values()) <= set(reader.fieldnames or []):
         raise ValueError("Unexpected CanadaBuys columns")
@@ -83,7 +85,8 @@ def transform(payload, modified, checked, previous=None):
     if not notices:
         raise ValueError("Empty source file")
     return {"schema": 1, "source": SOURCE, "checked_at": stamp(checked), "source_modified_at": edition,
-            "csv_sha256": digest, "previous_source_modified_at": previous["source_modified_at"] if previous else None,
+            "csv_sha256": digest, "changes_observed_at": stamp(checked), "edition_modified_at": edition,
+            "previous_source_modified_at": previous.get("edition_modified_at",previous["source_modified_at"]) if previous else None,
             "notice_count": len(notices), "notices": sorted(notices, key=lambda row: row["ref"])}
 
 

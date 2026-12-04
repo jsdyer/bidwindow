@@ -23,6 +23,23 @@ def main():
                 errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
                 url=f"http://127.0.0.1:{http.server_port}/bidwindow/"
                 page.goto(url);expect(page.locator("#count")).to_contain_text(f"{len(records):,} of {len(records):,}")
+                first=page.locator('.cards a').first
+                count=first.locator('strong').inner_text()
+                first.click()
+                expect(page.locator('#count')).to_contain_text(count+' of')
+                page.goto(url+'explore/')
+                expect(page.locator('h1')).to_contain_text('Explore CanadaBuys')
+                moves=[r for r in records if r.get('previous_close') and r['closed']!=r['previous_close']]
+                page.goto(url+'?change=moved#matches')
+                if moves:
+                    expect(page.locator('#count')).to_contain_text(f'{len(moves):,} of')
+                    expect(page.locator('.flag').first).to_be_visible()
+                    page.get_by_role('link',name='Link to this notice').first.click()
+                    expect(page.locator('#results article')).to_have_count(1)
+                    expect(page.locator('#share')).to_have_attribute('href',__import__('re').compile('ref='))
+                page.goto(url+'?ref=missing-expired-reference#matches')
+                expect(page.locator('#results')).to_contain_text('absent from the latest open file')
+                page.goto(url)
                 region=next(label for row in records for label in row["delivery"])
                 page.locator("#region").select_option(region)
                 total=sum(region in r["delivery"] for r in records)
