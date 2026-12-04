@@ -71,7 +71,7 @@ def browse(capture, day):
     for field,param,label in [('categories','category','Procurement categories'),('type','type','Notice types'),('delivery','region','Delivery regions'),('buyer','buyer','Buying organizations')]:
         counts=Counter(v for r in records for v in (set(r[field]) if isinstance(r[field],list) else [r[field]]) if v)
         body+='<h3>'+label+'</h3><div class="picks">'
-        for value,n in counts.most_common():
+        for value,n in sorted(counts.items(), key=lambda item: (-item[1], item[0].casefold(), item[0])):
             body+=search(f'{value} · {n:,}',{param:value},'../')
         if field=='delivery':
             blank=sum(not r[field] for r in records)
