@@ -30,11 +30,24 @@ class BuildTests(unittest.TestCase):
         build(self.root)
         page = (self.root / "dist/index.html").read_text()
         self.assertIn('&lt;img', page)
-        self.assertNotIn('<img', page)
+        self.assertNotIn('<img src=x', page)
+        self.assertEqual(page.count('<img'), 1)
         self.assertNotIn('{{', page)
         self.assertIn('href="./style.css"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
+
+    def test_shared_mark_on_search_and_all_published_guides(self):
+        build(self.root)
+        dist = self.root / "dist"
+        self.assertTrue((dist / "mark.svg").is_file())
+        pages = list(dist.rglob("index.html"))
+        self.assertGreater(len(pages), 1)
+        for page in pages:
+            prefix = "./" if page.parent == dist else "../"
+            html = page.read_text()
+            self.assertIn(f'rel="icon" type="image/svg+xml" href="{prefix}mark.svg"', html)
+            self.assertIn(f'<img src="{prefix}mark.svg"', html)
 
     def test_reporting_is_scoped_to_initialized_coolcode_tools(self):
         for owner, slug, enabled in [

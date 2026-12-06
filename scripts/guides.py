@@ -109,8 +109,8 @@ def write_evidence(stage, capture, tool):
         folder.mkdir()
         canonical = "https://coolcode.ca" + tool["url"] + path
         html = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · Bid Window</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><link rel="stylesheet" href="../style.css"></head>
-<body><a class="skip" href="#main">Skip to guide</a><header><a class="brand" href="../">← Bid Window</a><a href="https://coolcode.ca/">CoolCode.ca</a></header><main class="guide" id="main"><p class="eyebrow">CANADABUYS / TENDER GUIDE</p><h1>{title}</h1>{evidence}{body}
+<title>{title} · Bid Window</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta name="theme-color" content="#41203c"><link rel="icon" type="image/svg+xml" href="../mark.svg"><link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#main">Skip to guide</a><header><a class="brand" href="../"><img src="../mark.svg" width="40" height="40" alt="">← Bid Window</a><a href="https://coolcode.ca/">CoolCode.ca</a></header><main class="guide" id="main"><p class="eyebrow">CANADABUYS / TENDER GUIDE</p><h1>{title}</h1>{evidence}{body}
 <p>{catalogue} · {dictionary}</p></main><footer><a href="../">Search federal tenders</a></footer></body></html>'''
         (folder / "index.html").write_text(html, encoding="utf-8")
     sitemap = "".join(f"<url><loc>https://coolcode.ca{tool['url']}{p}</loc></url>\n" for p in ["", *pages])
