@@ -2,29 +2,51 @@
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}">
 <title>Explore CanadaBuys tender notices and deadline changes · CoolCode</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to tender search</a>
-<header><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav><a href="#guides">Tender guides</a><a href="#sources">Sources</a></nav></header>
-<main id="main"><div class="lead"><p class="eyebrow">FEDERAL PROCUREMENT / CANADABUYS</p><h1>{{TITLE}}</h1><p class="intro">See what public buyers need, where they need it and which deadlines moved.</p>{{COMMITMENTS}}</div>
+<header><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav><a href="#browse">Browse chart</a><a href="#guides">Tender guides</a><a href="#sources">Sources</a></nav></header>
+<main id="main"><div class="lead"><p class="eyebrow">FEDERAL PROCUREMENT / CANADABUYS</p><h1>{{TITLE}}</h1><p class="intro">What is Canada buying? Pick a place, follow a buyer or see what closes next.</p>{{COMMITMENTS}}</div>
 <!-- discovery -->
-<section class="search" aria-labelledby="search-heading"><div class="search-head"><h2 id="search-heading" tabindex="-1">Search tender notices</h2><span>CanadaBuys open-notices file</span></div>
-<div class="fields"><label class="words">Keywords or reference<input id="query" type="search" placeholder="e.g. engineering, ferry or a solicitation number" maxlength="240"></label>
-<label>Exact notice reference<input id="ref" type="text" placeholder="Optional"></label>
+<section class="search" aria-labelledby="search-heading" hidden id="search">
+<div class="search-head"><h2 id="search-heading" tabindex="-1">Find a tender</h2><a href="#matches" id="jump">See notices ↓</a></div>
+<div class="fields"><label class="words">Search English or French<input id="query" type="search" placeholder="Try cleaning, Halifax or a notice number" maxlength="240"></label>
 <label>Delivery region<select id="region"><option value="">All regions and unspecified</option></select></label>
 <label>Procurement category<select id="category"><option value="">All categories</option></select></label>
+</div>
+<details id="advanced"><summary>Buyer, notice type, dates and amendments</summary><div class="fields">
 <label>Buyer<select id="buyer"><option value="">All buyers</option></select></label>
 <label>Notice type<select id="type"><option value="">All types</option></select></label>
 <label>Observed deadline change<select id="change"><option value="">Any closing history</option><option value="moved">Moved either way</option><option value="earlier">Moved earlier</option><option value="later">Moved later</option></select></label>
 <label>Publication date<select id="published"><option value="">Any publication date</option><option value="7">Seven days ending on selected date</option><option value="30">Thirty days ending on selected date</option></select></label>
-<label>Closing window<select id="window"><option value="">All source-listed dates</option><option value="7">7 days starting on selected date</option><option value="30">30 days starting on selected date</option><option value="past">Before the selected date</option></select></label>
+<label>Closing window<select id="window"><option value="">All source-listed dates</option><option value="7">7 days starting on selected date</option><option value="30">30 days starting on selected date</option><option value="long">At least five years away</option><option value="past">Before the selected date</option></select></label>
 <label>Selected date<input type="date" id="asof"></label><label class="tick"><input id="amended" type="checkbox"> Has an amendment date</label>
-</div><div class="bar"><button id="clear" type="button">Reset filters</button><button id="export" type="button" disabled>Export matches as CSV</button></div>
-<p class="help">Date windows include the selected day and use the file’s fixed UTC−05:00 clock. The change filter compares closing times for the same reference in the two latest distinct files. An amendment alone can concern other details. Confirm the deadline and submission instructions on the buyer’s notice.</p></section>
-<section class="matches" id="matches" tabindex="-1"><h2>Matching notices</h2>
-<p class="links"><a href="#search-heading">Refine filters</a><a id="share" href="./">Link to these results</a><a href="./explore/">Browse other searches</a></p>
-<p id="selection"></p><p id="count" role="status">Loading tender filters…</p><div id="results"></div><button id="more" type="button" hidden>Show more notices</button></section>
+<label>Exact notice reference<input id="ref" type="text" placeholder="Optional"></label>
+</div>
+<p class="help">Seven-day and thirty-day windows include the selected day. Closings look forward and publication dates look back. A changed deadline means the same reference had different closing times in the two latest distinct files. Other amendments can leave the deadline unchanged.</p></details>
+<div class="bar"><button id="clear" type="button">Clear all filters</button><div id="chips" aria-label="Remove a filter"></div></div>
+</section>
+<div class="workspace">
+<section id="browse" tabindex="-1" hidden aria-labelledby="browse-title">
+<p class="eyebrow" id="edition"></p><h2 id="browse-title">Explore the notices</h2>
+<div class="switch" aria-label="Group notices by" role="group">
+<button data-by="region">Delivery</button><button data-by="buyer">Buyer</button><button data-by="category">Category</button><button data-by="type">Request type</button><button data-by="day">Next 14 days</button><button data-by="year">Closing year</button>
+</div>
+<h3 id="chart-title"></h3><p id="scope"></p><div id="bars"></div>
+<button id="expand" type="button" hidden></button>
+<p class="help" id="method"></p>
+<p class="links"><a id="share-chart" href="#browse">Share chart</a><a href="./long-deadlines/">Why are some dates years away?</a><a href="./explore/">Browse the full directory</a><a href="https://canadabuys.canada.ca/opendata/pub/openTenderNotice-ouvertAvisAppelOffres.csv">CanadaBuys CSV ↗</a></p>
+</section>
+<section class="matches" id="matches" tabindex="-1"><noscript><style>#matches>*:not(noscript){display:none}</style><p>Use the <a href="./explore/">dated examples and directory</a> or <a href="./long-deadlines/">closing date guide</a> without JavaScript.</p></noscript><h2>Matching notices</h2>
+<p id="count" role="status">Loading tender filters…</p><p id="selection"></p>
+<div class="tools"><label>Order by<select id="sort"><option value="">Next to close</option><option value="newest">Newest publication</option><option value="latest">Furthest closing date</option><option value="buyer">Buyer name</option></select></label>
+<button id="surprise" type="button" disabled>Pick one for me</button></div>
+<p class="links"><a href="#search-heading">Change filters</a><a href="#browse">Explore chart</a><a id="share" href="./">Share results</a><button id="export" type="button" disabled>Download CSV</button></p>
+<p class="help">Open a title for details. All times use UTC−05:00. Check the buyer’s latest posting before bidding. A listed date can already have passed.</p>
+<div id="results"></div><button id="more" type="button" hidden>Show more notices</button></section>
+</div>
 <section class="source-sample" aria-labelledby="snapshot-heading"><h2 id="snapshot-heading">Inside the latest federal file</h2><!-- snapshot --></section>
-<section id="guides"><h2>Tender guides</h2><div class="guide-links"><a href="./explore/">Browse buyers, regions and changed deadlines <span>↗</span></a><a href="./delivery-regions/">Find tenders by delivery region <span>↗</span></a><a href="./closing-dates/">Check closing dates and amendments <span>↗</span></a></div></section>
+<section id="guides"><h2>Tender guides</h2><div class="guide-links"><a href="./long-deadlines/">Why are some deadlines years away? <span>↗</span></a><a href="./explore/">Browse buyers, regions and changed deadlines <span>↗</span></a><a href="./delivery-regions/">Find tenders by delivery region <span>↗</span></a><a href="./closing-dates/">Check closing dates and amendments <span>↗</span></a></div></section>
 <!-- common-use-links -->
 <section id="sources" class="sources"><h2>What the file covers</h2><p>Public Services and Procurement Canada publishes the daily CanadaBuys open-notices file. Check the buyer on each listing. The file can include non-federal buyers and does not cover every opportunity on the wider website. The open-notices file includes proposals, requests for information and standing arrangements. Some entries carry a closing date that has already passed.</p><p>A delivery region describes where the buyer needs the goods or services. A region of opportunity is a separate source field. Blank regions remain unspecified. The amendment date and number come from the current notice. A previous closing date appears only when two retained file editions show different dates on the same reference.</p>
+<p>Filtering runs in this browser. When you follow a link here, the browser can remember your filters for Back. Chart and results links include your selections in the address. Opening a CanadaBuys search sends the solicitation or reference there.</p>
 <p><a href="https://open.canada.ca/data/en/dataset/6abd20d4-7a1c-4b38-baa2-9525d0bb2fd2">CanadaBuys dataset and open CSV</a> · <a href="https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/soutien-support-eng.html">Coverage and publication schedule</a> · <a href="https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/achatscanada-canadabuys-dd.xml">Source field definitions (XML)</a> · <a href="./data/status.json">Snapshot details</a></p></section>
-<noscript><p>The search controls need JavaScript. The snapshot, dated examples and tender guides above are available without it.</p></noscript></main>
+<noscript><p>The interactive filters need JavaScript. The snapshot, dated examples and tender guides above are available without it.</p></noscript></main>
 <footer><a href="{{SOURCE_URL}}">Code and collection history</a>{{ISSUE_LINK}}</footer></body></html>

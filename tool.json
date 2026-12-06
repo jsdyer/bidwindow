@@ -1,13 +1,16 @@
 {
   "id": "bidwindow",
   "title": "Bid Window",
-  "description": "Explore CanadaBuys notices by buyer, delivery region and type. Find recent postings, upcoming closing dates and deadlines that moved earlier or later.",
+  "description": "Browse CanadaBuys tenders by clicking a buyer, delivery region, request type or closing date. Inspect individual notices and find deadlines that moved.",
   "category": "disclosures",
   "tags": [
     "tenders",
     "procurement",
     "CanadaBuys",
-    "small business"
+    "small business",
+    "government bids",
+    "supply arrangements",
+    "closing dates"
   ],
   "icon": "calendar-days",
   "url": "/bidwindow/",
@@ -31,6 +34,10 @@
     {
       "path": "explore/",
       "title": "Browse buyers, regions and changed tender deadlines"
+    },
+    {
+      "path": "long-deadlines/",
+      "title": "Why do some CanadaBuys notices close years from now?"
     }
   ]
 }

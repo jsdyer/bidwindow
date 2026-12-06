@@ -10,11 +10,14 @@ def search(label, filters, prefix='./', css=''):
     return f'<a class="{css}" href="{escape(href)}">{escape(label)}</a>'
 
 
+# A hint appears only if a current English title contains it.
+TOPICS=['coffee','snow','cleaning','wildlife','translation','shellfish','ferry','museum',
+        'water treatment','landscaping','catering','photography','plumbing','roofing',
+        'recycling','furniture','printing','laundry','elevator','survey']
+
 def topics(rows):
     # Use familiar services and everyday purchases. Rotate automatically as bids leave.
-    for term in ['coffee','shellfish','snow blower','wildlife','translation','roofing','cleaning',
-                 'water treatment','landscaping','catering','photography','museum','plumbing',
-                 'recycling','furniture','printing','laundry','elevator','ferry','survey']:
+    for term in TOPICS:
         found=next((r for r in rows if term in r['title'].lower()),None)
         if found:
             yield found
@@ -43,12 +46,17 @@ def browse(capture, day):
         if len(cards)>=3:break
         card(category,[r for r in records if category in r['categories']],'Browse this procurement category',dict(category=category))
     examples=list(topics(upcoming))[:6]
-    picks='<div class="picks">'+''.join(search(r['title'].strip(),dict(ref=r['ref'])) for r in examples[:3])+'</div>'
-    home=f'''<section class="discover"><h2>Start with the {escape(start)} file</h2>
-    <p>{len(records):,} notices in the CanadaBuys open file. Counts use whole dates in UTC−05:00. Check the buyer’s posting before relying on a deadline.</p>
+    hints=[term for term in TOPICS if any(term in r['title'].lower() for r in upcoming)]
+    picks=''.join(search(term.capitalize(),dict(query=term)) for term in hints[:5])
+    unchanged=''
+    if not moved and capture.get('previous_source_modified_at'):
+        previous=escape(capture['previous_source_modified_at'][:10])
+        unchanged=f'<small>No closing time changes found since the {previous} file among references with times in both. <a href="./closing-dates/">How we compare</a></small>'
+    date_label=day.strftime('%B %d, %Y').replace(' 0',' ')
+    home=f'''<section class="discover"><h2>{len(records):,} notices · {date_label}</h2>
     <div class="cards">{''.join(cards)}</div>
-    {('<h3>What are buyers looking for?</h3>'+picks) if examples else ''}
-    <p><a href="./explore/">Browse buyers, regions and notice types</a> · <a href="#search-heading">Set your own filters</a></p></section>'''
+    <div class="quick"><strong>Try</strong>{picks}
+    <a href="./long-deadlines/">Furthest deadlines</a><a href="./explore/">All buyers and regions</a></div>{unchanged}</section>'''
     body='<p>Choose a count to open matching notices. These links search the latest saved file, so results can change when notices leave or deadlines move.</p>'
     if examples:
         body+='<h2>A closer look at individual notices</h2><ul class="sample-list">'

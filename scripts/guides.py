@@ -73,7 +73,35 @@ def write_evidence(stage, capture, tool):
         deadline += f"<p>Comparing this file with the distinct file dated {escape(capture['previous_source_modified_at'])}, {changes:,} matching references have a different supplied closing time.</p>"
     else:
         deadline += "<p>This is the first retained source file. A closing-time comparison becomes available after a different file is captured.</p>"
-    pages = {"explore/": ("Explore CanadaBuys notices by buyer, region and deadline change", "Open real tender examples, compare earlier and later deadlines and browse notice counts by buyer, delivery region, category and request type.", explore),
+    try:
+        horizon=day.replace(year=day.year+5)
+    except ValueError:
+        horizon=day.replace(year=day.year+5,day=28)
+    distant=[r for r in upcoming if r['closed'][:10]>=horizon.isoformat()]
+    distant.sort(key=lambda r:r['closed'], reverse=True)
+    far_link='../?'+urlencode(dict(window='long',sort='latest',asof=start))+'#matches'
+    long_guide=(
+        '<p>A closing date tells suppliers when the buyer expects responses. It cannot tell you when work begins, how long it lasts or whether anyone has won a contract.</p>'
+        f'<h2>How far ahead does this file go?</h2><p>Of {len(notices):,} notices, {len(distant):,} list a closing date on or after {horizon.isoformat()}, five years from the file date. We use each distinct notice reference once. Times below use UTC−05:00.</p>'
+        +link(far_link,'Open this five-year filter, furthest first')+' · '+link('../?by=year#browse','Browse all closing years')
+        +'<h2>Why would a buyer leave a request open for years?</h2>'
+        +'<p>Check the request type. A supply arrangement lets a buyer qualify a pool of suppliers, then ask for bids on specific work later. A standing offer sets terms a buyer can use when it places orders. Neither guarantees a purchase. A distant date alone cannot establish why the buyer chose it or whether applications are still welcome.</p>'
+        +link('https://canadabuys.canada.ca/en/tender-opportunities/standing-offers-and-supply-arrangements','CanadaBuys explains both arrangements'))
+    arrangements=[r for r in distant if r['type']=='Request for Supply Arrangement']
+    if arrangements:
+        sample=next((r for r in arrangements if 'grass cutting' in r['title'].lower()),arrangements[0])
+        long_guide+=('<h2>Read one supply arrangement</h2><p>'
+            +link('../?'+urlencode(dict(ref=sample['ref']))+'#matches',sample['title'] or sample['fr'])
+            +' · '+escape(sample['buyer'])+'</p><p>The file lists publication on '+escape(sample['published'] or 'an unspecified date')
+            +' and closing on '+escape(sample['closed'][:10])+'. Check the buyer’s instructions for the qualification process and any intake periods.</p>')
+    if distant:
+        long_guide+='<h2>Furthest listed dates</h2><ul class="sample-list">'
+        for r in distant[:10]:
+            long_guide+='<li><strong>'+escape(r['closed'][:10])+'</strong> · '+link('../?'+urlencode(dict(ref=r['ref']))+'#matches',r['title'] or r['fr'])+' · '+escape(r['type'] or 'Type unspecified')+'</li>'
+        long_guide+='</ul>'
+    long_guide+='<p>These examples follow the saved file. Check the current notice on CanadaBuys for corrections, dates and any eligibility requirements.</p>'
+    pages = {"long-deadlines/": ("Why do some CanadaBuys notices close years from now?", "Explore the furthest closing dates in the open file and learn how to read a supply arrangement.", long_guide),
+             "explore/": ("Explore CanadaBuys notices by buyer, region and deadline change", "Open real tender examples, compare earlier and later deadlines and browse notice counts by buyer, delivery region, category and request type.", explore),
              "delivery-regions/": ("Find federal tenders by delivery region", "Check explicit CanadaBuys delivery labels, multi-region notices and a worked Nova Scotia search.", definition),
              "closing-dates/": ("Check federal tender closing dates and amendments", "Read CanadaBuys closing times in UTC−05:00 and reproduce a dated seven-day tender search.", deadline)}
     for path, (title, desc, body) in pages.items():

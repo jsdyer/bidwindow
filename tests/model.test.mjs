@@ -33,3 +33,26 @@ test('publication windows count backward and exact reference, buyer and type nar
  assert.deepEqual(pick({ref:'12',buyer:'Transport',type:'Request for Proposal'}),['12']);
  assert.deepEqual(pick({buyer:'Other'}),[]);
 });
+
+import {groupNotices, fiveYearsFrom, shifted} from '../web/model.mjs';
+test('each clickable count reproduces the linked rows and keeps other filters',()=>{
+ const sample=[...records,r('e',{delivery:['New district','New district'],buyer:'New office',categories:['Goods','Services']})];
+ for(const by of ['region','buyer','category','type','year','day']){
+   const {bars,base}=groupNotices(sample,{asof:'2026-07-01',category:'Services',[by]:'old'},by);
+   for(const [name,n] of bars)assert.equal(selectNotices(sample,{...base,[by]:name}).length,n);
+   if(by==='day')assert.equal(bars.length,14);
+   if(by==='region')assert.equal(new Map(bars).get('New district'),1);
+ }
+});
+test('long window, specific dates, sorting and exact time changes',()=>{
+ assert.equal(fiveYearsFrom('2024-02-29'),'2029-02-28');
+ const rows=[r('a',{closed:'2031-06-30T03:00:00',published:'2026-01-10'}),r('b',{closed:'2031-07-01T03:00:00'}),r('c',{closed:''})];
+ const pick=extra=>selectNotices(rows,{asof:'2026-07-01',...extra}).map(x=>x.ref);
+ assert.deepEqual(pick({window:'long'}),['b']);
+ assert.deepEqual(pick({sort:'latest'}),['b','a','c']);
+ assert.deepEqual(pick({sort:'newest'}),['a','b','c']);
+ assert.deepEqual(pick({day:'2031-06-30'}),['a']);
+ assert.deepEqual(pick({year:'2031'}),['a','b']);
+ assert.equal(shifted({...rows[0],previous_close:'2031-07-01T04:02:00'}),'1 day 1 hour 2 minutes earlier');
+ assert.equal(shifted(rows[0]),'');
+});

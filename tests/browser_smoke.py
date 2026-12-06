@@ -23,6 +23,29 @@ def main():
                 errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
                 url=f"http://127.0.0.1:{http.server_port}/bidwindow/"
                 page.goto(url);expect(page.locator("#count")).to_contain_text(f"{len(records):,} of {len(records):,}")
+                # Exercise actual mobile links, including a typed search and Back.
+                page.set_viewport_size({"width":320,"height":760})
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.fill('#query',records[0]['ref'])
+                page.click('[data-by="category"]')
+                expect(page.locator('#share-chart')).to_have_attribute('href',__import__('re').compile('by=category'))
+                page.click('[data-by="region"]')
+                page.locator('#bars a').first.click()
+                expect(page.locator('#count')).to_contain_text('1 of')
+                expect(page.locator('#results details')).to_have_attribute('open','')
+                page.go_back()
+                expect(page.locator('#query')).to_have_value(records[0]['ref'])
+                page.click('#clear')
+                page.click('[data-by="day"]')
+                expect(page.locator('#bars .chart-row')).to_have_count(14)
+                page.click('#surprise')
+                expect(page.locator('#results article')).to_have_count(1)
+                page.goto(url+'long-deadlines/')
+                page.get_by_text('Open this five-year filter',exact=False).click()
+                expect(page.locator('#window')).to_have_value('long')
+                expect(page.locator('#sort')).to_have_value('latest')
+                page.goto(url)
+                page.set_viewport_size({"width":1280,"height":860})
                 first=page.locator('.cards a').first
                 count=first.locator('strong').inner_text()
                 first.click()
@@ -34,6 +57,8 @@ def main():
                 if moves:
                     expect(page.locator('#count')).to_contain_text(f'{len(moves):,} of')
                     expect(page.locator('.flag').first).to_be_visible()
+                    first_detail=page.locator('#results details').first
+                    if not first_detail.evaluate('el=>el.open'):first_detail.locator('summary').click()
                     page.get_by_role('link',name='Link to this notice').first.click()
                     expect(page.locator('#results article')).to_have_count(1)
                     expect(page.locator('#share')).to_have_attribute('href',__import__('re').compile('ref='))

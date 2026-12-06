@@ -22,3 +22,76 @@
   .cards strong {grid-column:2;grid-row:1/3;font-size:1.9rem;align-self:center}
   .discover .picks a {flex-basis:100%}
 }
+
+/* Keep the search close to both the chart and the list. */
+.lead{padding:1.35rem 0 .55rem}
+.lead h1{font-size:clamp(2.5rem,5vw,4rem)}
+.discover{margin:0 0 .85rem}
+.discover h2{font:600 .98rem/1.5 system-ui;margin:.5rem 0}
+.cards{gap:.45rem}
+.cards a{display:grid;grid-template-columns:1fr auto;gap:.05rem .4rem;padding:.65rem .85rem;align-items:center}
+.cards strong{grid-area:1/2/3/3;font-size:1.7rem}
+.cards small{font-size:.8rem}
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:.42rem;margin:.75rem 0}
+.quick a,.switch button,#expand{font-size:.89rem;border:1px solid var(--line);background:var(--surface);border-radius:1.5rem;padding:.45rem .8rem;min-height:36px}
+.quick a:hover,.switch button:hover,#expand:hover{background:#e3edcd}
+.search{padding:1rem 1.25rem;border-radius:.35rem}
+.search h2{font-size:1.5rem;margin:0}
+.search-head{margin-bottom:.6rem}
+.search-head a{color:#cff39e;font-weight:bold}
+#advanced{margin-top:.7rem}
+summary{cursor:pointer}
+summary:focus-visible{outline:3px solid #d58a2b;outline-offset:3px}
+#advanced .fields{margin-top:.75rem}
+.search .bar{justify-content:flex-start;padding-top:.55rem}
+#chips{display:contents}
+#chips button,#clear{padding:.32rem .65rem;min-height:34px;font-size:.85rem;overflow-wrap:anywhere}
+#chips button{background:#dfefc5;color:var(--ink)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.5rem;align-items:start;margin:1.25rem 0}
+#browse{background:var(--surface);border:1px solid var(--line);padding:clamp(.85rem,2vw,1.4rem);scroll-margin-top:1rem}
+#browse .eyebrow{margin:0}
+#browse h3{font-size:1.13rem;margin:1.2rem 0 .2rem}
+#scope,#method,#selection,.matches .help{font-size:.88rem;color:var(--muted);margin:.3rem 0 .75rem}
+.switch{display:flex;gap:.4rem;flex-wrap:wrap}
+.switch button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.switch button[aria-pressed=true]::before{content:'✓ '}
+.chart-row{display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;align-items:baseline;font-size:.94rem;padding:.4rem .25rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a.chart-row:hover,.chart-row[aria-current=true]{background:#eaf3db}
+.chart-row[aria-current=true] strong::before{content:'✓ '}
+.track{grid-column:1/-1;height:.55rem;background:#e4e9e1}
+.track span{display:block;background:#27735d;height:100%}
+.chart-row[aria-current=true] .track span{background:#aa5425}
+#expand{margin:.6rem 0}
+.matches{margin:0;min-width:0}
+.tools{display:flex;align-items:end;gap:.75rem;flex-wrap:wrap}
+.tools label{font-size:.84rem;font-weight:600;flex:1 1 10rem;min-width:0}
+#sort{padding:.46rem}
+#export{background:none;padding:0;min-height:0;border:none;text-decoration:underline;text-underline-offset:.22em;font-size:inherit;font-weight:inherit}
+#results{grid-template-columns:minmax(0,1fr);gap:.6rem}
+article{padding:0;border:1px solid var(--line);border-left:4px solid var(--ink)}
+article details{padding:0 .95rem}
+article summary{list-style:none;position:relative;padding:.85rem 1.5rem .85rem 0}
+article summary::-webkit-details-marker{display:none}
+article summary::after{content:'+';position:absolute;top:.65rem;right:0;font-size:1.65rem;line-height:1}
+article details[open] summary::after{content:'−'}
+article summary:hover .title{text-decoration-thickness:2px}
+article summary span{display:block;font-size:.88rem}
+article .title{display:block;font:600 1.23rem/1.2 Georgia,serif;margin:.25rem 0 .45rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+.closing{font-weight:700;margin-top:.4rem}
+.place{color:var(--muted)}
+article .flag{margin-top:.45rem}
+article .links{margin-bottom:.95rem}
+#selection{font-weight:650}
+@media(max-width:760px){
+ .workspace{grid-template-columns:minmax(0,1fr)}
+ .cards{grid-template-columns:1fr}
+ .cards a{padding:.4rem .6rem}
+ .cards strong{font-size:1.5rem}
+ .cards small{font-size:.77rem}
+ .quick a{font-size:.84rem;padding:.35rem .55rem}
+ .search-head{align-items:center}
+ .search-head a{font-size:.91rem}
+ .search{padding:.9rem}
+ .fields input:not([type=checkbox]),select{font-size:1rem}
+ #browse{padding:.95rem}
+}
