@@ -4,7 +4,7 @@
 
 <!-- coolcode:guide -->
 Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer.
-[Archive scanning tenders](https://coolcode.ca/bidwindow/?focus=archives) checks English and French titles, with links to search for related contract disclosures.
+Archive scanning tenders checks English and French titles, with links to search for related contract disclosures.
 <!-- /coolcode:guide -->
 
 ## Coverage and dates
