@@ -7,6 +7,14 @@ export function dateAfter(day, days) {
   return base.toISOString().slice(0, 10);
 }
 const fold = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+export function archiveTitle(title) {
+  const text=fold(title).replace(/[-/]/g,' ');
+  if (/\b(microfilm\w*|optical character recognition|reconnaissance optique (?:de |des )?caracteres)\b/.test(text)) return true;
+  const records=/\b(archiv\w*|document\w*|records?|manuscri\w*|livres?|books?|papers?|photograph\w*|negatives?|maps?|plans?|newspapers?|journaux|dossiers?|films?|microfiche\w*|cartes|diapositives?)\b/.test(text);
+  if (/\b(vulnerabilit\w*|medical|dental|lidar|laser|3d|biometric\w*)\b/.test(text) && !/\b(documents?|archives?|records?|dossiers?)\b/.test(text)) return false;
+  return /\b(digiti[sz]\w*|numerisation\w*|numeriser)\b/.test(text)
+      || (records && /\b(scans?|scann\w*|ocr|balayage|conversion|imaging|imagerie)\b/.test(text));
+}
 export function selectNotices(records, filters) {
   const {query = '', region = '', category = '', window = '', asof, amended = false, change = '', buyer = '', type = '', published = '', ref = ''} = filters;
   const words = fold(query.trim()).split(/\s+/).filter(Boolean);
@@ -21,6 +29,7 @@ export function selectNotices(records, filters) {
     if (since && (!r.published || r.published<since || r.published>asof)) return false;
     if (change && (!direction(r) || (change!=='moved' && direction(r)!==change))) return false;
     const closingDay = r.closed.slice(0, 10);
+    if (filters.focus==='archives' && (!closingDay || closingDay<asof || !archiveTitle([r.title,r.fr].join(' ')))) return false;
     if (filters.day && closingDay !== filters.day) return false;
     if (filters.year && closingDay.slice(0,4) !== filters.year) return false;
     if (far && closingDay < far) return false;

@@ -1,6 +1,6 @@
 import {dateAtSourceOffset, dateAfter, selectNotices, noticeSearch, exportCsv, groupNotices, shifted} from './model.mjs';
 const $ = id => document.getElementById(id);
-const inputs = ['query','region','category','window','asof','amended','change','published','buyer','type','ref','sort'];
+const inputs = ['focus','query','region','category','window','asof','amended','change','published','buyer','type','ref','sort'];
 const groups={region:'Where is delivery requested?',buyer:'Who is buying?',category:'What are buyers looking for?',type:'What kind of request is it?',day:'When do notices close?',year:'How far ahead do deadlines go?'};
 const explanations={
  'Request for Information':'The buyer is gathering information from the market. Read the questions before preparing a response.',
@@ -63,7 +63,7 @@ function details(r){
   ]){const group=el('div');group.append(el('dt',key),el('dd',value));dl.append(group);}
   const actions=el('p','','links');
   if(r.url)actions.append(link('Buyer’s notice ↗',r.url));
-  actions.append(link('Find on CanadaBuys ↗',noticeSearch(r)),link('Link to this notice',resultsLink({ref:r.ref})));
+  actions.append(link('Find on CanadaBuys ↗',noticeSearch(r)),link('Link to this notice',resultsLink({ref:r.ref})),link('Look for this reference in contract disclosures','/contractpatterns/#q='+encodeURIComponent(r.sol||r.ref)));
   const related=el('p','','links');
   if(r.buyer)related.append(link('More from this buyer',resultsLink({buyer:r.buyer,by:'region'})));
   for(const region of r.delivery)related.append(link('More in '+region,resultsLink({region,by:'buyer'})));
