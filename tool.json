@@ -19,7 +19,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "The daily CanadaBuys open file supplies notices and closing times. Matching references across the last two distinct files reveal deadline changes.",
+    "detail": "The daily CanadaBuys open file supplies notices and closing times. Compare the latest pair or trace deadline changes across the retained editions.",
     "cadence": "Daily"
   },
   "use_cases": [
