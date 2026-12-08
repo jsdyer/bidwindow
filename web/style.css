@@ -229,3 +229,5 @@ article .title {font-size:1.12rem;line-height:1.32;font-weight:680}
 @media print {
   .lead,.lead small,.mast-title .eyebrow {background:white;color:black}
 }
+#extensions{overflow-wrap:anywhere;margin:2rem auto}#moves-list,#moves-query{width:100%;max-width:100%;min-width:0}
+#buyer-bars button{display:block;text-align:left;width:100%;color:#41203c;background:linear-gradient(to right,#d7a149 var(--fraction),#e3dfe1 var(--fraction)) bottom/100% .35rem no-repeat #fff;border:0;padding:.7rem .5rem 1rem;margin:.15rem 0;white-space:normal}

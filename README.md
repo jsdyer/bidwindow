@@ -5,6 +5,7 @@
 <!-- coolcode:guide -->
 Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer.
 Archive scanning tenders checks English and French titles, with links to search for related contract disclosures.
+Open Deadline history to see the share extended by buyer and follow each change to a closing time.
 <!-- /coolcode:guide -->
 
 ## Coverage and dates
@@ -41,3 +42,5 @@ python tests/browser_smoke.py
 The browser check requires Playwright and Chromium. Set `CHROMIUM_EXECUTABLE` to use an installed Chromium. Builds require no production package dependencies or API keys. Tested pushes to main publish using GitHub Pages Actions.
 
 The archives focus is a title heuristic. It uses the selected source date and keeps today through the end of the listed day. Official notices control deadlines. Contract reference searches can be empty or ambiguous.
+
+[Deadline history](https://coolcode.ca/bidwindow/#extensions) compares dated closing times for the same reference in consecutive distinct open-notice CSV editions. It excludes gaps and undated pairs. The first eight editions were reconstructed from the retained snapshots in Git. To reproduce that import in a separate full checkout without a ledger, run `python scripts/deadlines.py`. The collector extends the ledger automatically. Positive changes count as extensions even if later reversed. The denominator counts each comparable reference once. Buyer, title and link use the last dated appearance. Counts describe the sampled archive.

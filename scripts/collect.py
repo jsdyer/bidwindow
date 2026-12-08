@@ -104,6 +104,8 @@ def collect(path=STORE):
         f.write(data)
         temporary = Path(f.name)
     temporary.replace(path)
+    from deadlines import retain
+    retain(path.parent,capture)
     print(f"Verified {capture['notice_count']} federal tender notices; source modified {capture['source_modified_at']}")
 
 

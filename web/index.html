@@ -2,7 +2,7 @@
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}">
 <title>Explore CanadaBuys tender notices and deadline changes · CoolCode</title><meta name="theme-color" content="#41203c"><link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to tender search</a>
-<header><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav><a href="#browse">Browse chart</a><a href="#guides">Tender guides</a><a href="#sources">Sources</a></nav></header>
+<header><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav><a href="#browse">Browse chart</a><a href="#extensions">Deadline history</a><a href="#guides">Tender guides</a><a href="#sources">Sources</a></nav></header>
 <main id="main"><div class="lead"><div class="mast-title"><img src="./mark.svg" width="76" height="76" alt=""><div><p class="eyebrow">FEDERAL PROCUREMENT / CANADABUYS</p><h1>{{TITLE}}</h1></div></div><p class="intro">What is Canada buying? Pick a place, follow a buyer or see what closes next.</p>{{COMMITMENTS}}</div>
 <!-- discovery -->
 <section class="search" aria-labelledby="search-heading" hidden id="search">
@@ -51,5 +51,11 @@
 <section id="sources" class="sources"><h2>What the file covers</h2><p>Public Services and Procurement Canada publishes the daily CanadaBuys open-notices file. Check the buyer on each listing. The file can include non-federal buyers and does not cover every opportunity on the wider website. The open-notices file includes proposals, requests for information and standing arrangements. Some entries carry a closing date that has already passed.</p><p>A delivery region describes where the buyer needs the goods or services. A region of opportunity is a separate source field. Blank regions remain unspecified. The amendment date and number come from the current notice. A previous closing date appears only when two retained file editions show different dates on the same reference.</p>
 <p>Filtering runs in this browser. When you follow a link here, the browser can remember your filters for Back. Chart and results links include your selections in the address. Opening a CanadaBuys search sends the solicitation or reference there.</p>
 <p><a href="https://open.canada.ca/data/en/dataset/6abd20d4-7a1c-4b38-baa2-9525d0bb2fd2">CanadaBuys dataset and open CSV</a> · <a href="https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/soutien-support-eng.html">Coverage and publication schedule</a> · <a href="https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/achatscanada-canadabuys-dd.xml">Source field definitions (XML)</a> · <a href="./data/status.json">Snapshot details</a></p></section>
-<noscript><p>The interactive filters need JavaScript. The snapshot, dated examples and tender guides above are available without it.</p></noscript></main>
+<noscript><p>The interactive filters need JavaScript. The snapshot, dated examples and tender guides above are available without it.</p></noscript><section id="extensions" class="search"><h2>How often did buyers extend deadlines?</h2>
+<p>Compare notices with a closing time in at least two consecutive saved file editions. A notice counts once under its last observed buyer. The archive includes notices that have since closed. Changes between checks can be missed.</p>
+<label>Filter the history by buyer, title or reference <input id="moves-query" type="search"></label>
+<p id="moves-summary" role="status">Reading the archive…</p><div id="buyer-bars"></div>
+<label>Inspect a changed notice <select id="moves-list"></select></label><div id="move-log"></div>
+<p>Times use the source clock. Days gained are elapsed hours divided by 24, rounded for display. Verify the current terms at CanadaBuys. <a href="./data/deadlines.json">Download the comparison history</a></p></section>
+<script type="module" src="./deadlines.mjs"></script></main>
 <footer><a href="{{SOURCE_URL}}">Code and collection history</a>{{ISSUE_LINK}}</footer></body></html>

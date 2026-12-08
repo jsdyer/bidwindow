@@ -10,3 +10,9 @@ test('scope keeps today and respects the date and buyer',()=>{
  const rows=[a,{...a,closed:''},{...a,closed:'2026-12-06'},{...a,buyer:'B'}];
  assert.deepEqual(selectNotices(rows,{focus:'archives',asof:'2026-12-07',buyer:'A'}),[a]);
 });
+import {summarize} from '../web/deadlines.mjs';
+test('a repeated extension counts once in the share and twice as an event',()=>{
+ const e=[1,'2026-01-01T01:00:00','2026-01-02T01:00:00'];
+ const s=summarize({a:{buyer:'A',pairs:2,events:[e,e]},b:{buyer:'B',pairs:1,events:[]},c:{pairs:0}});
+ assert.deepEqual([s.extended,s.moves,s.total],[1,2,2]);
+});

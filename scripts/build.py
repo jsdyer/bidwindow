@@ -143,6 +143,8 @@ def build(root=ROOT):
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
         write_evidence(stage, load(root / "snapshots/open.json.gz"), tool)
+        import gzip
+        (stage/"data/deadlines.json").write_bytes(gzip.decompress((root/"snapshots/deadlines.json.gz").read_bytes()))
         (stage / ".nojekyll").touch()
         add_tool_navigation(stage)
         if output.exists():
