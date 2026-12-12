@@ -1,8 +1,29 @@
 {
   "from": "2026-12-06",
   "to": "2026-12-12",
-  "total": 1146,
+  "total": 1147,
   "records": [
+    {
+      "notice": "8f8c137dcaa04676a7b77068c1e497dd",
+      "title": "165 LRS Flash Point Tester",
+      "posted": "2026-12-12",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.NATIONAL GUARD BUREAU.JFHQ USPFO GA.USPFO GA PROCUREMENT.W7M3 USPFO ACTIVITY GAANG 165",
+      "deadline": "2026-12-16T10:00:00-05:00"
+    },
+    {
+      "notice": "26043c17dcf24b7cb8cc682c880ae508",
+      "title": "Z1DA--Project No. 583-22-106- Replace Electrical Panels & Expand  Distribution.",
+      "posted": "2026-12-12",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.250-NETWORK CONTRACT OFFICE 10 (36C250)",
+      "deadline": "2026-12-16T10:00:00-05:00"
+    },
+    {
+      "notice": "13ef1eaa541a4ef5b99b092fdf0fa64f",
+      "title": "Strategic Tactical Equipment Acquisitions and Logistics (STEAL)",
+      "posted": "2026-12-12",
+      "agency": "JUSTICE, DEPARTMENT OF.FEDERAL BUREAU OF INVESTIGATION.FBI - REDSTONE ARSENAL",
+      "deadline": "2027-01-08T23:59:00-06:00"
+    },
     {
       "notice": "ff9f52070de1450d95e6f917773e79d2",
       "title": "MLG Axle Floor Jack",
@@ -681,28 +702,7 @@
       "posted": "2026-12-11",
       "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION SOUTHWESTERN.W076 ENDIST MIDDLE EAS(PROVIS)",
       "deadline": "2027-02-26T12:00:00-04:00"
-    },
-    {
-      "notice": "7e5b9b2e0f144b76a9dd4329eed4123f",
-      "title": "RFP - P1050 MAINTENANCE HANGAR AT NAS JRB FORT WORTH, TEXAS",
-      "posted": "2026-12-11",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVFAC.NAVFAC ATLANTIC CMD.NAVFAC SOUTHEAST.NAVFACSYSCOM SOUTHEAST",
-      "deadline": "2027-01-08T15:00:00-05:00"
-    },
-    {
-      "notice": "7c4527db9449417c9b54223373d4e8db",
-      "title": "CHJ 480V _ SQ1_SQ3_ DSQ1_DSQ2_Rep",
-      "posted": "2026-12-11",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION NORTHWESTERN.ENDIST SEATTLE.W071 ENDIST SEATTLE",
-      "deadline": "2027-01-19T10:00:00-08:00"
-    },
-    {
-      "notice": "7c1a7e59badd4351aa094273c538c599",
-      "title": "CABLE, ASSEMBLY, RA",
-      "posted": "2026-12-11",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2026-12-30T16:30:00-05:00"
     }
   ],
-  "checked_at": "2026-12-12T07:45:37+00:00"
+  "checked_at": "2026-12-12T17:28:52+00:00"
 }
