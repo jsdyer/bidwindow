@@ -1,9 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>United States · Federal solicitations · Bid Window · CoolCode</title><link rel="canonical" href="https://coolcode.ca/bidwindow/us-opportunities/">
-<link rel="icon" type="image/svg+xml" href="../mark.svg"><link rel="stylesheet" href="../style.css"></head><body>
+<link rel="icon" type="image/svg+xml" href="../mark.svg"><link rel="stylesheet" href="../style.css"><script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
+</head><body>
 <header><a href="../"><img src="../mark.svg" alt="" width="32" height="32"> Bid Window</a><a href="https://coolcode.ca/">CoolCode.ca</a></header>
 <nav class="tool-views" aria-label="Tool views"><a href="../">Canadian tenders</a><a href="./" aria-current="page">U.S. solicitations</a></nav>
 <main class="source-view" id="main"><h1>United States · Federal solicitations</h1>
-<p>Browse a sample of U.S. federal solicitations posted on SAM.gov in a seven-day window. Open a notice to check its current deadline and amendments.</p><!-- sam-opportunities --><p><a href="https://sam.gov/opportunities">Search all opportunities on SAM.gov ↗</a></p>
-</main></body></html>
+<p>Browse a sample of U.S. federal solicitations posted on SAM.gov in a seven-day window. Open a notice to check its current deadline and amendments.</p><div class="sam-controls"><label>Title, agency or notice ID <input type="search" id="sam-text"></label><label>Federal agency <select id="sam-agency"><option value="">All agencies</option></select></label>
+<label>Response date <select id="sam-deadline"><option value="">All dates</option><option value="upcoming">Today or later</option><option value="missing">Date not supplied</option></select></label>
+<label>Sort <select id="sam-sort"><option value="newest">Recently posted</option><option value="deadline">Earliest response date</option><option value="title">Title A–Z</option></select></label><button type="button" id="sam-clear">Clear filters</button></div><p id="sam-found" role="status"></p><!-- sam-opportunities --><p><a href="https://sam.gov/opportunities">Search all opportunities on SAM.gov ↗</a></p>
+<script type="module" src="explore.mjs"></script></main></body></html>

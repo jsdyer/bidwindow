@@ -58,7 +58,7 @@ def collect():
     end = datetime.now(timezone.utc).date()
     start = end - timedelta(days=6)
     query = urlencode({"api_key": os.environ[BINDINGS[0]], "postedFrom": start.strftime("%m/%d/%Y"),
-                       "postedTo": end.strftime("%m/%d/%Y"), "ptype": "o", "limit": 25, "offset": 0})
+                       "postedTo": end.strftime("%m/%d/%Y"), "ptype": "o", "limit": 100, "offset": 0})
     records, total = notices(read_json(ENDPOINT + "?" + query, {}))
     return {"from": start.isoformat(), "to": end.isoformat(), "total": total, "records": records}
 
@@ -76,10 +76,11 @@ def render(site):
     for row in rows:
         label = escape(row["agency"] or "Agency not supplied")
         deadline = escape(row["deadline"] or "See notice")
-        items.append(f'<li><a href="https://sam.gov/opp/{escape(row["notice"], quote=True)}/view">'
+        attrs = " ".join(f'data-{key}="{escape(str(row.get(key) or ""), quote=True)}"' for key in ("notice","title","agency","posted","deadline"))
+        items.append(f'<li {attrs}><a href="https://sam.gov/opp/{escape(row["notice"], quote=True)}/view">'
                      f'{escape(row["title"])}</a><br>{label} · Posted {escape(row["posted"])}'
                      f' · Response deadline as supplied: {deadline}</li>')
-    return intro + ("<ul>" + "".join(items) + "</ul>" if items else "<p>No solicitations returned for this window.</p>")
+    return intro + ('<ul id="sam-list">' + "".join(items) + "</ul>" if items else "<p>No solicitations returned for this window.</p>")
 
 
 def main():
