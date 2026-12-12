@@ -6,7 +6,14 @@
 Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer.
 Archive scanning tenders checks English and French titles, with links to search for related contract disclosures.
 Open Deadline history to see the share extended by buyer and follow each change to a closing time.
+The U.S. notices section lists a separate SAM.gov sample with links to each solicitation.
 <!-- /coolcode:guide -->
+
+## U.S. federal solicitations
+
+GitHub Actions reads `SAM_GOV_API_KEY` for the [SAM.gov Get Opportunities API v2](https://open.gsa.gov/api/get-opportunities-public-api/). The collector asks for the first 25 solicitations posted over seven UTC calendar dates. The result count covers the provider's full query. The displayed sample is deduplicated by notice ID and can include closed notices. Follow a notice on SAM.gov to check its current status.
+
+Run `python scripts/sam_opportunities.py` to refresh the public subset in `web/sources/sam-opportunities.json`. Use the notice ID and posted date for joins with other U.S. procurement tools. The Canadian browse counts and deadline history use CanadaBuys. Actions retains the latest successful U.S. capture on a daily refresh or a manual dispatch with `refresh` enabled.
 
 ## Coverage and dates
 

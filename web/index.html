@@ -2,7 +2,7 @@
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}">
 <title>Explore CanadaBuys tender notices and deadline changes · CoolCode</title><meta name="theme-color" content="#41203c"><link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to tender search</a>
-<header><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav><a href="#browse">Browse chart</a><a href="#extensions">Deadline history</a><a href="#guides">Tender guides</a><a href="#sources">Sources</a></nav></header>
+<header><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav><a href="#browse">Browse chart</a><a href="#extensions">Deadline history</a><a href="#guides">Tender guides</a><a href="#us-opportunities">U.S. notices</a><a href="#sources">Sources</a></nav></header>
 <main id="main"><div class="lead"><div class="mast-title"><img src="./mark.svg" width="76" height="76" alt=""><div><p class="eyebrow">FEDERAL PROCUREMENT / CANADABUYS</p><h1>{{TITLE}}</h1></div></div><p class="intro">What is Canada buying? Pick a place, follow a buyer or see what closes next.</p>{{COMMITMENTS}}</div>
 <!-- discovery -->
 <section class="search" aria-labelledby="search-heading" hidden id="search">
@@ -57,5 +57,6 @@
 <p id="moves-summary" role="status">Reading the archive…</p><div id="buyer-bars"></div>
 <label>Inspect a changed notice <select id="moves-list"></select></label><div id="move-log"></div>
 <p>Times use the source clock. Days gained are elapsed hours divided by 24, rounded for display. Verify the current terms at CanadaBuys. <a href="./data/deadlines.json">Download the comparison history</a></p></section>
+<section id="us-opportunities" class="sources"><h2>United States · Federal solicitations</h2><p>Browse a sample of U.S. federal solicitations posted on SAM.gov in a seven-day window. Open a notice to check its current deadline and amendments.</p><details><summary>Browse U.S. notices</summary><!-- sam-opportunities --></details><p><a href="https://sam.gov/opportunities">Search all opportunities on SAM.gov ↗</a></p></section>
 <script type="module" src="./deadlines.mjs"></script></main>
 <footer><a href="{{SOURCE_URL}}">Code and collection history</a>{{ISSUE_LINK}}</footer></body></html>

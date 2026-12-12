@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 
 from search_metadata import add_search_metadata
 from collect import load
+import sam_opportunities
 from guides import write_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -123,6 +124,7 @@ def build(root=ROOT):
         shutil.copytree(web, stage)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
+        page = page.replace("<!-- sam-opportunities -->", sam_opportunities.render(stage))
         common = read_common_pages(root)
         links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common)
         marker = "<!-- common-use-links -->"

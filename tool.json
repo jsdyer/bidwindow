@@ -19,7 +19,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "The daily CanadaBuys open file supplies notices and closing times. Compare the latest pair or trace deadline changes across the retained editions.",
+    "detail": "The daily CanadaBuys open file supplies notices and closing times. Compare the latest pair or trace deadline changes across the retained editions. A separate U.S. section samples SAM.gov solicitations.",
     "cadence": "Daily"
   },
   "use_cases": [

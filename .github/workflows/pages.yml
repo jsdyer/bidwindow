@@ -38,6 +38,13 @@ jobs:
         id: capture
         if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.refresh == true)
         run: python3 scripts/collect.py
+      - name: Refresh SAM.gov solicitations
+        id: external
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name == 'schedule' || inputs.refresh == true || hashFiles('web/sources/sam-opportunities.json') == '')
+        continue-on-error: true
+        env:
+          SAM_GOV_API_KEY: ${{ secrets.SAM_GOV_API_KEY }}
+        run: python3 scripts/sam_opportunities.py
       - name: Test the application
         run: node --test tests/*.test.mjs
       - name: Test the builder
@@ -63,11 +70,12 @@ jobs:
       - name: Check application in a browser
         run: python3 tests/browser_smoke.py
       - name: Retain validated snapshot
-        if: github.ref == 'refs/heads/main' && steps.capture.outcome == 'success'
+        if: github.ref == 'refs/heads/main' && (steps.capture.outcome == 'success' || steps.external.outcome == 'success')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add snapshots/open.json.gz snapshots/deadlines.json.gz
+          if test -f web/sources/sam-opportunities.json; then git add -- web/sources/sam-opportunities.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "data: retain validated federal tender snapshot"
             git push origin HEAD:main
