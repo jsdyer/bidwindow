@@ -124,7 +124,10 @@ def build(root=ROOT):
         shutil.copytree(web, stage)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
-        page = page.replace("<!-- sam-opportunities -->", sam_opportunities.render(stage))
+        view = stage / "us-opportunities" / "index.html"
+        if view.is_file():
+            content = view.read_text(encoding="utf-8")
+            view.write_text(content.replace("<!-- sam-opportunities -->", sam_opportunities.render(stage)), encoding="utf-8")
         common = read_common_pages(root)
         links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common)
         marker = "<!-- common-use-links -->"

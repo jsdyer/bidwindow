@@ -11,6 +11,8 @@ The U.S. notices section lists a separate SAM.gov sample with links to each soli
 
 ## U.S. federal solicitations
 
+Open [U.S. solicitations](https://coolcode.ca/bidwindow/us-opportunities/) in the navigation above the main tool.
+
 GitHub Actions reads `SAM_GOV_API_KEY` for the [SAM.gov Get Opportunities API v2](https://open.gsa.gov/api/get-opportunities-public-api/). The collector asks for the first 25 solicitations posted over seven UTC calendar dates. The result count covers the provider's full query. The displayed sample is deduplicated by notice ID and can include closed notices. Follow a notice on SAM.gov to check its current status.
 
 Run `python scripts/sam_opportunities.py` to refresh the public subset in `web/sources/sam-opportunities.json`. Use the notice ID and posted date for joins with other U.S. procurement tools. The Canadian browse counts and deadline history use CanadaBuys. Actions retains the latest successful U.S. capture on a daily refresh or a manual dispatch with `refresh` enabled.

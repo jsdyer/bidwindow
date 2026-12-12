@@ -113,7 +113,7 @@ def write_evidence(stage, capture, tool):
 <body><a class="skip" href="#main">Skip to guide</a><header><a class="brand" href="../"><img src="../mark.svg" width="40" height="40" alt="">← Bid Window</a><a href="https://coolcode.ca/">CoolCode.ca</a></header><main class="guide" id="main"><p class="eyebrow">CANADABUYS / TENDER GUIDE</p><h1>{title}</h1>{evidence}{body}
 <p>{catalogue} · {dictionary}</p></main><footer><a href="../">Search federal tenders</a></footer></body></html>'''
         (folder / "index.html").write_text(html, encoding="utf-8")
-    sitemap = "".join(f"<url><loc>https://coolcode.ca{tool['url']}{p}</loc></url>\n" for p in ["", *pages])
+    sitemap = "".join(f"<url><loc>https://coolcode.ca{tool['url']}{p}</loc></url>\n" for p in ["", *pages, "us-opportunities/"])
     (stage / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sitemap + "</urlset>\n")
     data = stage / "data"
     data.mkdir(exist_ok=True)
