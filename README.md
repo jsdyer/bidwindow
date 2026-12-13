@@ -9,8 +9,10 @@ Open Deadline history to see the share extended by buyer and follow each change 
 Search the U.S. solicitation sample by title, agency or notice ID. Filter by response date and open the official SAM.gov notice to check for amendments.
 Open Canada & Chile and select a month to compare the two portals with the same month one year earlier. In Chilean regions, choose a buying office region to see how long bidders had.
 Open Canada & Nigeria to see how often buyers allowed more than a month. Pick a duration to follow across years and change either buying method to see how the mix affects the results.
-Open [Bid challenges](https://coolcode.ca/bidwindow/challenges/) to trace a Canadian International Trade Tribunal procurement file. Choose One bond, two bidders for a paired dispute or What did the court do? to compare selected judicial reviews. The year filter finds matching publications and each file includes its full saved sequence.
+Open Bid challenges to trace a Canadian International Trade Tribunal procurement file. Choose One bond, two bidders for a paired dispute or What did the court do? to compare selected judicial reviews. The year filter finds matching publications and each file includes its full saved sequence.
 <!-- /coolcode:guide -->
+
+[Bid challenges](https://coolcode.ca/bidwindow/challenges/)
 
 ## Bid challenges
 
