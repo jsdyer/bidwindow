@@ -14,6 +14,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from collect import FIELDS, stamp
+from bid_periods import Periods, validate as validate_periods
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / 'web/sources/chile.json'
@@ -41,16 +42,27 @@ def total(payload):
     return count
 
 
-def canadian_counts(stream):
+def canadian_counts(stream, periods=None):
     """Use the complete file. Fiscal archives omit notices still open."""
     csv.field_size_limit(10_000_000)
     refs = {}
+    windows = {}
     for row in csv.DictReader(stream, strict=True):
         ref = row[FIELDS['ref']].strip()
         month = date.fromisoformat(row[FIELDS['published']]).isoformat()[:7]
         if not ref:
             raise ValueError('Missing CanadaBuys reference')
         refs[ref] = min(month, refs.get(ref, month))
+        if periods is not None:
+            fields = (row[FIELDS['published']], row[FIELDS['closed']],
+                      row['procurementMethod-methodeApprovisionnement-eng'])
+            windows[ref] = fields if fields == windows.get(ref, fields) else None
+    if periods is not None:
+        for fields in windows.values():
+            if fields is None:
+                periods.rejected += 1
+            else:
+                periods.add(*fields)
     return Counter(refs.values())
 
 
@@ -103,6 +115,9 @@ def windows(stream, year, modified):
 
 
 def validate(data):
+    validate_periods(data['canada_periods'])
+    if data['canada_periods']['edition'] != data['canada_modified_at']:
+        raise ValueError('Mismatched CanadaBuys editions')
     rows = data['months']
     date.fromisoformat(data['checked_at'][:10])
     date.fromisoformat(data['canada_modified_at'][:10])
@@ -174,7 +189,8 @@ def refresh(now, old):
         edition = modified(response)
         if edition < old.get('canada_modified_at', '') or edition[:7] <= last:
             raise ValueError('Stale CanadaBuys file')
-        ca = canadian_counts(io.TextIOWrapper(response, encoding='utf-8-sig', newline=''))
+        periods = Periods(edition)
+        ca = canadian_counts(io.TextIOWrapper(response, encoding='utf-8-sig', newline=''), periods)
     for month in months(min([START, *previous]), last):
         count = previous.get(month)
         if rebuild or month in recent:
@@ -189,7 +205,8 @@ def refresh(now, old):
             raise
         print(f'::warning::Keeping the dated Chile bulk edition ({type(err).__name__})')
         bulk = prior
-    result = dict(checked_at=stamp(now), canada_modified_at=edition, months=series, bulk=bulk)
+    result = dict(checked_at=stamp(now), canada_modified_at=edition, months=series, bulk=bulk,
+                  canada_periods=periods.result())
     validate(result)
     return result
 

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare bidding windows in Canada and Nigeria · Bid Window · CoolCode</title>
+<meta name="description" content="See the share of tenders with a week, a month or longer between posting and closing in CanadaBuys and Nigeria’s federal procurement archive. Filter by year and buying method.">
+<link rel="canonical" href="https://coolcode.ca/bidwindow/nigeria/">
+<link rel="icon" type="image/svg+xml" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../chile/compare.css"><link rel="stylesheet" href="windows.css">
+<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script><script type="module" src="explore.mjs"></script>
+</head><body>
+<a href="#main" class="skip">Skip to comparison</a>
+<header><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav><a href="#comparison">Bidding windows</a><a href="#years">All years</a><a href="#sources">Sources</a></nav></header>
+<nav class="tool-views" aria-label="Tool views"><a href="../">Canadian tenders</a><a href="../us-opportunities/">U.S. solicitations</a><a href="../chile/">Canada &amp; Chile</a><a href="./" aria-current="page">Canada &amp; Nigeria</a></nav>
+<main class="source-view" id="main">
+<div class="lead">
+<div class="mast-title"><img src="../mark.svg" width="58" height="58" alt=""><div><p class="eyebrow">BID WINDOW</p><h1>Canada &amp; Nigeria</h1></div></div>
+<p class="intro">A week to prepare a bid, or more than a month? Compare opening and closing dates by buying method.</p>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+</div>
+<p id="edition" role="status"><!-- period summary --></p>
+<div id="explorer" hidden>
+<section class="search" id="comparison">
+<h2>How long was the bidding window?</h2>
+<div class="fields">
+<label>Opening year<select id="year"></select></label>
+<label>CanadaBuys method<select id="ca"></select></label>
+<label>Nigeria method<select id="ng"></select></label>
+</div>
+<p class="help">Each portal defines its own methods. Some processes invite selected bidders or use direct procurement. Pick a method on either side to see how the mix changes.</p>
+<div class="totals" id="totals" aria-live="polite"></div>
+<p id="finding"></p>
+<div class="months" id="chart-head"><span>Days</span><span>Canada</span><span>Nigeria</span></div><div id="bars"></div>
+<p class="help">Each bar shows a share of eligible records in that column, from 0 to 100%. Choose a time range above to follow it across years. A dash means no eligible records. Small samples can swing sharply.</p>
+<div class="links"><a href="#" id="reset">Reset filters</a><a href="#" id="share">Link to this comparison</a><a id="download" download="bid-window-canada-nigeria.csv">Download results CSV</a></div>
+</section>
+<section class="search" id="years">
+<h2 id="year-title"></h2>
+<p class="help">Select a year to see all four ranges. <span id="firstYear"></span> Both archives have gaps and recent years can be incomplete. Years refer to the opening date, even when a record was uploaded later.</p>
+<div class="months headings"><span>Year</span><span>Canada</span><span>Nigeria</span></div><div id="trend"></div>
+</section>
+</div>
+<section id="sources"><h2>What counts?</h2>
+<p>We subtract the two printed calendar dates and include windows of 0 to 365 days that opened in 2007 or later and closed by the file date. A zero means the same day. Both archives can reflect amended deadlines. These percentages describe the available records. They cannot tell us how competitive a process was or what buyers spent.</p>
+<p id="coverage"></p>
+<p><a href="https://open.canada.ca/data/en/dataset/6abd20d4-7a1c-4b38-baa2-9525d0bb2fd2/resource/5f1d6ffe-c038-407e-afbf-94b920286b40">CanadaBuys complete notices</a> use publication and closing dates, one per reference, including cancelled notices and some non-federal buyers. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>
+<p>Nigeria’s Bureau of Public Procurement provides federal tender dates through NOCOPO. We count each process with a tender once in the <a href="https://data.open-contracting.org/en/publication/64">Open Contracting Partnership registry</a> under the Bureau’s <a href="https://opendatacommons.org/licenses/pddl/1-0/">ODC Public Domain Dedication and Licence</a>. The registry warns about incorrect dates. Many processes have no recorded bidding window, so these results may overrepresent certain methods.</p>
+<p>Your selections stay in the browser. Shared links include filters. <a href="../sources/nigeria.json">Nigerian counts</a> · <a href="../sources/chile.json">Canadian counts</a> · <a href="https://github.com/jsdyer/bidwindow">Code and method</a></p>
+</section></main></body></html>

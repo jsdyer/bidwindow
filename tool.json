@@ -1,7 +1,7 @@
 {
   "id": "bidwindow",
   "title": "Bid Window",
-  "description": "Browse CanadaBuys tenders, trace deadline changes and compare monthly tender trends with Chile. Explore U.S. federal solicitations.",
+  "description": "Browse CanadaBuys tenders, trace deadline changes, compare bidding windows with Nigeria and tender trends with Chile, and explore U.S. solicitations.",
   "category": "disclosures",
   "tags": [
     "tenders",
@@ -13,7 +13,10 @@
     "closing dates",
     "ChileCompra",
     "SAM.gov",
-    "international procurement"
+    "international procurement",
+    "Nigeria",
+    "NOCOPO",
+    "bidding windows"
   ],
   "icon": "calendar-days",
   "url": "/bidwindow/",
@@ -22,7 +25,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Daily CanadaBuys open notices and a SAM.gov sample. Weekly checks compare the complete CanadaBuys file with ChileCompra’s monthly index. A separate bulk extract shows bidding windows by Chilean region.",
+    "detail": "Daily CanadaBuys notices and a SAM.gov sample. Weekly checks of CanadaBuys, ChileCompra and Nigeria’s public procurement records for trends and bidding windows.",
     "cadence": "Daily"
   },
   "use_cases": [
@@ -45,6 +48,10 @@
     {
       "path": "chile/",
       "title": "Compare CanadaBuys and ChileCompra tender trends"
+    },
+    {
+      "path": "nigeria/",
+      "title": "Compare bidding windows in Canada and Nigeria"
     }
   ]
 }

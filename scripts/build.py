@@ -12,6 +12,7 @@ from search_metadata import add_search_metadata
 from collect import load
 import sam_opportunities
 import chile
+import bid_periods
 from guides import write_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -129,6 +130,17 @@ def build(root=ROOT):
         if view.is_file():
             content = view.read_text(encoding="utf-8")
             view.write_text(content.replace("<!-- sam-opportunities -->", sam_opportunities.render(stage)), encoding="utf-8")
+        nigeria = stage / "nigeria/index.html"
+        if nigeria.is_file():
+            ng = json.loads((stage / "sources/nigeria.json").read_text())
+            ca = json.loads((stage / "sources/chile.json").read_text())["canada_periods"]
+            for periods in (ca, ng):
+                bid_periods.validate(periods)
+            summary = (f"CanadaBuys file {escape(ca['edition'][:10])} · "
+                       f"Nigeria registry file {escape(ng['edition'][:10])}. "
+                       f"Of {ng['total']:,} Nigerian tender records, {ng['missing']:,} lack dates "
+                       f"and {ng['rejected']:,} fall outside the date rules.")
+            nigeria.write_text(nigeria.read_text().replace("<!-- period summary -->", summary))
         comparison = stage / "chile/index.html"
         if comparison.is_file():
             data = json.loads((stage / "sources/chile.json").read_text())

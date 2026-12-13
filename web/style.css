@@ -242,3 +242,7 @@ article .title {font-size:1.12rem;line-height:1.32;font-weight:680}
 .source-view th,.source-view td { padding:.45rem .8rem .45rem 0; text-align:left; }
 
 .sam-controls{display:flex;gap:.7rem;align-items:end;flex-wrap:wrap}.sam-controls label{display:grid;gap:.2rem;min-width:0;max-width:100%}.sam-controls select,.sam-controls input{max-width:100%;padding:.4rem}#sam-list li{margin-block:.7rem}#sam-list li[hidden]{display:none}
+@media(max-width:660px) {
+ .tool-views {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .5rem;font-size:.875rem}
+ .tool-views a {letter-spacing:-.02em;overflow-wrap:anywhere}
+}

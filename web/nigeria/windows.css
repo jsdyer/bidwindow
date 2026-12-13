@@ -1,0 +1,21 @@
+#comparison h2 {margin-bottom:1rem}
+#comparison .fields {grid-template-columns:minmax(8rem, .55fr) 1fr 1fr}
+#comparison .fields select {max-width:100%}
+.source-view .months {grid-template-columns:5rem 1fr 1fr; color:var(--ink)}
+.source-view .months .plot {display:grid;grid-template-columns:1fr 10rem;align-items:center}
+.source-view .months .track {display:block; width:100%;margin:0}
+.source-view .track i {left:0}
+.headings {padding:0 .5rem;font-size:.86rem;font-weight:700}
+.headings span:nth-child(2) {color:var(--ca)}
+.headings span:last-child {color:var(--cl)}
+#edition {font-size:.91rem;color:var(--muted)}
+#finding,#coverage {overflow-wrap:anywhere}
+#comparison .links {gap:.4rem 1rem;color:var(--ca)}
+#comparison .total strong {display:block;margin:0}
+@media(max-width:760px){
+ #comparison .fields {grid-template-columns:minmax(0,1fr)}
+ .source-view .months {grid-template-columns:3.7rem repeat(2,minmax(0,1fr)); gap:.45rem}
+ .source-view .months .plot {grid-template-columns:1fr;gap:.15rem;text-align:center}
+ .source-view .months .plot small {display:block}
+}
+.source-view .plot small {font-weight:500}
