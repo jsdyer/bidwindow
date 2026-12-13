@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from xml.etree import ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build import ROOT, build, metadata
 
@@ -36,6 +37,17 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="./style.css"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
+
+    def test_sitemap_lists_every_published_page_once(self):
+        build(self.root)
+        dist = self.root / "dist"
+        urls = [n.text for n in ET.parse(dist / "sitemap.xml").findall(".//{*}loc")]
+        base = "https://coolcode.ca/bidwindow/"
+        expected = [base + str(p.relative_to(dist)).removesuffix("index.html")
+                    for p in dist.rglob("index.html")]
+        self.assertCountEqual(urls, expected)
+        self.assertIn(f'rel="canonical" href="{base}challenges/"',
+                      (dist / "challenges/index.html").read_text())
 
     def test_shared_mark_on_search_and_all_published_guides(self):
         build(self.root)
