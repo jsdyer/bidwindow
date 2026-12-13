@@ -1,14 +1,28 @@
 {
-  "from": "2026-12-06",
-  "to": "2026-12-12",
-  "total": 1147,
+  "from": "2026-12-07",
+  "to": "2026-12-13",
+  "total": 1144,
   "records": [
+    {
+      "notice": "f7a27408789b42a98b4890a21f617fb0",
+      "title": "Marketplace for Acquisition of Professional Services (MAPS)",
+      "posted": "2026-12-12",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.W6QK ACC-APG",
+      "deadline": "2026-12-14T11:59:00-05:00"
+    },
     {
       "notice": "8f8c137dcaa04676a7b77068c1e497dd",
       "title": "165 LRS Flash Point Tester",
       "posted": "2026-12-12",
       "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.NATIONAL GUARD BUREAU.JFHQ USPFO GA.USPFO GA PROCUREMENT.W7M3 USPFO ACTIVITY GAANG 165",
       "deadline": "2026-12-16T10:00:00-05:00"
+    },
+    {
+      "notice": "8f1306b6697741a1aaacecc6fa5d71c0",
+      "title": "Facility Investment Services for Marine Corp Air Station (MCAS) Cherry Point North Carolina and outlying fields Bogue, Atlantic, BT 11 and BT 9",
+      "posted": "2026-12-12",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVFAC.NAVFAC ATLANTIC CMD.NAVFAC MID-ATLANTIC.NAVFACSYSCOM MID-ATLANTIC",
+      "deadline": "2027-01-11T15:00:00-05:00"
     },
     {
       "notice": "26043c17dcf24b7cb8cc682c880ae508",
@@ -688,21 +702,7 @@
       "posted": "2026-12-11",
       "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION GREAT LAKES AND OHIO.ENDIST HUNTINGTON.W072 ENDIST HUNTINGTON",
       "deadline": "2026-12-28T11:00:00-05:00"
-    },
-    {
-      "notice": "82e05fb7045e420c9189154b1cbd84bb",
-      "title": "Residential Reentry Services and Home Confinement Services located within the Hampton Roads, Virginia Metro Area to include the cities of Virginia Beach, Norfolk, Chesapeake, Newport News, Hampton, Portsmouth, Suffolk, Poquoson, and Williamsburg.",
-      "posted": "2026-12-11",
-      "agency": "JUSTICE, DEPARTMENT OF.FEDERAL PRISON SYSTEM / BUREAU OF PRISONS.RESIDENTIAL REENTRY - CO",
-      "deadline": "2027-01-21T10:00:00-07:00"
-    },
-    {
-      "notice": "81992a7413ef4fd799a5a321ef9ff245",
-      "title": "Apache Alert Mission Complex",
-      "posted": "2026-12-11",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION SOUTHWESTERN.W076 ENDIST MIDDLE EAS(PROVIS)",
-      "deadline": "2027-02-26T12:00:00-04:00"
     }
   ],
-  "checked_at": "2026-12-12T17:28:52+00:00"
+  "checked_at": "2026-12-13T06:00:14+00:00"
 }
