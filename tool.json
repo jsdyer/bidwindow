@@ -1,7 +1,7 @@
 {
   "id": "bidwindow",
   "title": "Bid Window",
-  "description": "Browse CanadaBuys tenders by clicking a buyer, delivery region, request type or closing date. Inspect individual notices and find deadlines that moved.",
+  "description": "Browse CanadaBuys tenders, trace deadline changes and compare monthly tender trends with Chile. Explore U.S. federal solicitations.",
   "category": "disclosures",
   "tags": [
     "tenders",
@@ -10,7 +10,10 @@
     "small business",
     "government bids",
     "supply arrangements",
-    "closing dates"
+    "closing dates",
+    "ChileCompra",
+    "SAM.gov",
+    "international procurement"
   ],
   "icon": "calendar-days",
   "url": "/bidwindow/",
@@ -19,7 +22,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "The daily CanadaBuys open file supplies notices and closing times. Compare the latest pair or trace deadline changes across the retained editions. A separate U.S. section samples SAM.gov solicitations.",
+    "detail": "Daily CanadaBuys open notices and a SAM.gov sample. Weekly checks compare the complete CanadaBuys file with ChileCompra’s monthly index. A separate bulk extract shows bidding windows by Chilean region.",
     "cadence": "Daily"
   },
   "use_cases": [
@@ -38,6 +41,10 @@
     {
       "path": "long-deadlines/",
       "title": "Why do some CanadaBuys notices close years from now?"
+    },
+    {
+      "path": "chile/",
+      "title": "Compare CanadaBuys and ChileCompra tender trends"
     }
   ]
 }

@@ -7,7 +7,16 @@ Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a
 Archive scanning tenders checks English and French titles, with links to search for related contract disclosures.
 Open Deadline history to see the share extended by buyer and follow each change to a closing time.
 Search the U.S. solicitation sample by title, agency or notice ID. Filter by response date and open the official SAM.gov notice to check for amendments.
+Open Canada & Chile and select a month to compare the two portals with the same month one year earlier. In Chilean regions, choose a buying office region to see how long bidders had.
 <!-- /coolcode:guide -->
+
+## Canada and Chile
+
+The [Canada & Chile tab](https://coolcode.ca/bidwindow/chile/) compares each portal against its own previous year. Select a month or chart row, switch between counts and percentage changes, export the monthly series or share a link. Regional filters stay in the browser. A shared link includes the chosen filters in its fragment.
+
+- [All CanadaBuys tender notices](https://open.canada.ca/data/en/dataset/6abd20d4-7a1c-4b38-baa2-9525d0bb2fd2/resource/5f1d6ffe-c038-407e-afbf-94b920286b40) covers open, expired and cancelled notices. Group distinct reference numbers by earliest publication month. The fiscal files omit still-open notices. Some non-federal buyers appear. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).
+- [ChileCompra’s open contracting index](https://datos-abiertos.chilecompra.cl/descargas/procesos-ocds) supplies the pagination total for each [monthly page](https://api.mercadopublico.cl/APISOCDS/OCDS/listaOCDSAgnoMes/2026/11/0/1). The month identifies the index period. Chile covers a different buyer population, including municipalities. These series measure portal activity. Avoid interpreting their ratio as relative market size, spending or awards. Exclude the current calendar month. For each series compute 100 × (count ÷ count a year earlier − 1) where a baseline exists.
+- The separate [Open Contracting Partnership bulk registry, publication 144](https://data.open-contracting.org/en/publication/144) mirrors ChileCompra under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Read the compiled annual JSONL gzip file by line. Count one process per OCID with open procurement method and a nonnegative dated tender period starting in the file year by its modification date. Group by opening month and procuring entity address region. Calculate the difference between UTC calendar dates directly, using bins of 0–7, 8–14, 15–30 and 31+ days. Each percentage uses qualifying processes within the selected month and region. The registry can lag and include partial months, and this subset has a different denominator from the monthly index. No raw records or contact information are published.
 
 ## U.S. federal solicitations
 
@@ -28,6 +37,8 @@ The daily list may still contain a closing date in the past, a standing request 
 [Browse buyers, regions and deadline changes](https://coolcode.ca/bidwindow/explore/) · [Delivery region guide](https://coolcode.ca/bidwindow/delivery-regions/) · [Closing time and amendment guide](https://coolcode.ca/bidwindow/closing-dates/) · [Capture metadata](https://coolcode.ca/bidwindow/data/status.json). The guides contain real matching examples and work without JavaScript. The CSV export includes all currently filtered references. Filtering runs locally. Following an internal link saves the current filters in that browser history entry for Back. The tool does not keep a separate search log. The results link includes the filters in its address, so opening or sharing it can expose search terms. Opening a CanadaBuys search sends the reference or solicitation to that destination. The standard CoolCode visitor counter receives the tool ID.
 
 ## Expand or customize
+
+For Canada & Chile, edit the source URLs, START (YYYY-MM) or CHECK_DAYS in scripts/chile.py. Select an earlier month common to both series to expand history. Run `python3 scripts/chile.py` when due, then the tests and build below. Commit the validated `web/sources/chile.json` with your changes and push to main. The existing Pages workflow checks on the daily collection and on manual runs with refresh enabled. No API key is used. Every seven days it reads the complete CanadaBuys file, checks new and recent Chile index months and requests a new bulk edition if available. A new month triggers a full index review. The workflow keeps the previous comparison on collection failure and the previous dated bulk edition if the registry lags. The snapshot stores aggregates with separate check and source dates. Earlier editions remain in Git history.
 
 The masthead and tab icon use the same local `web/mark.svg` on the search page and guides. Keep it in sync with the bidwindow icon in the CoolCode directory. Edit colours and responsive layout in `web/style.css`, then rebuild and run the browser checks below.
 

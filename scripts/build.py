@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 from search_metadata import add_search_metadata
 from collect import load
 import sam_opportunities
+import chile
 from guides import write_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -128,6 +129,15 @@ def build(root=ROOT):
         if view.is_file():
             content = view.read_text(encoding="utf-8")
             view.write_text(content.replace("<!-- sam-opportunities -->", sam_opportunities.render(stage)), encoding="utf-8")
+        comparison = stage / "chile/index.html"
+        if comparison.is_file():
+            data = json.loads((stage / "sources/chile.json").read_text())
+            chile.validate(data)
+            last = data['months'][-1]
+            summary = (f"{escape(last['month'])} · CanadaBuys published {last['canadabuys']:,} notices. "
+                       f"ChileCompra indexed {last['notices']:,} processes. "
+                       f"Checked {escape(data['checked_at'][:10])} UTC.")
+            comparison.write_text(comparison.read_text().replace("<!-- latest -->", summary))
         common = read_common_pages(root)
         links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common)
         marker = "<!-- common-use-links -->"
