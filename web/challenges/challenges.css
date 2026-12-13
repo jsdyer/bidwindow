@@ -1,0 +1,31 @@
+.source-view h1{font-size:clamp(1.8rem,3.4vw,2.7rem);margin:0;letter-spacing:-.045em}
+.source-view .lead{grid-template-columns:auto minmax(0,1fr);gap:.4rem 2rem}
+.source-view .fields{grid-template-columns:1.3fr .8fr .85fr 1.1fr;margin:1rem 0}
+#edition,.source-view .help{font-size:.9rem;margin:.5rem 0}
+.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin:.8rem 0}
+.actions button,#more{background:#f4edf9;border-color:#baa5c3;font-size:.88rem}
+.actions button:hover,button[aria-pressed=true]{color:white;background:var(--ink)}
+#count{margin:.9rem 0;font-weight:650}
+#list{margin-top:1.15rem;display:grid;gap:.7rem}
+#list article{border:1px solid var(--line);border-left:4px solid #8a6895;border-radius:.55rem;padding:.95rem 1.15rem;scroll-margin:1rem}
+#list article.highlight{border-left-color:#16796e}
+#list h3{font-size:1.2rem}
+#list .note{padding:.6rem .8rem;background:#e7f6f1;border-radius:.4rem;margin:.65rem 0}
+#list .note p{margin:.25rem 0}
+#list .meta{font-size:.8rem;letter-spacing:.02em}
+#list summary{color:#532965;font-weight:650;cursor:pointer}
+#list ul{list-style:none;padding:0}
+#list li{font-size:.93rem;margin:.65rem 0}
+#years,#sources{margin-top:1.6rem;scroll-margin-top:1rem}
+#years h2:nth-of-type(2){margin-top:2rem}
+#trend button,#outcomes div{display:grid;width:100%;align-items:center;grid-template-columns:5.4rem minmax(0,1fr) 3rem;gap:.85rem;font-size:.9rem;text-align:left;padding:.32rem .55rem;border:1px solid transparent;background:white;border-radius:.3rem;line-height:1.2}
+#trend button:hover,#trend button[aria-pressed=true]{background:#f1e8f8;color:var(--ink);border-color:#71607b}
+.track{background:#f0edf1;height:.7rem;border-radius:.1rem}
+.track i{display:block;height:100%;border-radius:.1rem;background:#79518c}
+#outcomes .track i{background:#18786c}
+#outcomes div{grid-template-columns:minmax(10rem,1fr) minmax(0,2fr) 3rem;padding:.5rem 0}
+#outcomes{margin-bottom:1rem}
+#change{border-left:3px solid #79518c;padding-left:.7rem}
+#years .links{margin-top:1rem}
+@media(max-width:800px){.source-view .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.source-view .lead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.source-view .fields{grid-template-columns:minmax(0,1fr)}#outcomes div{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 2rem}#trend button{gap:.5rem;grid-template-columns:4.7rem 1fr 2rem}#list article{padding:.75rem}.source-view .search{padding:.9rem}}

@@ -57,6 +57,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: python3 scripts/nigeria.py
+      - name: Refresh tribunal index when due
+        id: tribunal
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.refresh == true)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python3 scripts/challenges.py
       - name: Test the application
         run: node --test tests/*.test.mjs
       - name: Test the builder
@@ -82,7 +88,7 @@ jobs:
       - name: Check application in a browser
         run: python3 tests/browser_smoke.py
       - name: Retain validated snapshot
-        if: github.ref == 'refs/heads/main' && (steps.capture.outcome == 'success' || steps.external.outcome == 'success' || steps.chile.outcome == 'success' || steps.nigeria.outcome == 'success')
+        if: github.ref == 'refs/heads/main' && (steps.capture.outcome == 'success' || steps.external.outcome == 'success' || steps.chile.outcome == 'success' || steps.nigeria.outcome == 'success' || steps.tribunal.outcome == 'success')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -90,6 +96,7 @@ jobs:
           if test -f web/sources/sam-opportunities.json; then git add -- web/sources/sam-opportunities.json; fi
           if test "${{ steps.chile.outcome }}" = success; then git add -- web/sources/chile.json; fi
           if test "${{ steps.nigeria.outcome }}" = success; then git add -- web/sources/nigeria.json; fi
+          if test "${{ steps.tribunal.outcome }}" = success; then git add -- web/sources/challenges.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "data: retain validated tender snapshots"
             git push origin HEAD:main

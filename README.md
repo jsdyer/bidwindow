@@ -9,7 +9,14 @@ Open Deadline history to see the share extended by buyer and follow each change 
 Search the U.S. solicitation sample by title, agency or notice ID. Filter by response date and open the official SAM.gov notice to check for amendments.
 Open Canada & Chile and select a month to compare the two portals with the same month one year earlier. In Chilean regions, choose a buying office region to see how long bidders had.
 Open Canada & Nigeria to see how often buyers allowed more than a month. Pick a duration to follow across years and change either buying method to see how the mix affects the results.
+Open [Bid challenges](https://coolcode.ca/bidwindow/challenges/) to trace a Canadian International Trade Tribunal procurement file. Choose One bond, two bidders for a paired dispute or What did the court do? to compare selected judicial reviews. The year filter finds matching publications and each file includes its full saved sequence.
 <!-- /coolcode:guide -->
+
+## Bid challenges
+
+Run `python3 scripts/challenges.py` to check the [Tribunal's English procurement publication index](https://decisions.citt-tcce.gc.ca/citt-tcce/p/en/nav_date.do) when seven days have elapsed. The daily workflow does this without a key. Starting at 2016, we keep only publication metadata and original item links. Each annual set must match its published count and contain unique item numbers before replacing the snapshot. The two latest years refresh. A failure keeps the prior edition. Years without any entries can fail the completeness check until the first publication. Earlier captured years remain frozen. Dates and document categories follow the index. An exact, possibly combined file label defines a group. An unlabeled row stands alone. No automatic tender matching or outcome classification is attempted.
+
+The [2023–24 procurement review](https://www.citt-tcce.gc.ca/en/publications/2024-annual-report-procurement-reviews) informs the four selected cases. The [2024–25](https://www.citt-tcce.gc.ca/en/publications/annual-report-fiscal-year-ending-march-31-2025) and [2025–26](https://www.citt-tcce.gc.ca/en/publications/annual-report-fiscal-year-ending-march-31-2026) reports provide dated judicial review examples and closed-case counts. The latter also supplies a ten-year series of complaints received. These are separate, reviewed annual figures, never extrapolated from the index. Judicial review outcomes concern tribunal decisions and do not identify contract winners. Charts, filter terms and selections travel in the URL fragment. Searches run locally. CSV exports cover only matching publications, or the annual figures separately.
 
 ## Canada and Nigeria
 

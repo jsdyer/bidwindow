@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canadian bid challenges and judicial reviews · Bid Window · CoolCode</title>
+<meta name="description" content="Search Canadian International Trade Tribunal procurement decisions, explore challenges taken to court and compare ten years of complaints.">
+<link rel="canonical" href="https://coolcode.ca/bidwindow/challenges/">
+<link rel="icon" type="image/svg+xml" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="challenges.css">
+<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script><script type="module" src="explore.mjs"></script>
+</head><body>
+<a href="#search" class="skip">Skip to decisions</a>
+<header><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav><a href="#search">Decisions</a><a href="#years">Complaint trends</a><a href="#sources">Sources</a></nav></header>
+<nav class="tool-views" aria-label="Tool views"><a href="../">Canadian tenders</a><a href="./" aria-current="page">Bid challenges</a><a href="../us-opportunities/">U.S. solicitations</a><a href="../chile/">Canada &amp; Chile</a><a href="../nigeria/">Canada &amp; Nigeria</a></nav>
+<main class="source-view" id="main">
+<div class="lead">
+<div class="mast-title"><img src="../mark.svg" width="58" height="58" alt=""><div><p class="eyebrow">BID WINDOW</p><h1>Bid challenges</h1></div></div>
+<p class="intro">What happens when a supplier contests a federal bid? Trace the file from a tribunal ruling to a possible court review.</p>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+</div>
+<section id="search" class="search">
+<h2>Find a tribunal file</h2>
+<p class="help" id="edition" role="status">Reading the Canadian International Trade Tribunal index…</p>
+<div id="controls" hidden>
+<div class="fields">
+<label>Party, file or case note<input id="q" type="search" placeholder="e.g. EllisDon or PR-2023-010" maxlength="160" autocomplete="off"></label>
+<label>Publication year<select id="year"><option value="">All years</option></select></label>
+<label>Document type<select id="kind"><option value="">All types</option></select></label>
+<label>Explore<select id="topic"><option value="">All publications</option><option value="notes">Case studies</option><option value="court">Judicial review examples</option><option value="multi">Files with several publications</option></select></label>
+</div>
+<div class="actions"><button id="bond">One bond, two bidders</button><button id="court">What did the court do?</button><button id="surprise">Pick a match</button></div>
+<p id="count" aria-live="polite"></p>
+<div class="links"><a id="reset" href="./">Clear filters</a><a id="share">Link to these results</a><a id="download" download="bid-challenges.csv">Export matching CSV</a><a href="#years">Ten years of complaints ↓</a></div>
+</div></section>
+<div id="list"></div><button id="more" hidden>More files</button>
+<section id="years" class="search"><h2>Did more suppliers file complaints?</h2>
+<p>The Tribunal received 91 complaints in 2025–26, up from 86 a year earlier. A supplier can file more than one. Choose a fiscal year to compare it with the previous year.</p>
+<div id="trend"></div><p id="change" role="status"></p>
+<h2>How did cases end?</h2>
+<p>Switch between the two most recent reports. The cases closed include earlier filings and leave out unresolved complaints.</p>
+<div class="actions"><button id="older">2024–25</button><button id="newer">2025–26</button></div>
+<p id="balance"></p><div id="outcomes"></div>
+<p class="help">Each bar shows the share of all closed cases. A decision to open an inquiry does not settle its merits. A valid complaint does not guarantee compensation or a contract.</p>
+<div class="links"><a download="tribunal-fiscal-years.csv" id="series">Download annual figures CSV</a><a id="chart-share">Link to these charts</a></div>
+</section>
+<section id="sources" class="sources"><h2>What counts?</h2>
+<p>We group publications by the exact file label in the <a href="https://decisions.citt-tcce.gc.ca/citt-tcce/p/en/nav_date.do">Canadian International Trade Tribunal procurement index</a>. A combined label stays together. A publication without a label stands alone. Dates are the dates in the index. A file can span several years. Filtering by year or document type finds files with a matching publication. Open a file to see its entire saved sequence.</p>
+<p>A supplier’s complaint goes to the Tribunal. An application for judicial review asks the Federal Court of Appeal to review a Tribunal decision. Our selected notes distinguish those stages. Most files have no annotation. The absence of a note says nothing about a case’s outcome or any later review. A matching name alone does not connect a complaint to a CanadaBuys notice.</p>
+<p>The charts use fiscal years ending March 31. Their counts come from annual reports, independently of the index. The chart counts complaints received, not unique suppliers or published decisions.</p>
+<p>Sources include the Tribunal’s <a href="https://www.citt-tcce.gc.ca/en/publications/2024-annual-report-procurement-reviews">2023–24 procurement review</a> and <a href="https://www.citt-tcce.gc.ca/en/publications/annual-report-fiscal-year-ending-march-31-2025">2024–25</a> and <a href="https://www.citt-tcce.gc.ca/en/publications/annual-report-fiscal-year-ending-march-31-2026">2025–26 annual reports</a>. CoolCode independently summarizes the records. Check the linked originals for the Tribunal’s reasons.</p>
+<p>Filtering happens in your browser. Shared links include filter terms. The CSV includes matching publications only. <a href="../sources/challenges.json">Download the saved index</a> · <a href="https://github.com/jsdyer/bidwindow">Code and method</a></p>
+</section>
+</main></body></html>
