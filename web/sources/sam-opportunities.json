@@ -1,8 +1,15 @@
 {
-  "from": "2026-12-07",
-  "to": "2026-12-13",
-  "total": 1142,
+  "from": "2026-12-08",
+  "to": "2026-12-14",
+  "total": 987,
   "records": [
+    {
+      "notice": "210616f300ac45e4bbf5ee92f63779da",
+      "title": "Naval Base Guam Portable Toilets and Handwash Stations",
+      "posted": "2026-12-13",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP GLOBAL LOGISTICS SUPPORT.NAVSUP FLC YOKOSUKA.NAVSUP FLT LOG CTR  YOKOSUKA",
+      "deadline": "2026-12-15T10:00:00+09:00"
+    },
     {
       "notice": "f7a27408789b42a98b4890a21f617fb0",
       "title": "Marketplace for Acquisition of Professional Services (MAPS)",
@@ -683,13 +690,6 @@
       "deadline": "2026-12-28T16:30:00-04:00"
     },
     {
-      "notice": "8741b6ffc8a2421cbbf0f1968cd37625",
-      "title": "Naval Base Guam Portable Toilets and Handwash Stations",
-      "posted": "2026-12-11",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP GLOBAL LOGISTICS SUPPORT.NAVSUP FLC YOKOSUKA.NAVSUP FLT LOG CTR  YOKOSUKA",
-      "deadline": "2026-12-15T10:00:00+09:00"
-    },
-    {
       "notice": "842399372cb54ba2a2cf0af37136041e",
       "title": "4130--AHU 32 & 50 Cooling  Coil Replacement 583",
       "posted": "2026-12-11",
@@ -704,5 +704,5 @@
       "deadline": "2026-12-28T11:00:00-05:00"
     }
   ],
-  "checked_at": "2026-12-13T17:31:39+00:00"
+  "checked_at": "2026-12-14T05:45:40+00:00"
 }
