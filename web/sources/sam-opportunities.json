@@ -1,7 +1,7 @@
 {
   "from": "2026-12-10",
   "to": "2026-12-16",
-  "total": 977,
+  "total": 1046,
   "records": [
     {
       "notice": "fe3f36c8405f4f0c99446d176a338a1d",
@@ -32,6 +32,13 @@
       "deadline": "2027-01-15T16:30:00-04:00"
     },
     {
+      "notice": "fa9a1bb521044e5a89fecb446698af94",
+      "title": "OR FS FREWN602 28(1),  Road 28 Reconstruction",
+      "posted": "2026-12-16",
+      "agency": "TRANSPORTATION, DEPARTMENT OF.FEDERAL HIGHWAY ADMINISTRATION.690567 WESTERN FEDERAL LANDS DIV",
+      "deadline": "2027-01-19T14:00:00-08:00"
+    },
+    {
       "notice": "f854fe4046474665a21780c9b0f3675b",
       "title": "SWITCH, ETHERNET",
       "posted": "2026-12-16",
@@ -53,11 +60,32 @@
       "deadline": "2027-01-08T16:30:00-04:00"
     },
     {
+      "notice": "f733d2a642054fb28447d72c0758362e",
+      "title": "S208--Grounds Maintenance Service/Snow Removal  VA Oklahoma City health care  Base With four yearly options",
+      "posted": "2026-12-16",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.NETWORK CONTRACT OFFICE 19 (36C259)",
+      "deadline": "2026-12-21T14:00:00-06:00"
+    },
+    {
       "notice": "f632ddf5d9b044a19ad71abfdd9601b5",
       "title": "CLAMP,MATERIAL LIFT",
       "posted": "2026-12-16",
       "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
       "deadline": "2027-01-04T16:30:00-04:00"
+    },
+    {
+      "notice": "f56e3eef793949b3b43defa849cce5bb",
+      "title": "EPOXY OAP PRIMER",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA MARITIME.DLA MARITIME SHIPYARDS.DLA MARITIME - PEARL HARBOR",
+      "deadline": "2026-12-17T12:00:00-10:00"
+    },
+    {
+      "notice": "f4cdc87eca364df7a7f1ea8516052608",
+      "title": "Solicitation for a Concessions Business Opportunity to Operate Interpretive Tram Tours and Other Services at Shark Valley within Everglades National Park",
+      "posted": "2026-12-16",
+      "agency": "INTERIOR, DEPARTMENT OF THE.NATIONAL PARK SERVICE.SER SOUTHEAST REGION(50000)",
+      "deadline": "2027-01-26T12:00:00-05:00"
     },
     {
       "notice": "f4c3342b78ac406f93e831ca85b29dd1",
@@ -67,11 +95,25 @@
       "deadline": "2027-01-15T16:30:00-04:00"
     },
     {
+      "notice": "f4a67090326d4512818abdca186b10ea",
+      "title": "EIN Construction Manager as Advisor",
+      "posted": "2026-12-16",
+      "agency": "ENERGY, DEPARTMENT OF.ENERGY, DEPARTMENT OF.BROOKHAVEN NATL LAB -DOE CONTRACTOR",
+      "deadline": "2027-01-20T17:00:00-05:00"
+    },
+    {
       "notice": "f3f28b3939c84d4f8a8c54507449b59b",
       "title": "Flightline Pyrotechnic & Special Effects (GA Skies Air Show 2027)",
       "posted": "2026-12-16",
       "agency": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE MATERIEL COMMAND.AIR FORCE SUSTAINMENT CENTER.FA8501  OPL CONTRACTING AFSC/PZIO",
       "deadline": "2027-01-04T12:00:00-05:00"
+    },
+    {
+      "notice": "f321dc7a73b540dabd5f4c0456772c17",
+      "title": "Request for Quote: Tier 3 Freight Services - Incident Support **AMENDED - A0001**",
+      "posted": "2026-12-16",
+      "agency": "AGRICULTURE, DEPARTMENT OF.FOREST SERVICE.USDA-FS, INCIDENT PROCUREMENT LOGISTICS",
+      "deadline": "2026-12-28T17:00:00-08:00"
     },
     {
       "notice": "f26170d24fdc4b4092e27f1c75777503",
@@ -102,11 +144,25 @@
       "deadline": "2027-01-29T16:30:00-04:00"
     },
     {
-      "notice": "ec2fe3efa2f44c06890ff49b6d576f1a",
-      "title": "General Services Administration (GSA) Request for Lease Proposal (RLP): Solicitation No. 5MO0294",
+      "notice": "ee33de2670684d00b977017122c39ab8",
+      "title": "Air Force Contract Augmentation Program (AFCAP) VI",
       "posted": "2026-12-16",
-      "agency": "GENERAL SERVICES ADMINISTRATION.PUBLIC BUILDINGS SERVICE.PBS OFFICE OF LEASING",
-      "deadline": "2027-01-24T17:00:00-05:00"
+      "agency": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE MATERIEL COMMAND.AF INSTALLATION & MISSION SUPPORT CENTER.FA8051  772 ESS PKD",
+      "deadline": "2027-01-15T14:00:00-06:00"
+    },
+    {
+      "notice": "ebffb5efa06b4542ab728a4111ec7c82",
+      "title": "RFP SEAPORT NXG N0016427R3009 Aegis Adaptation NGMD Support Services",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSEA.NAVSEA WARFARE CENTER.NSWC CRANE",
+      "deadline": "2027-01-25T15:00:00-05:00"
+    },
+    {
+      "notice": "ebb86fa5e7bc419e939632cc18b6c10f",
+      "title": "NGA - Boosting Innovative GEOINT - Science & Technology Broad Agency Announcement (BIG-ST BAA): Topic # 07 – Lidar Analysis for Surface & Environmental Reconnaissance (LASER)",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.NATIONAL GEOSPATIAL-INTELLIGENCE AGENCY (NGA).ATTN: MS S84 - OCS",
+      "deadline": "2026-12-21T23:59:00-05:00"
     },
     {
       "notice": "eb00ab54202e4d09bde4b264fd338bb6",
@@ -114,6 +170,13 @@
       "posted": "2026-12-16",
       "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
       "deadline": "2027-01-21T16:30:00-04:00"
+    },
+    {
+      "notice": "ea204cb3c8c34956a9566e708044f0bf",
+      "title": "Environmentally Safe Electric Walk-in Oven",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR COMBAT COMMAND.FA4800  633 CONS PKP",
+      "deadline": "2026-12-28T12:00:00-05:00"
     },
     {
       "notice": "e8ff4c52c1c14adca4e6f19a88f61c0c",
@@ -137,11 +200,39 @@
       "deadline": "2027-01-08T16:30:00-04:00"
     },
     {
+      "notice": "e5b97b8fedf64bd382c2ae11706f9a74",
+      "title": "Total Channel Updates",
+      "posted": "2026-12-16",
+      "agency": "COURT SERVICES AND OFFENDER SUPERVISION AGENCY.COURT SERVICES AND OFFENDER SUPERVISION AGENCY.COURT SERVICES  OFFENDER SUPV AGCY",
+      "deadline": "2026-12-30T23:00:00-05:00"
+    },
+    {
       "notice": "e5634826a5d34ee382796bf8ac5fa4b4",
       "title": "59--CIRCUIT CARD ASSEMB, IN REPAIR/MODIFICATION OF",
       "posted": "2026-12-16",
       "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
       "deadline": "2027-01-15T16:30:00-04:00"
+    },
+    {
+      "notice": "e47dc2f73e8542e89fb05fecba27d53a",
+      "title": "C-130 HOUSING, ANTIFRICTION BEARING NSN: 2835010394351",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AVIATION OGDEN.DLA  AVIATION AT OGDEN, UT",
+      "deadline": "2027-01-18T23:59:00-05:00"
+    },
+    {
+      "notice": "e27ba8bc54e448809e4595bcd4ea12b3",
+      "title": "4610--Viera SPS Reverse Osmosis  (RO) Water System Replacement",
+      "posted": "2026-12-16",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.248-NETWORK CONTRACT OFFICE 8 (36C248)",
+      "deadline": "2027-01-22T01:00:00-05:00"
+    },
+    {
+      "notice": "e208319f71a04b0a83fbb1a1790b4fa5",
+      "title": "Support services for the planning and execution of the Military Health System Research Symposium for the Defense Health Agency in Support of the Assistant Secretary of War for Health Affairs",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEFENSE HEALTH AGENCY (DHA).DEFENSE HEALTH AGENCY",
+      "deadline": "2027-01-18T12:00:00-05:00"
     },
     {
       "notice": "e0c4fa9918bf48be9480945d91700970",
@@ -156,6 +247,20 @@
       "posted": "2026-12-16",
       "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.AMC.ACC.ACC-OO.409TH CSB.0409 AQ HQ     CONTRACT",
       "deadline": "2027-01-29T14:00:00+02:00"
+    },
+    {
+      "notice": "df5ca3964d6b442d8d016529ef677832",
+      "title": "Z2DA--523A4-CSI-288 3.0T MRI Site Prep - Design Build  West Roxbury VA Medical Center (VAMC_  West Roxbury, MA",
+      "posted": "2026-12-16",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.PCAC (36C776)",
+      "deadline": "2027-01-14T13:00:00-05:00"
+    },
+    {
+      "notice": "ddb49240084944668c79ab66818ed429",
+      "title": "Q301--Reference and Esoteric Laboratory Testing",
+      "posted": "2026-12-16",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.242-NETWORK CONTRACT OFFICE 02 (36C242)",
+      "deadline": "2026-12-31T15:00:00-05:00"
     },
     {
       "notice": "ddb16f580fe94849b0dd396052579988",
@@ -179,6 +284,13 @@
       "deadline": "2027-01-15T14:00:00-07:00"
     },
     {
+      "notice": "d9240cff0112480793dbf7c8f8e4c76f",
+      "title": "Joerns ProCair Plus Mattresses (Brand Name Only)",
+      "posted": "2026-12-16",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.255-NETWORK CONTRACT OFFICE 15 (36C255)",
+      "deadline": "2026-12-22T13:00:00-06:00"
+    },
+    {
       "notice": "d6a799e9eb2e4b32ad9aa28795257d82",
       "title": "F/A-18 E-G, LTC, Flight Control Surfaces",
       "posted": "2026-12-16",
@@ -191,13 +303,6 @@
       "posted": "2026-12-16",
       "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.252-NETWORK CONTRACT OFFICE 12 (36C252)",
       "deadline": "2026-11-19T09:00:00-06:00"
-    },
-    {
-      "notice": "d4fea9f926fa4160a9e478cfcacf4304",
-      "title": "Y1DA--CON-NRM 653-27-101 Refresh Halls And Walls B1",
-      "posted": "2026-12-16",
-      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.260-NETWORK CONTRACT OFFICE 20 (36C260)",
-      "deadline": "2027-01-22T23:00:00-08:00"
     },
     {
       "notice": "d4c1443bd3ee463b9ec3be936b9af805",
@@ -221,6 +326,27 @@
       "deadline": "2027-01-29T14:00:00-04:00"
     },
     {
+      "notice": "d0ee58d254d04ac1a50dc0a3eb94793f",
+      "title": "Ladder Truck Engine Replacement",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.USMC.MARCORP I&L.MARINE CORPS INSTALLATIONS COMMAND.MCIEAST.COMMANDING GENERAL",
+      "deadline": "2027-01-05T12:00:00-04:00"
+    },
+    {
+      "notice": "ced85aab43214633bc52b2e0cd014ca7",
+      "title": "MilLife Learning Management System Support Service",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP OTHER HCA.CNIC.COMMANDER NAVY INSTALLATIONS CMD",
+      "deadline": "2027-02-01T10:00:00-06:00"
+    },
+    {
+      "notice": "ce8ac307868b47c2a957be7445a2a625",
+      "title": "MathWorks Licenses (Matlab) 2027",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE MATERIEL COMMAND.AIR FORCE TEST CENTER.FA9101  AEDC PKP   PROCRMNT BR",
+      "deadline": "2026-12-18T13:00:00-06:00"
+    },
+    {
       "notice": "ce1a9b6e6bfe45ab9aeae47ed056d8bc",
       "title": "RING,MATING,SEAL",
       "posted": "2026-12-16",
@@ -242,11 +368,25 @@
       "deadline": "2027-01-15T23:59:00-07:00"
     },
     {
+      "notice": "cb13efbc4763493d8253d73f72355d62",
+      "title": "Fort Rucker Aviation Maintenance (FRAM II) Solicitation Notice",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.AMC.ACC.ACC-CTRS.ACC RSA.W6QK ACC-RSA",
+      "deadline": "2027-01-07T11:00:00-06:00"
+    },
+    {
       "notice": "c90a023bc8394e378d10e57d3b359eac",
       "title": "Catered Meal Services for the 52nd Troop Command",
       "posted": "2026-12-16",
       "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.NATIONAL GUARD BUREAU.JFHQ USPFO ME.USPFO ME PROCUREMENT.W7NC USPFO ACTIVITY ME ARNG",
       "deadline": "2027-01-13T13:00:00-05:00"
+    },
+    {
+      "notice": "c669a39cff624cd2899ed01fc7c2fb34",
+      "title": "F-16 Transducer, Motional",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AVIATION OGDEN.DLA  AVIATION AT OGDEN, UT",
+      "deadline": "2027-01-18T23:59:00-07:00"
     },
     {
       "notice": "c5dfc82fb70b48729ba47da0cc66f921",
@@ -268,6 +408,41 @@
       "posted": "2026-12-16",
       "agency": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA MARITIME.DLA MARITIME MECHANICSBURG.SPRMM1 DLA MECHANICSBURG",
       "deadline": "2027-01-29T16:30:00-04:00"
+    },
+    {
+      "notice": "c3be0b1680de4fbc88a5826acf20d651",
+      "title": "NAMCE TEMPORARY FACILITIES, NAVAL AIR STATION OCEANA, VIRGINIA BEACH, VA",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVFAC.NAVFAC ATLANTIC CMD.NAVFAC MID-ATLANTIC.NAVFACSYSCOM MID-ATLANTIC",
+      "deadline": "2027-01-15T14:00:00-05:00"
+    },
+    {
+      "notice": "c1ffbcfd29094820a2de50a1e3e19f7e",
+      "title": "6515--Patient Lifts and Slings for In Home Use",
+      "posted": "2026-12-16",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.STRATEGIC ACQUISITION CENTER FREDERICKSBURG (36C10G)",
+      "deadline": "2026-12-29T12:00:00-05:00"
+    },
+    {
+      "notice": "c0f0d83b4d8c484888cddfed0dc8c482",
+      "title": "Elbow Pipe",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA MARITIME.DLA MARITIME SHIPYARDS.DLA MARITIME - PEARL HARBOR",
+      "deadline": "2026-12-18T12:00:00-10:00"
+    },
+    {
+      "notice": "c0854125ada3413690d0a706e7cc9568",
+      "title": "North and South Caverns Detector Mezzanines",
+      "posted": "2026-12-16",
+      "agency": "ENERGY, DEPARTMENT OF.ENERGY, DEPARTMENT OF.FERMILAB - DOE CONTRACTOR",
+      "deadline": "2027-01-04T17:00:00-06:00"
+    },
+    {
+      "notice": "c0738afb159741bfbaf19042b2cdfc18",
+      "title": "FY 27 Fire Department Trainer Maintenance & Winterization/De-Winterization",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE GLOBAL STRIKE COMMAND.FA4528  5 CONS",
+      "deadline": "2027-01-06T15:00:00-06:00"
     },
     {
       "notice": "beb2a17bdbd04be5ada79fa31f5829c5",
@@ -305,6 +480,13 @@
       "deadline": "2027-01-15T16:30:00-04:00"
     },
     {
+      "notice": "b860b1344fb5450d896d0c5aeae42138",
+      "title": "Replacement Heat Exchanger Coils (AJAX Boiler Inc.) — Parts Only",
+      "posted": "2026-12-16",
+      "agency": "JUSTICE, DEPARTMENT OF.FEDERAL PRISON SYSTEM / BUREAU OF PRISONS.FCI SHERIDAN",
+      "deadline": "2026-12-18T11:00:00-08:00"
+    },
+    {
       "notice": "b13c7739e4e24d56adb514c00c266645",
       "title": "Evolv Metal Detectors",
       "posted": "2026-12-16",
@@ -326,6 +508,20 @@
       "deadline": "2027-01-04T16:30:00-04:00"
     },
     {
+      "notice": "af351f344cb4471da3dd5aff7365d5da",
+      "title": "MULTIPLE BARRACKS BUILDING 1245 and 1246 RENOVATIONS BEAUFORT SOUTH CAROLINA MARINE CORPS BASES",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVFAC.NAVFAC ATLANTIC CMD.NAVFAC MID-ATLANTIC.NAVFACSYSCOM MID-ATLANTIC",
+      "deadline": "2026-12-21T14:00:00-05:00"
+    },
+    {
+      "notice": "ad93146c3bf94bc38f9df14f9e0f27e3",
+      "title": "PKB Multiple Style DJI Drones (Commodity)",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE GLOBAL STRIKE COMMAND.FA4613  90 CONS PK",
+      "deadline": "2026-12-18T12:00:00-07:00"
+    },
+    {
       "notice": "ad236b79534a4655b4c2bce781d3d5d6",
       "title": "ROTOR,LOW PRESSURE",
       "posted": "2026-12-16",
@@ -340,6 +536,13 @@
       "deadline": "2027-02-05T16:30:00-04:00"
     },
     {
+      "notice": "aa9af50632834cfb8c1523ced3070509",
+      "title": "Sources Sought NSN 5999010894562 RELAY-SWITCH",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AVIATION HUNTSVILLE.DLA AVIATION AT HUNTSVILLE, AL",
+      "deadline": "2027-01-15T17:00:00-06:00"
+    },
+    {
       "notice": "aa7847fbe467403cbc3eec35b33b1579",
       "title": "Brand Name Cummins Engine Replacement",
       "posted": "2026-12-16",
@@ -352,6 +555,34 @@
       "posted": "2026-12-16",
       "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION NORTH ATLANTIC.ENDIST NEW ENGLAND.W2SD ENDIST NEW ENGLAND",
       "deadline": "2027-02-01T13:00:00-05:00"
+    },
+    {
+      "notice": "a8ec0aaf1c5b4b6fbc6bb7aaa827b621",
+      "title": "Wilson Lagoon Sewer Upgrades, Wilson Lake Project USACE",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION NORTHWESTERN.ENDIST KANSAS CITY.W071 ENDIST KANSAS CITY",
+      "deadline": "2027-01-12T14:00:00-06:00"
+    },
+    {
+      "notice": "a85fa8dc82b34fce9426d94ed5b8f5a6",
+      "title": "Y1DA--CON-NRM 653-27-101 Refresh Halls And Walls B1",
+      "posted": "2026-12-16",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.260-NETWORK CONTRACT OFFICE 20 (36C260)",
+      "deadline": "2027-01-22T23:00:00-08:00"
+    },
+    {
+      "notice": "a6c9883ed94b43abab2fc6ca129aef60",
+      "title": "Bowling Alley Concessionaire (NAF)",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR COMBAT COMMAND.FA4800  633 CONS PKP",
+      "deadline": "2027-02-01T16:30:00-05:00"
+    },
+    {
+      "notice": "a6c4238e9d13487d919505c1bd7754da",
+      "title": "Transformer Oil Analysis Services",
+      "posted": "2026-12-16",
+      "agency": "ENERGY, DEPARTMENT OF.ENERGY, DEPARTMENT OF.FERMILAB - DOE CONTRACTOR",
+      "deadline": "2026-01-06T16:00:00-06:00"
     },
     {
       "notice": "a4ad7b38079548a1bd629669a0a51d2f",
@@ -396,11 +627,25 @@
       "deadline": "2027-01-15T16:30:00-04:00"
     },
     {
+      "notice": "a0c7f6172d284999a3a6f0e61fa3e244",
+      "title": "J065--Bone Densitometer Service (w/o WD)",
+      "posted": "2026-12-16",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.262-NETWORK CONTRACT OFFICE 22 (36C262)",
+      "deadline": "2026-12-28T17:00:00-05:00"
+    },
+    {
       "notice": "a0ae96bb7356419f8e496d65293f95c0",
       "title": "DRAWER,ELECTRICAL E",
       "posted": "2026-12-16",
       "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
       "deadline": "2027-01-05T16:30:00-04:00"
+    },
+    {
+      "notice": "9dc928ccbc3b4781b19a713aa5ae45df",
+      "title": "RFQ LAAD 2027 EXHIBIT BOOTH BUILD",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.WASHINGTON HEADQUARTERS SERVICES (WHS).WASHINGTON HEADQUARTERS SERVICES",
+      "deadline": "2027-01-04T12:00:00-05:00"
     },
     {
       "notice": "9ca3cdb9a8de43b4ba77cbbbfa00237c",
@@ -424,6 +669,20 @@
       "deadline": "2026-12-28T16:00:00-06:00"
     },
     {
+      "notice": "9883955780e7410f91c629405855340c",
+      "title": "DSO Pitch Day 2027",
+      "posted": "2026-12-16",
+      "agency": "DEPT OF DEFENSE.DEFENSE ADVANCED RESEARCH PROJECTS AGENCY  (DARPA).DEF ADVANCED RESEARCH PROJECTS AGCY",
+      "deadline": "2027-03-09T12:00:00-05:00"
+    },
+    {
+      "notice": "98265c7dbd95499c89cc337838e6b101",
+      "title": "3419--VR&E Laser Equipment Acquisition for Veteran",
+      "posted": "2026-12-16",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.VETERANS BENEFITS ADMIN (36C10D)",
+      "deadline": "2026-12-22T11:00:00-05:00"
+    },
+    {
       "notice": "977a0cb41d5d4a3383199f1f7f743642",
       "title": "PMS Modernization: Pre-RFI Discovery, Requirements, and Market Research Support",
       "posted": "2026-12-16",
@@ -431,278 +690,19 @@
       "deadline": "2026-12-28T17:00:00-05:00"
     },
     {
+      "notice": "952520a1a394414a9cbf966001ded9ca",
+      "title": "Z2DA--652-24-101 Improve Electrical Distribution",
+      "posted": "2026-12-16",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.246-NETWORK CONTRACTING OFFICE 6 (36C246)",
+      "deadline": "2026-12-02T17:00:00-05:00"
+    },
+    {
       "notice": "94db801ea334406db1c676d86eb51021",
       "title": "I-STAT Middleware",
       "posted": "2026-12-16",
       "agency": "DEPT OF DEFENSE.DEFENSE HEALTH AGENCY (DHA).DEFENSE HEALTH AGENCY",
       "deadline": "2026-12-21T10:00:00-06:00"
-    },
-    {
-      "notice": "9171f31a83ad442b8a168ae2b8ca3c51",
-      "title": "US Army Corps of Engineers (USACE) Seeking Leased Space in Orlando, FL",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION SOUTH ATLANTIC.ENDIST MOBILE.W074 ENDIST MOBILE",
-      "deadline": "2027-01-15T23:59:00-05:00"
-    },
-    {
-      "notice": "89ebd4465261415b8023a621b619afed",
-      "title": "BASE, ANTENNA SUPP",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2027-01-04T16:30:00-04:00"
-    },
-    {
-      "notice": "86ac12e3991e471eba66d09c2ede37c2",
-      "title": "CIRCUIT CARD ASSEMB",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2026-12-28T16:30:00-04:00"
-    },
-    {
-      "notice": "8684956f575d472b8b1b9a663b2ec75c",
-      "title": "MOTOR,A.C.",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA MARITIME.DLA MARITIME MECHANICSBURG.SPRMM1 DLA MECHANICSBURG",
-      "deadline": "2027-01-15T16:30:00-04:00"
-    },
-    {
-      "notice": "85777f2612b2485a8db47b1db37bd9ba",
-      "title": "PUMP,AXIAL PISTONS",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2026-12-31T16:30:00-04:00"
-    },
-    {
-      "notice": "846aa1bb09764a8788ec82378118a26a",
-      "title": "Demolition of an existing building, Site Improvements and construction of a Modular Office Building at the US Merchant Marine Academy Campus, Kings Point, NY",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION NORTH ATLANTIC.ENDIST NEW YORK.W2SD ENDIST NEW YORK",
-      "deadline": "2026-12-15T14:00:00-05:00"
-    },
-    {
-      "notice": "83892380ab264c91b012bc1943933200",
-      "title": "TRAILER,BOAT MOVING",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2027-01-15T16:30:00-04:00"
-    },
-    {
-      "notice": "828f64af9eb14de79b9e10d83a303d73",
-      "title": "DISPLAY UNIT, MULTI",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2026-12-31T16:30:00-04:00"
-    },
-    {
-      "notice": "81f23e94ba2543cfa36c428ddddfa4af",
-      "title": "SLING",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2027-01-14T16:30:00-04:00"
-    },
-    {
-      "notice": "80973c5c2a6a4e0ab3f52b93f0162379",
-      "title": "AMENDMENT 1 36C25627R0012_SOLICITATION_NOTICE_REPLACE PERIMETER SECURITY FENCE",
-      "posted": "2026-12-16",
-      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.256-NETWORK CONTRACT OFFICE 16 (36C256)",
-      "deadline": "2027-01-15T14:00:00-06:00"
-    },
-    {
-      "notice": "7e317023c3504e27ab60a6a9308b7101",
-      "title": "EW RECEIVER DISPLAY",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2027-01-15T16:30:00-04:00"
-    },
-    {
-      "notice": "7d09b10ecc0e40ff927822a25e3de2ca",
-      "title": "AMENDMENT 0001- H399--Vertical Lift Inspection Services  VA Sierra Nevada Healthcare System",
-      "posted": "2026-12-16",
-      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.261-NETWORK CONTRACT OFFICE 21 (36C261)",
-      "deadline": "2026-12-27T13:00:00-08:00"
-    },
-    {
-      "notice": "7bf589976a224111bcedcc240c00a2b8",
-      "title": "ECD DOOR",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2027-01-15T16:30:00-04:00"
-    },
-    {
-      "notice": "7a4435b5e3ca401895b10b9869f6bc1f",
-      "title": "Alfred A. Arraj United States Courthouse Chamber A1038 Paint Refresh Project",
-      "posted": "2026-12-16",
-      "agency": "GENERAL SERVICES ADMINISTRATION.PUBLIC BUILDINGS SERVICE.PBS PROJECT DELIVERY ZONES 5-7 - ROCKY MOUNTAIN BRANCH",
-      "deadline": "2027-01-22T15:00:00-06:00"
-    },
-    {
-      "notice": "7983718dbf264aa9acd50901a2a210b2",
-      "title": "15--TANK,FUEL,AIRCRAFT",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AVIATION PHILADELPHIA.DLA AVIATION AT PHILADELPHIA, PA",
-      "deadline": "2027-01-15T14:00:00-04:00"
-    },
-    {
-      "notice": "77c098ae38c0499ca42de3e334b103db",
-      "title": "EUR/ATHENS - Cleaning services for various residential properties in Attica.",
-      "posted": "2026-12-16",
-      "agency": "STATE, DEPARTMENT OF.STATE, DEPARTMENT OF.AMERICAN EMBASSY ATHENS",
-      "deadline": "2026-12-18T00:00:00+02:00"
-    },
-    {
-      "notice": "7663e237ce20430ca80fdb0f315e9df4",
-      "title": "UV VIS NIR SPECTROMETER",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE MATERIEL COMMAND.AIR FORCE SUSTAINMENT CENTER.FA8571  MAINT CONTRACTING AFSC PZIM",
-      "deadline": "2026-12-22T12:00:00-05:00"
-    },
-    {
-      "notice": "762b3ae7d7ef40bfb4b1fb4a1d7d268c",
-      "title": "HOSE REEL UNIT,FIRE",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2026-12-16T16:30:00-04:00"
-    },
-    {
-      "notice": "75c91fc272c048629d41f7aca5a42b8f",
-      "title": "56 -- valve body insul",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2026-10-05T23:59:00-04:00"
-    },
-    {
-      "notice": "75401d8c8de94b578e55605a7b18362f",
-      "title": "INDICATOR,PRESSURE",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2026-12-31T16:30:00-04:00"
-    },
-    {
-      "notice": "74264dff35d1476db7b018407a90553f",
-      "title": "MAST",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2026-12-31T16:30:00-04:00"
-    },
-    {
-      "notice": "731cb6cb799e44d89a1f5011f2dc6f13",
-      "title": "16--TCA, IN REPAIR/MODIFICATION OF",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS PHILADELPHIA.NAVSUP WEAPON SYSTEMS SUPPORT",
-      "deadline": "2027-01-15T17:00:00-04:00"
-    },
-    {
-      "notice": "72f874b886bb4d54b20c983e35774956",
-      "title": "POWER DISTRIBUTION",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA MARITIME.DLA MARITIME MECHANICSBURG.SPRMM1 DLA MECHANICSBURG",
-      "deadline": "2027-01-29T16:30:00-04:00"
-    },
-    {
-      "notice": "6fabb6405b73478399a93c1d8749ac4c",
-      "title": "IGITAL RECEIVER MO",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS PHILADELPHIA.NAVSUP WEAPON SYSTEMS SUPPORT",
-      "deadline": "2027-01-29T14:00:00-04:00"
-    },
-    {
-      "notice": "6fa2d848372a43078f2501aab551f769",
-      "title": "JOYSTICK,DATA ENTRY",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2026-12-18T16:30:00-04:00"
-    },
-    {
-      "notice": "6eae80a2ecbc451c87c03f0da11b9a6c",
-      "title": "DISCHARGE MODULE",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA MARITIME.DLA MARITIME MECHANICSBURG.SPRMM1 DLA MECHANICSBURG",
-      "deadline": "2027-01-29T16:30:00-04:00"
-    },
-    {
-      "notice": "6eab5f80d4144c9caa2c4f4e478abf50",
-      "title": "**SOLE SOURCE RFP to Bird-Johnson Propeller Company** Navy Propulsor and Propellers",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSEA.NAVSEA WARFARE CENTER.NSWC PHILADELPHIA DIV",
-      "deadline": "2027-01-13T13:00:00-05:00"
-    },
-    {
-      "notice": "6a77210c88d743a7ae11ec6a1d7053d6",
-      "title": "Z2DZ--518-20-103 Exterior Envelope Upgrades, BLDG 2 - FY27 NRM",
-      "posted": "2026-12-16",
-      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.241-NETWORK CONTRACT OFFICE 01 (36C241)",
-      "deadline": "2027-01-21T16:00:00-05:00"
-    },
-    {
-      "notice": "69921bb32c214481a027c7ed3b4451ea",
-      "title": "WIRING HARNESS ASSE",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA LAND.DLA LAND WARREN MICHIGAN.DLA LAND WARREN",
-      "deadline": "2027-01-16T16:30:00-05:00"
-    },
-    {
-      "notice": "680208151bde425885e55127128c14c3",
-      "title": "ALCON ACTIVE SENTRY HANDPIECES",
-      "posted": "2026-12-16",
-      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.246-NETWORK CONTRACTING OFFICE 6 (36C246)",
-      "deadline": "2026-12-23T09:00:00-05:00"
-    },
-    {
-      "notice": "66321daddbc249fe9fc1dd6fefc214c3",
-      "title": "Boiler Plant O2 Sensors",
-      "posted": "2026-12-16",
-      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.260-NETWORK CONTRACT OFFICE 20 (36C260)",
-      "deadline": "2026-12-29T10:00:00-05:00"
-    },
-    {
-      "notice": "63babf984eca4d4caf570841d0bdffdd",
-      "title": "CON | Z2DA | REPLACE CHILLER 1 B104 | 580-24-111 | AMEND 002",
-      "posted": "2026-12-16",
-      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.256-NETWORK CONTRACT OFFICE 16 (36C256)",
-      "deadline": "2027-01-06T14:00:00-06:00"
-    },
-    {
-      "notice": "614e97375f074f69ae2e140a8474ef8c",
-      "title": "28--ROTOR,COMPRESSOR,AI- AND SIMILAR REPLACEMENT PARTS, IN REPAIR/MODIFICATION OF",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS PHILADELPHIA.NAVSUP WEAPON SYSTEMS SUPPORT",
-      "deadline": "2026-12-31T16:30:00-04:00"
-    },
-    {
-      "notice": "612619513b46466795cb9e5aa9f3e596",
-      "title": "Repair Salt Shed",
-      "posted": "2026-12-16",
-      "agency": "HOMELAND SECURITY, DEPARTMENT OF.US COAST GUARD.BASE CAPE COD",
-      "deadline": "2026-12-17T12:00:00-05:00"
-    },
-    {
-      "notice": "5f786e8d32ff4a5c959ab01ff3169297",
-      "title": "SOLDER",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2027-01-05T16:30:00-05:00"
-    },
-    {
-      "notice": "5e20066fd6954ba39b5730bc4b1bfb54",
-      "title": "F-16 AIS Test Station Components",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AVIATION OGDEN.DLA  AVIATION AT OGDEN, UT",
-      "deadline": "2027-02-05T23:59:00-07:00"
-    },
-    {
-      "notice": "5dc21a9145354dd7aa819d3902ae0247",
-      "title": "Preventive Maintenance and Repair Services for Radiology Contrast Auto-Injectors-Moncrief Army Health Clinic, Fort Jackson, SC",
-      "posted": "2026-12-16",
-      "agency": "DEPT OF DEFENSE.DEFENSE HEALTH AGENCY (DHA).DEFENSE HEALTH AGENCY",
-      "deadline": "2026-12-28T12:00:00-05:00"
-    },
-    {
-      "notice": "5d2569fdbb594231a2dbd301d2309078",
-      "title": "EUR/ATHENS -  AC Unit inspection, maintenance, repair, installation, and removal at Attica Residences.",
-      "posted": "2026-12-16",
-      "agency": "STATE, DEPARTMENT OF.STATE, DEPARTMENT OF.AMERICAN EMBASSY ATHENS",
-      "deadline": "2026-12-18T00:00:00+02:00"
     }
   ],
-  "checked_at": "2026-12-16T17:27:12+00:00"
+  "checked_at": "2026-12-16T22:41:27+00:00"
 }
