@@ -1,4 +1,4 @@
-import {dateAtSourceOffset, dateAfter, selectNotices, noticeSearch, exportCsv, groupNotices, shifted} from './model.mjs';
+import {dateAtSourceOffset, dateAfter, selectNotices, noticeSearch, exportCsv, groupNotices, shifted, awardsURL, departmentLabel} from './model.mjs';
 const $ = id => document.getElementById(id);
 const inputs = ['focus','query','region','category','window','asof','amended','change','published','buyer','type','ref','sort'];
 const groups={region:'Where is delivery requested?',buyer:'Who is buying?',category:'What are buyers looking for?',type:'What kind of request is it?',day:'When do notices close?',year:'How far ahead do deadlines go?'};
@@ -36,7 +36,7 @@ function restore(params){
     else if(key==='asof')$(key).value=/^\d{4}-\d\d-\d\d$/.test(value)?value:dateAtSourceOffset();
     else {
       if(['buyer','type','region','category'].includes(key)&&value&&![...$(key).options].some(o=>o.value===value))
-        $(key).add(new Option(value+' (absent from this file)',value));
+        $(key).add(new Option((key==='buyer' && departmentLabel(value)) || value+' (absent from this file)',value));
       $(key).value=value;
     }
   }
@@ -65,6 +65,9 @@ function details(r){
   if(r.url)actions.append(link('Buyer’s notice ↗',r.url));
   actions.append(link('Find on CanadaBuys ↗',noticeSearch(r)),link('Link to this notice',resultsLink({ref:r.ref})),link('Look for this reference in contract disclosures','/contractpatterns/#q='+encodeURIComponent(r.sol||r.ref)));
   const related=el('p','','links');
+  const awards=awardsURL(r.buyer);
+  if(awards)related.append(link('Who has won contracts from this buyer?',awards),
+    el('small','Contract Patterns ranks suppliers across this department. The list does not establish who won this tender.'));
   if(r.buyer)related.append(link('More from this buyer',resultsLink({buyer:r.buyer,by:'region'})));
   for(const region of r.delivery)related.append(link('More in '+region,resultsLink({region,by:'buyer'})));
   detail.prepend(summary);detail.append(dl,actions,related);box.append(detail);return box;
@@ -170,7 +173,7 @@ try{
   // Back then restores a typed search even when it never appeared in the URL.
   document.addEventListener('click',e=>{
     const a=e.target.closest('a');
-    if(e.target.closest('#surprise')||(a&&a.origin===location.origin&&a.pathname.startsWith(new URL('./',location.href).pathname)))
+    if(e.target.closest('#surprise')||(a&&a.origin===location.origin&&(a.pathname.startsWith(new URL('./',location.href).pathname)||a.pathname.startsWith('/contractpatterns/'))))
       history.replaceState({bidFilters:read(),visible,expanded},'');
   },true);
   expanded=!!history.state?.expanded;

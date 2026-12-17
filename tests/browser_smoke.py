@@ -23,6 +23,14 @@ def main():
                 errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
                 url=f"http://127.0.0.1:{http.server_port}/bidwindow/"
                 page.goto(url);expect(page.locator("#count")).to_contain_text(f"{len(records):,} of {len(records):,}")
+                page.goto(url+'?buyer=department%3Assc-spc#matches')
+                expect(page.locator('#buyer')).to_have_value('department:ssc-spc')
+                count=sum(n['buyer'] in ['Shared Services Canada','Shared Services Canada (SSC)'] for n in records)
+                expect(page.locator('#count')).to_contain_text(f"{count:,} of")
+                if count:
+                    assert page.locator('#results a[href*="contractpatterns/recipients"]').first.get_attribute('href').endswith('#buyer=ssc-spc&rank=value')
+                page.goto(url)
+                expect(page.locator("#count")).to_contain_text(f"{len(records):,} of {len(records):,}")
                 # Exercise actual mobile links, including a typed search and Back.
                 page.set_viewport_size({"width":320,"height":760})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

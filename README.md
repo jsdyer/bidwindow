@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer.
+Open a Shared Services Canada notice and choose Who has won contracts from this buyer? to rank suppliers by reported award value in Contract Patterns. These awards cover the department and can involve unrelated work.
 Archive scanning tenders checks English and French titles, with links to search for related contract disclosures.
 Open Deadline history to see the share extended by buyer and follow each change to a closing time.
 Search the U.S. solicitation sample by title, agency or notice ID. Filter by response date and open the official SAM.gov notice to check for amendments.
@@ -11,6 +12,10 @@ Open Canada & Chile and select a month to compare the two portals with the same 
 Open Canada & Nigeria to see how often buyers allowed more than a month. Pick a duration to follow across years and change either buying method to see how the mix affects the results.
 Open Bid challenges to trace a Canadian International Trade Tribunal procurement file. Choose One bond, two bidders for a paired dispute or What did the court do? to compare selected judicial reviews. The year filter finds matching publications and each file includes its full saved sequence.
 <!-- /coolcode:guide -->
+
+### Buyer links
+
+[Shared Services Canada notices](https://coolcode.ca/bidwindow/?buyer=department%3Assc-spc#matches) use reviewed CanadaBuys buyer names for the federal department code. The buyer filter combines the exact names in `departments` in `web/model.mjs`. Choosing an individual published name still limits the results to that name. The buying office can act for other organizations. Only the code and ranking travel to [Contract Patterns](https://coolcode.ca/contractpatterns/recipients/#buyer=ssc-spc&rank=value). Check new codes against the Canadian award file and update the receiver’s supported list in `web/recipients/model.mjs` when enabling return links.
 
 [Bid challenges](https://coolcode.ca/bidwindow/challenges/)
 

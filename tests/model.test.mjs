@@ -56,3 +56,16 @@ test('long window, specific dates, sorting and exact time changes',()=>{
  assert.equal(shifted({...rows[0],previous_close:'2031-07-01T04:02:00'}),'1 day 1 hour 2 minutes earlier');
  assert.equal(shifted(rows[0]),'');
 });
+
+import {awardsURL,departmentLabel} from '../web/model.mjs';
+test('department links preserve names and include only reviewed buyer aliases',()=>{
+  const input=['Shared Services Canada','Shared Services Canada (SSC)','Shared Services Canada (local)','SSC',''].map((buyer,i)=>r(String(i),{buyer}));
+  const pick=buyer=>selectNotices(input,{buyer,asof:'2026-07-01'}).map(row=>row.ref).sort();
+  assert.deepEqual(pick('department:ssc-spc'),['0','1']);
+  assert.deepEqual(pick('Shared Services Canada'),['0']);
+  assert.deepEqual(pick('department:unknown'),[]);
+  assert.match(departmentLabel('department:ssc-spc'),/^Shared Services Canada/);
+  assert.equal(awardsURL(input[1].buyer),'https://coolcode.ca/contractpatterns/recipients/#buyer=ssc-spc&rank=value');
+  assert.equal(awardsURL(input[2].buyer),'');
+  assert.equal(awardsURL('SSC'),'');
+});

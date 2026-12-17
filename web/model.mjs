@@ -24,7 +24,7 @@ export function selectNotices(records, filters) {
   const since = published ? dateAfter(asof,1-Number(published)) : '';
   return records.filter(r => {
     if (ref && fold(r.ref)!==fold(ref.trim())) return false;
-    if (buyer && buyer!==r.buyer) return false;
+    if (buyer && !buyerMatches(r.buyer,buyer)) return false;
     if (type && type!==r.type) return false;
     if (since && (!r.published || r.published<since || r.published>asof)) return false;
     if (change && (!direction(r) || (change!=='moved' && direction(r)!==change))) return false;
@@ -94,4 +94,51 @@ export function shifted(r){
   const parts=[[Math.floor(delta/1440),'day'],[Math.floor(delta%1440/60),'hour'],[delta%60,'minute']]
     .filter(([n])=>n).map(([n,u])=>n+' '+u+(n===1?'':'s'));
   return (parts.join(' ')||'Less than a minute')+' '+direction(r);
+}
+
+// Exact published CanadaBuys labels only. No title, acronym or substring matching.
+// Buyer IDs identify procurement departments, not winners or end clients.
+const departments = new Map([
+  ['pwgsc-tpsgc',['Public Services and Procurement Canada','Department of Public Works and Government Services (PSPC)','Public Works and Government Services Canada']],
+  ['dnd-mdn',['National Defence','Department of National Defence (DND)']],
+  ['nrc-cnrc',['National Research Council Canada','National Research Council of Canada (NRC)']],
+  ['rcmp-grc',['Royal Canadian Mounted Police','Royal Canadian Mounted Police (RCMP)']],
+  ['ssc-spc',['Shared Services Canada','Shared Services Canada (SSC)']],
+  ['nrcan-rncan',['Natural Resources Canada','Department of Natural Resources (NRCan)']],
+  ['csc-scc',['Correctional Service of Canada','Correctional Service of Canada (CSC)']],
+  ['dfo-mpo',['Fisheries and Oceans Canada','Department of Fisheries and Oceans (DFO)']],
+  ['pc',['Parks Canada','Parks Canada Agency (PC)']],
+  ['dfatd-maecd',['Global Affairs Canada','Department of Foreign Affairs, Trade and Development (GAC)']],
+  ['ec',['Environment and Climate Change Canada','Department of the Environment (ECCC )']],
+  ['ic',['Innovation, Science and Economic Development Canada','Department of Industry (ISED)']],
+  ['oag-bvg',['Office of the Auditor General of Canada','Office of the Auditor General (OAG)']],
+  ['aafc-aac',['Agriculture and Agri-Food Canada','Department of Agriculture and Agri-Food (AAFC)']],
+  ['cic',['Immigration, Refugees and Citizenship Canada','Department of Citizenship & Immigration (IRCC)']],
+  ['cfia-acia',['Canadian Food Inspection Agency','Canadian Food Inspection Agency (CFIA)']],
+  ['esdc-edsc',['Employment and Social Development Canada','Department of Employment and Social Development (ESDC)']],
+  ['hc-sc',['Health Canada','Department of Health (HC)']],
+  ['tc',['Transport Canada','Department of Transport (TC)']],
+  ['irb-cisr',['Immigration and Refugee Board of Canada','Immigration and Refugee Board (IRB)']],
+  ['cra-arc',['Canada Revenue Agency','Canada Revenue Agency (CRA)']],
+  ['csa-asc',['Canadian Space Agency','Canadian Space Agency (CSA)']],
+  ['elections',['Elections Canada','Office of the Chief Electoral Officer (Elections)']]
+]);
+const departmentFor=new Map();
+for(const [id,labels] of departments) for(const label of labels){
+  if(departmentFor.has(label)) throw Error('Repeated buyer label');
+  departmentFor.set(label,id);
+}
+export function departmentLabel(filter) {
+  if(!filter.startsWith('department:'))return '';
+  const group=departments.get(filter.slice('department:'.length));
+  return group?group[0]+' · reviewed buyer names':'';
+}
+export function awardsURL(buyer) {
+  const id=departmentFor.get(buyer);
+  return id?'https://coolcode.ca/contractpatterns/recipients/#'+new URLSearchParams({buyer:id,rank:'value'}):'';
+}
+function buyerMatches(buyer,filter) {
+  if(!filter.startsWith('department:'))return filter===buyer;
+  const id=departmentFor.get(buyer);
+  return !!id && filter==='department:'+id;
 }
