@@ -1,8 +1,22 @@
 {
-  "from": "2026-12-13",
-  "to": "2026-12-19",
-  "total": 1141,
+  "from": "2026-12-14",
+  "to": "2026-12-20",
+  "total": 1142,
   "records": [
+    {
+      "notice": "cb7f4fb8d0c24f2691ce3d133d2bc53a",
+      "title": "Level II-Armed Protective Security Service - State of Florida",
+      "posted": "2026-12-20",
+      "agency": "HOMELAND SECURITY, DEPARTMENT OF.FEDERAL EMERGENCY MANAGEMENT AGENCY.REGION 4: EMERGENCY PREPAREDNESS AN",
+      "deadline": "2026-12-30T17:00:00-05:00"
+    },
+    {
+      "notice": "b624c696332342b99c3eb259517a1e4a",
+      "title": "CG27-HG27 Customs Coordinator",
+      "posted": "2026-12-19",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.AMC.ACC.ACC-OO.413TH CSB.0413 AQ HQ     CONTRACT AUG",
+      "deadline": "2026-12-28T12:00:00-10:00"
+    },
     {
       "notice": "fdf703831a164ae6acf819871342be2c",
       "title": "Comprehensive Everglades Restoration Plan (CERP), Indian River Lagoon South (IRL-S), C-44 Reservoir and Stormwater Treatment Area (C-44 RSTA), Seepage Management Feature - Relief Wells Contract A, Martin County, Florida",
@@ -688,21 +702,7 @@
       "posted": "2026-12-18",
       "agency": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE MATERIEL COMMAND.AIR FORCE SUSTAINMENT CENTER.FA8501  OPL CONTRACTING AFSC/PZIO",
       "deadline": "2027-01-04T12:00:00-05:00"
-    },
-    {
-      "notice": "98d6fef6b815400bb729859e14e49bd4",
-      "title": "Z1DA--FY27 NRM - Correct Mather Loop Road and Install Speed Bumps",
-      "posted": "2026-12-18",
-      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.261-NETWORK CONTRACT OFFICE 21 (36C261)",
-      "deadline": "2026-01-12T12:00:00-08:00"
-    },
-    {
-      "notice": "9709532d32e0469caa02024c789b1784",
-      "title": "Area of Interest (AoI) for Next Generation Air Defense Optic for the Marine Air Defense Integrated System (MADIS) and Light-MADIS (L-MADIS) platform(s)",
-      "posted": "2026-12-18",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.USMC.MARCOR SYSCOM.COMMANDER",
-      "deadline": "2027-01-11T14:00:00-05:00"
     }
   ],
-  "checked_at": "2026-12-19T19:10:30+00:00"
+  "checked_at": "2026-12-20T17:26:42+00:00"
 }
