@@ -1,46 +1,62 @@
 <!doctype html>
 <html lang="en-CA"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compare CanadaBuys and ChileCompra tender trends · Bid Window · CoolCode</title>
 <meta name="description" content="Compare changes in monthly tender activity in Canada and Chile. See how long buyers allowed for bidding in different Chilean regions.">
 <link rel="canonical" href="https://coolcode.ca/bidwindow/chile/">
-<link rel="icon" type="image/svg+xml" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="compare.css">
-<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script><script type="module" src="explore.mjs"></script>
-</head><body>
+<link rel="icon" type="image/svg+xml" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../structure.css?v=1"><link rel="stylesheet" href="compare.css?v=2">
+<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script><script type="module" src="explore.mjs?v=2"></script>
+<script type="module" src="../navigation.mjs?v=1"></script></head><body data-no-coolcode-discovery>
 <a href="#main" class="skip">Skip to comparison</a>
 <header><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav><a href="#trend">Monthly trends</a><a href="#regions">Chilean regions</a><a href="#sources">Sources</a></nav></header>
 <nav class="tool-views" aria-label="Tool views"><a href="../">Canadian tenders</a><a href="../challenges/">Bid challenges</a><a href="../us-opportunities/">U.S. solicitations</a><a href="./" aria-current="page">Canada &amp; Chile</a><a href="../nigeria/">Canada &amp; Nigeria</a></nav>
 <main class="source-view" id="main">
 <div class="lead">
 <div class="mast-title"><img src="../mark.svg" width="58" height="58" alt=""><div><p class="eyebrow">BID WINDOW</p><h1>Canada &amp; Chile</h1></div></div>
-<p class="intro">Did both tender portals get busier in the same months? Compare each with a year earlier, then explore <a href="#regions">bidding windows in Chile</a>.</p>
+<p class="intro">Compare monthly tender activity with a year earlier, then explore <a href="#regions">bidding windows in Chile</a>.</p>
 <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
 </div>
 <p id="loading" role="status"><!-- latest --></p>
 <div id="comparison" hidden>
 <section class="search" id="trend">
-<div class="row"><h2>How did activity change?</h2><label>Month to explore<select id="month"></select></label></div>
+<div class="compare-row">
+<div><h2>How did activity change?</h2><p id="as-of" class="caption"></p></div>
+<div class="period">
+<label for="month">Month to explore</label>
+<div class="steps">
+<button type="button" aria-label="Previous month"></button>
+<select id="month"></select>
+<button type="button" aria-label="Next month"></button>
+</div>
+</div>
+</div>
 <div id="selected" aria-live="polite"></div>
 <p class="help">CanadaBuys counts published notice references. ChileCompra counts processes in its monthly tender index, including municipal buyers. Each percentage uses the same month a year earlier. Coverage differs, so compare trends. Neither series measures contracts won or spending.</p>
-<div class="row"><h3 id="period"></h3><label>Chart values<select id="metric"><option value="change">Annual change (%)</option><option value="counts">Monthly counts</option></select></label></div>
+<div class="compare-row chart-title"><h3 id="period"></h3><label>Chart values<select id="metric"><option value="change">Annual change (%)</option><option value="counts">Monthly counts</option></select></label></div>
 <p id="scale" class="help"></p>
+<div class="chart-block">
 <div id="chart-head" class="months"><span>Month</span><span>CanadaBuys</span><span>ChileCompra</span></div>
 <div id="chart"></div>
-<p id="insight"></p>
+</div>
+<p class="takeaway" id="insight"></p>
 <div class="links"><a id="share" href="#trend">Link to these months</a><a id="download" download="canada-chile-tenders.csv">Download monthly CSV</a></div>
 </section>
 <section id="regions" class="search">
 <h2>How long did bidders have in Chile?</h2>
-<p id="edition"></p>
+<p class="help" id="edition"></p>
 <div class="fields">
 <label>Region of the buying office<select id="region"><option value="">All regions</option></select></label>
 <label>Opening month<select id="opening"><option value="">All available months</option></select></label>
 <label>Compare regions by<select id="band"><option value="0">0–7 days</option><option value="1">8–14 days</option><option value="2">15–30 days</option><option value="3">31+ days</option></select></label>
 </div>
-<p id="report" aria-live="polite"></p><div id="distribution"></div>
+<p class="takeaway" id="report" aria-live="polite"></p><div id="distribution"></div>
 <p class="help">Bars show the share of this selection in each time range. Choose a bar to compare that range across regions. A bidding window is the difference between the opening and closing calendar dates in UTC.</p>
 <details><summary id="rank-label">Compare all regions</summary><p class="help">Choose any region to see its full distribution. Small groups can produce large swings in percentages.</p><div id="ranking"></div></details>
-<p><a id="share-region" href="#regions">Link to these regional results</a> · <a id="archive" href="https://data.open-contracting.org/en/publication/144">Bulk source</a></p>
+<div class="links">
+<button class="clear-filters" id="reset-region" type="button">Reset regional filters</button>
+<a id="share-region" href="#regions">Link to these regional results</a>
+<a id="archive" href="https://data.open-contracting.org/en/publication/144">Bulk source</a>
+</div>
 </section>
 </div>
 <section id="sources"><h2>Sources and limits</h2>

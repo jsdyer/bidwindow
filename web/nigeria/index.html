@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en-CA"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compare bidding windows in Canada and Nigeria · Bid Window · CoolCode</title>
 <meta name="description" content="See the share of tenders with a week, a month or longer between posting and closing in CanadaBuys and Nigeria’s federal procurement archive. Filter by year and buying method.">
 <link rel="canonical" href="https://coolcode.ca/bidwindow/nigeria/">
-<link rel="icon" type="image/svg+xml" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../chile/compare.css"><link rel="stylesheet" href="windows.css">
-<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script><script type="module" src="explore.mjs"></script>
-</head><body>
+<link rel="icon" type="image/svg+xml" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../structure.css?v=1"><link rel="stylesheet" href="../chile/compare.css?v=2"><link rel="stylesheet" href="windows.css?v=2">
+<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script><script type="module" src="explore.mjs?v=2"></script>
+<script type="module" src="../navigation.mjs?v=1"></script></head><body data-no-coolcode-discovery>
 <a href="#main" class="skip">Skip to comparison</a>
 <header><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav><a href="#comparison">Bidding windows</a><a href="#years">All years</a><a href="#sources">Sources</a></nav></header>
 <nav class="tool-views" aria-label="Tool views"><a href="../">Canadian tenders</a><a href="../challenges/">Bid challenges</a><a href="../us-opportunities/">U.S. solicitations</a><a href="../chile/">Canada &amp; Chile</a><a href="./" aria-current="page">Canada &amp; Nigeria</a></nav>
@@ -16,26 +16,41 @@
 <p class="intro">A week to prepare a bid, or more than a month? Compare opening and closing dates by buying method.</p>
 <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
 </div>
-<p id="edition" role="status"><!-- period summary --></p>
+<p id="edition" class="caption" role="status"><!-- period summary --></p>
 <div id="explorer" hidden>
 <section class="search" id="comparison">
 <h2>How long was the bidding window?</h2>
 <div class="fields">
-<label>Opening year<select id="year"></select></label>
+<div class="period">
+<label for="year">Opening year</label>
+<div class="steps">
+<button type="button" aria-label="Previous year"></button>
+<select id="year"></select>
+<button type="button" aria-label="Next year"></button>
+</div>
+</div>
 <label>CanadaBuys method<select id="ca"></select></label>
 <label>Nigeria method<select id="ng"></select></label>
 </div>
-<p class="help">Each portal defines its own methods. Some processes invite selected bidders or use direct procurement. Pick a method on either side to see how the mix changes.</p>
+<p class="help">Each portal defines its own methods. Some processes invite selected bidders or use direct procurement. Change either method to see how the mix changes. <span id="starting-point"></span></p>
 <div class="totals" id="totals" aria-live="polite"></div>
-<p id="finding"></p>
+<div class="takeaway">
+<div><p id="finding" aria-live="polite"></p><button type="button" id="try-year" hidden></button></div>
+<a id="follow" href="#years">Compare years</a>
+</div>
 <div class="months" id="chart-head"><span>Days</span><span>Canada</span><span>Nigeria</span></div><div id="bars"></div>
 <p class="help">Each bar shows a share of eligible records in that column, from 0 to 100%. Choose a time range above to follow it across years. A dash means no eligible records. Small samples can swing sharply.</p>
 <div class="links"><a href="#" id="reset">Reset filters</a><a href="#" id="share">Link to this comparison</a><a id="download" download="bid-window-canada-nigeria.csv">Download results CSV</a></div>
 </section>
 <section class="search" id="years">
-<h2 id="year-title"></h2>
-<p class="help">Select a year to see all four ranges. <span id="firstYear"></span> Both archives have gaps and recent years can be incomplete. Years refer to the opening date, even when a record was uploaded later.</p>
+<div class="compare-row">
+<div><h2 id="year-title"></h2><p id="methods" class="caption"></p></div>
+<label>Time range<select id="range"></select></label>
+</div>
+<p class="help">Choose a year to see all four ranges. Each bar runs from 0 to 100% of eligible records. A dash means no eligible records. <span id="firstYear"></span> Both archives have gaps and recent years can be incomplete. Years refer to the opening date, even when a record was uploaded later.</p>
+<div class="chart-block">
 <div class="months headings"><span>Year</span><span>Canada</span><span>Nigeria</span></div><div id="trend"></div>
+</div>
 </section>
 </div>
 <section id="sources"><h2>What counts?</h2>

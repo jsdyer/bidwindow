@@ -43,3 +43,14 @@ export function select(groups,{q='',year='',kind='',topic=''}){
 export function csv(lines){
   return lines.map(line=>line.map(v=>'"'+(/^\s*[=+@-]/.test(v)?"'":"")+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
 }
+
+// Resolve shared selections by exact labels, independently of the current search.
+export function comparison(groups,ids){
+  const pair=[]
+  for(const id of new Set(ids)){
+    const group=groups.find(g=>g.id===id)
+    if(group)pair.push(group)
+    if(pair.length===2)break
+  }
+  return pair
+}

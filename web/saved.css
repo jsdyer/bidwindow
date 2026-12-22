@@ -1,0 +1,72 @@
+#shortlist {display:inline-flex;flex-direction:column;align-items:flex-start;gap:.2rem}
+#saved-open,button.save-notice,#saved-list button {
+  min-height:2.6rem;display:inline-flex;align-items:center;justify-content:center;gap:.38rem;
+  padding:.55rem .85rem;border:1px solid #c0d0eb;border-radius:.6rem;
+  color:#164dbe;background:white;font:700 .88rem/1.25 'DM Sans',system-ui,sans-serif;white-space:nowrap;
+}
+button.save-notice {min-height:2.35rem;font-size:.82rem;padding:.4rem .62rem}
+#saved-open:hover,button.save-notice:hover,#saved-list button:hover {background:#e8f0ff;border-color:#164dbe}
+#saved-open svg,.save-notice svg,#saved-items > svg {
+  width:1.2em;height:1.2em;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;fill:none
+}
+button.save-notice[aria-pressed=true] {border-color:#9bb8ec;background:#edf4ff}
+button.save-notice[aria-pressed=true] svg {fill:#164dbe}
+#shortlist .saved-warning {font-size:.8rem;color:#814006;max-width:13rem;white-space:normal}
+#shortlist .saved-warning:empty {display:none}
+html:has(#saved-list[open]) {overflow:hidden}
+#saved-list {
+  padding:0;border:0;width:min(39rem,100vw - 1.5rem);max-width:none;max-height:88vh;max-height:90dvh;
+  border-radius:1.15rem;color:#102744;background:#fff;box-shadow:0 1.5rem 6rem #06162d61;
+  font:400 1rem/1.45 'DM Sans',system-ui,sans-serif;overscroll-behavior:contain;
+  --pad:clamp(.9rem,4vw,1.45rem);
+}
+#saved-list[open] {display:flex;flex-direction:column}
+#saved-list::backdrop {background:#0b203fb3}
+#saved-list .saved-head,#saved-list .saved-actions {
+  display:flex;align-items:center;justify-content:space-between;gap:.35rem .75rem;flex-wrap:wrap
+}
+#saved-list .saved-head {padding:1rem var(--pad) .5rem;flex-wrap:nowrap}
+#saved-list h2,#saved-list h3 {
+  font:750 clamp(1.2rem,4vw,1.48rem)/1.25 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.03em;margin:0
+}
+#saved-list h3 {font-size:1.06rem;line-height:1.35;letter-spacing:-.01em;margin:.3rem 0}
+#saved-list p {margin:0;color:#4a607b;font-size:.88rem}
+#saved-list .saved-about {padding:0 var(--pad) .9rem;font-size:.82rem}
+#saved-items {
+  min-height:min(8rem,35dvh);background:#f3f7ff;border-block:1px solid #d6e1f0;
+  overflow-y:auto;overscroll-behavior:contain;padding:.8rem var(--pad)
+}
+#saved-items.saved-empty {text-align:center;padding-block:2rem}
+#saved-items.saved-empty p {max-width:22rem;margin:.5rem auto}
+#saved-items > svg {width:2rem;height:2rem;stroke:#102744;fill:#ffc85c}
+#saved-items article {border:1px solid #d3e0f2;border-radius:.85rem;overflow-wrap:anywhere;background:white;padding:.95rem .95rem .55rem}
+#saved-items article + article {margin-top:.65rem}
+#saved-items a {color:#164dbe;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+#saved-items a:hover {text-decoration-thickness:2px}
+#saved-items .saved-deadline {font-weight:750;color:#102744;font-variant-numeric:tabular-nums}
+#saved-items article:not([data-status=upcoming]) .saved-deadline {color:#8c4606}
+#saved-items .saved-change {
+  border-left:3px solid #ffc85c;background:#fff6dd;border-radius:.25rem;
+  color:#693e0d;padding:.4rem .65rem;margin-top:.55rem;font-size:.83rem;font-weight:650
+}
+#saved-list .saved-actions {margin:.45rem 0 0;font-weight:700;font-size:.85rem}
+#saved-list .saved-actions a {padding:.65rem 0}
+#saved-items button {color:#4a607b;border-color:transparent;font-size:.83rem;padding:.35rem .5rem}
+#saved-list > .saved-actions {margin:0;padding:.85rem var(--pad);gap:.75rem}
+#saved-list small {color:#4a607b;font-size:.8rem;font-weight:450;flex:1 1 16rem}
+#saved-list #saved-export {color:white;background:#164dbe;border-color:#164dbe}
+#saved-list #saved-export:hover {background:#0f3b9d}
+#saved-list #saved-export:disabled {opacity:.5;cursor:default}
+#saved-list :focus-visible,#saved-open:focus-visible,button.save-notice:focus-visible {outline:3px solid #164dbe;outline-offset:3px}
+@media (max-width:430px) {
+  #saved-list #saved-export {width:100%}
+  #saved-items article {padding:.8rem .7rem .45rem}
+  #saved-list .saved-actions {column-gap:.25rem}
+}
+@media (pointer:coarse) {
+  #saved-list button,button.save-notice,#saved-open {min-height:44px}
+}
+@media (max-height:480px) {
+  #saved-list[open] {display:block}
+  #saved-items {overflow-y:visible}
+}

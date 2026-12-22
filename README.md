@@ -13,6 +13,16 @@ Open Canada & Nigeria to see how often buyers allowed more than a month. Pick a 
 Open Bid challenges to trace a Canadian International Trade Tribunal procurement file. Choose One bond, two bidders for a paired dispute or What did the court do? to compare selected judicial reviews. The year filter finds matching publications and each file includes its full saved sequence.
 <!-- /coolcode:guide -->
 
+## Search and save Canadian notices
+
+The quick filters recalculate counts against the other selections. Closing dates look forward from the selected date. Publication dates look back. Each seven-day range includes the selected date. **Future closings only** compares the full listed closing time with the visitor’s clock when the view runs, even when following a dated link. It excludes undated entries. The default sort puts upcoming times first when browsing the current source date. A future timestamp alone cannot confirm eligibility or that bidding is still open.
+
+Expand a title for the original closing and the equivalent time in the browser’s time zone. [CanadaBuys data support](https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/soutien-support-eng.html) specifies a fixed UTC−05:00 offset year-round. **Add to calendar** exports a single transparent event in UTC for a future closing. The file includes the reference and CanadaBuys lookup. It contains no alarms or subscription and will not update. Check with the buyer for amendments.
+
+**Save** keeps the reference, solicitation, title, buyer, closing time and edition on this device under `coolcode:bidwindow:saved-v1`. On return, Saved compares each original time against the entire latest CanadaBuys file by exact reference. A missing record may have left the published file for several reasons. The saved CSV distinguishes original values from current ones, including missing records. Removing the last item clears the storage key. If storage is blocked, changes last only until reload. There are no accounts, background checks or notifications.
+
+Canadian searches run locally. Navigating can retain the selections in that history entry for Back. Copy link and chart or results links include active filters and search text in their address. Do not share a link containing sensitive terms. Opening a CanadaBuys search sends the solicitation or reference to CanadaBuys. The history view links to individual changes with `?historyRef=REFERENCE#extensions` and can filter by buyer, title or reference. The timeline sums only observed changes, including reversals. Expand the file dates to inspect successive source editions and UTC check times.
+
 ### Buyer links
 
 [Shared Services Canada notices](https://coolcode.ca/bidwindow/?buyer=department%3Assc-spc#matches) use reviewed CanadaBuys buyer names for the federal department code. The buyer filter combines the exact names in `departments` in `web/model.mjs`. Choosing an individual published name still limits the results to that name. The buying office can act for other organizations. Only the code and ranking travel to [Contract Patterns](https://coolcode.ca/contractpatterns/recipients/#buyer=ssc-spc&rank=value). Check new codes against the Canadian award file and update the receiver’s supported list in `web/recipients/model.mjs` when enabling return links.
@@ -20,6 +30,8 @@ Open Bid challenges to trace a Canadian International Trade Tribunal procurement
 [Bid challenges](https://coolcode.ca/bidwindow/challenges/)
 
 ## Bid challenges
+
+Compare two publication files side by side, including when they were found under different searches. A results link preserves the selected file IDs and filters. The CSV always follows the active filters, independently of the comparison.
 
 Run `python3 scripts/challenges.py` to check the [Tribunal's English procurement publication index](https://decisions.citt-tcce.gc.ca/citt-tcce/p/en/nav_date.do) when seven days have elapsed. The daily workflow does this without a key. Starting at 2016, we keep only publication metadata and original item links. Each annual set must match its published count and contain unique item numbers before replacing the snapshot. The two latest years refresh. A failure keeps the prior edition. Years without any entries can fail the completeness check until the first publication. Earlier captured years remain frozen. Dates and document categories follow the index. An exact, possibly combined file label defines a group. An unlabeled row stands alone. No automatic tender matching or outcome classification is attempted.
 
@@ -44,7 +56,7 @@ The [Canada & Chile tab](https://coolcode.ca/bidwindow/chile/) compares each por
 
 ## U.S. federal solicitations
 
-Open [U.S. solicitations](https://coolcode.ca/bidwindow/us-opportunities/) in the navigation above the main tool.
+Open [U.S. solicitations](https://coolcode.ca/bidwindow/us-opportunities/) to search by title, agency or notice ID, filter and export matches, or choose a day in the response calendar. The comparison date defaults to the current UTC date. Day filters use the date as printed in the notice. Details also show device time when a time zone offset is supplied. A warning flags responses dated before posting. U.S. filters are recorded in the URL and are included when visitors reload or share.
 
 GitHub Actions reads `SAM_GOV_API_KEY` for the [SAM.gov Get Opportunities API v2](https://open.gsa.gov/api/get-opportunities-public-api/). The collector asks for the first 100 solicitations posted over seven UTC calendar dates. The result count covers the provider's full query. The displayed sample is deduplicated by notice ID and can include closed notices. Follow a notice on SAM.gov to check its current status.
 
@@ -62,11 +74,13 @@ The daily list may still contain a closing date in the past, a standing request 
 
 ## Expand or customize
 
+Edit `web/settings.mjs` to change the number of initial results and chart rows. Use positive integers. Add a shortcut by appending an entry such as `{field:'window', value:'30', label:'30-day closings', icon:'month'}`. Use an existing single-select ID and option value. Counts follow the entire notice file even if only one page is visible. Use `future=1` for an upcoming-only link. See `web/clock.mjs` for time conversion and calendar export, `web/saved-model.mjs` for shortlist comparison, and `web/chile/period.mjs` for shared period navigation. Interface changes require no data refresh. Run the offline checks below, preview the build, and push tested source changes to `main` to deploy.
+
 For Canada & Nigeria, adjust BULK or CHECK_DAYS in scripts/nigeria.py and the shared date filters in scripts/bid_periods.py. All years and new method names appear automatically. The existing daily Pages workflow and dispatch with refresh enabled check both portals weekly. The scripts/nigeria.py step streams changed editions and keeps its prior web/sources/nigeria.json on failure. The scripts/chile.py step computes Canadian windows from the same complete file used for monthly counts, saving canada_periods in web/sources/chile.json without downloading that file twice. To run locally when due use `python3 scripts/nigeria.py` and `python3 scripts/chile.py`, test and build as below, commit the changed snapshots and code, and push to main. Git preserves earlier captures.
 
 For Canada & Chile, edit the source URLs, START (YYYY-MM) or CHECK_DAYS in scripts/chile.py. Select an earlier month common to both series to expand history. Run `python3 scripts/chile.py` when due, then the tests and build below. Commit the validated `web/sources/chile.json` with your changes and push to main. The existing Pages workflow checks on the daily collection and on manual runs with refresh enabled. No API key is used. Every seven days it reads the complete CanadaBuys file, checks new and recent Chile index months and requests a new bulk edition if available. A new month triggers a full index review. The workflow keeps the previous comparison on collection failure and the previous dated bulk edition if the registry lags. The snapshot stores aggregates with separate check and source dates. Earlier editions remain in Git history.
 
-The masthead and tab icon use the same local `web/mark.svg` on the search page and guides. Keep it in sync with the bidwindow icon in the CoolCode directory. Edit colours and responsive layout in `web/style.css`, then rebuild and run the browser checks below.
+The masthead and tab icon use the same local `web/mark.svg` on the search page and guides. Keep it in sync with the bidwindow icon in the CoolCode directory. The original crane illustration is `web/blueprint.webp`. The shared palette, navigation and typography live in `web/structure.css`, with the Canadian search in `web/desk.css`. Locally served DM Sans and Plus Jakarta Sans include their OFL notices under `web/fonts/`. Rebuild and run the browser checks below after changes.
 
 The chart counts distinct notice references once per displayed label. Multiple delivery regions or categories can overlap. Empty delivery labels have their own row. Other missing labels are omitted. Choosing a row replaces the corresponding filter and keeps the others. Closing years also replace an exact day. The 14-day view starts on the selected date, in the source offset. The long deadline view starts five calendar years ahead, using February 28 for a leap-day anniversary. The [long deadline guide](https://coolcode.ca/bidwindow/long-deadlines/) recalculates that threshold from the file date each build. A supply arrangement may invite qualifications for future work. A closing date cannot establish the length or value of an award.
 

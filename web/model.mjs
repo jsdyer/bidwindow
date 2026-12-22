@@ -15,7 +15,15 @@ export function archiveTitle(title) {
   return /\b(digiti[sz]\w*|numerisation\w*|numeriser)\b/.test(text)
       || (records && /\b(scans?|scann\w*|ocr|balayage|conversion|imaging|imagerie)\b/.test(text));
 }
-export function selectNotices(records, filters) {
+export function selectNotices(records, filters, now=Date.now()) {
+  // Whole-day windows use the selected date. The opt-in future filter always
+  // uses the current instant, even for a link with a historical comparison date.
+  const clock=new Date(now-5*3600000).toISOString().slice(0,19);
+  const today=clock.slice(0,10)===filters.asof;
+  function rank(record){
+    if(!record.closed)return 2;
+    return Number(today ? record.closed<=clock : record.closed.slice(0,10)<filters.asof);
+  }
   const {query = '', region = '', category = '', window = '', asof, amended = false, change = '', buyer = '', type = '', published = '', ref = ''} = filters;
   const words = fold(query.trim()).split(/\s+/).filter(Boolean);
   const days = {'7':7, '30':30}[window];
@@ -23,6 +31,7 @@ export function selectNotices(records, filters) {
   const end = days ? dateAfter(asof, days - 1) : '';
   const since = published ? dateAfter(asof,1-Number(published)) : '';
   return records.filter(r => {
+    if (filters.future && (!r.closed || r.closed<=clock)) return false;
     if (ref && fold(r.ref)!==fold(ref.trim())) return false;
     if (buyer && !buyerMatches(r.buyer,buyer)) return false;
     if (type && type!==r.type) return false;
@@ -45,7 +54,6 @@ export function selectNotices(records, filters) {
     if(filters.sort==='newest') return b.published.localeCompare(a.published) || a.ref.localeCompare(b.ref);
     if(filters.sort==='latest') return b.closed.localeCompare(a.closed) || a.ref.localeCompare(b.ref);
     if(filters.sort==='buyer') return a.buyer.localeCompare(b.buyer) || a.ref.localeCompare(b.ref);
-    const rank = record => !record.closed ? 2 : record.closed.slice(0,10) < asof ? 1 : 0;
     return rank(a)-rank(b) || a.closed.localeCompare(b.closed) || a.ref.localeCompare(b.ref);
   });
 }
@@ -54,10 +62,10 @@ export function direction(r) {
   return r.closed<r.previous_close?'earlier':'later';
 }
 export const noticeSearch = r => 'https://canadabuys.canada.ca/en/tender-opportunities?words=' + encodeURIComponent(r.sol || r.ref);
+export const csvCell = value => '"' + String(value ?? '').replace(/^([\u0000-\u0020]*[=+@-])/, "'$1").replaceAll('"','""') + '"';
 export function exportCsv(records) {
-  const quote = value => '"' + String(value ?? '').replace(/^([\u0000-\u0020]*[=+@-])/, "'$1").replaceAll('"','""') + '"';
   const header = ['Notice reference','Solicitation','Title','Buyer','Delivery regions','Opportunity regions','Categories','Closing (UTC-05:00)','Publication date','Amendment date','Amendment number','Previous observed closing (UTC-05:00)','CanadaBuys search'];
-  return [header,...records.map(r => [r.ref,r.sol,r.title || r.fr,r.buyer,r.delivery.join('; '),r.opportunity.join('; '),r.categories.join('; '),r.closed,r.published,r.amended,r.version,r.previous_close,noticeSearch(r)])].map(row=>row.map(quote).join(',')).join('\r\n');
+  return [header,...records.map(r => [r.ref,r.sol,r.title || r.fr,r.buyer,r.delivery.join('; '),r.opportunity.join('; '),r.categories.join('; '),r.closed,r.published,r.amended,r.version,r.previous_close,noticeSearch(r)])].map(row=>row.map(csvCell).join(',')).join('\r\n');
 }
 
 export function fiveYearsFrom(day) {
@@ -67,11 +75,11 @@ export function fiveYearsFrom(day) {
 
 // Count distinct references within each group. A multi-region notice can
 // contribute to several bars. Ignore only the dimension being replaced.
-export function groupNotices(records,filters,by) {
+export function groupNotices(records,filters,by,now) {
   const base={...filters};
   delete base[by];
   if(by==='year') delete base.day;
-  const rows=selectNotices(records,base);
+  const rows=selectNotices(records,base,now);
   const counts=new Map();
   const end=by==='day'?dateAfter(filters.asof,13):'';
   if(by==='day') for(let i=0;i<14;i++)counts.set(dateAfter(filters.asof,i),0);

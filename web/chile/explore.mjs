@@ -1,3 +1,4 @@
+import {periodStepper} from './period.mjs';
 import {annual, bands, csv, direction, distributions} from './model.mjs';
 
 const get = id => document.getElementById(id);
@@ -33,25 +34,35 @@ function chartValue(value, scale, diverging, label) {
   return cell;
 }
 
-function totalCard(row,key) {
+function totalCard(row,key,rates) {
   const isCA = key === 'canadabuys';
   const label = isCA ? 'CanadaBuys' : 'ChileCompra';
   const p = node('div',null,'total');
   const delta = row[isCA?'ca':'cl'];
-  p.append(node('span',label),node('strong',delta == null ? number(row[key]) : percent(delta,true)));
-  const lines = [month(row.month)+' · '+number(row[key])+(isCA?' notices':' processes')];
-  if (row.previous) lines.push(month(row.previous.month)+' · '+number(row.previous[key]));
-  for (const line of lines) p.append(node('p',line));
-  if (isCA) p.append(link('CanadaBuys source file',canada));
+  const total = number(row[key]);
+  const unit = isCA ? 'notices' : 'processes';
+  const rate = rates && delta != null;
+  const headline = node('div',null,'headline');
+  headline.append(node('strong', rate ? percent(delta,true) : total),
+    node('span',rate ? 'year over year' : unit));
+  const portal = node('span',label,'portal');
+  portal.append(node('span',month(row.month),'date'));
+  p.append(portal,headline);
+  if (rate) p.append(node('p',total+' '+unit));
+  else if (delta != null) p.append(node('p',percent(delta,true)+' year over year'));
+  if (row.previous) p.append(node('p',number(row.previous[key])+' in '+month(row.previous.month)));
+  if (delta == null) p.append(node('p','No annual comparison available.'));
+  if (isCA) p.append(link('CanadaBuys file',canada));
   else {
-    p.append(link('Index '+row.month,rawIndex(row.month)));
-    if (row.previous) p.append(' · ',link(row.previous.month,rawIndex(row.previous.month)));
+    const links = node('div',null,'indexes');
+    links.append(link('Index '+row.month,rawIndex(row.month)));
+    if (row.previous) links.append(link('Index '+row.previous.month,rawIndex(row.previous.month)));
+    p.append(links);
   }
   return p;
 }
 
 function setup(data) {
-  const params = new URLSearchParams(location.hash.split('?')[1] || '');
   const rows = annual(data.months);
   const bulk = data.bulk;
   const allDates = Array.from(new Set(bulk.rows.map(r=>r.month))).sort();
@@ -60,9 +71,15 @@ function setup(data) {
   for (const {month:key} of rows.slice().reverse()) get('month').add(new Option(month(key),key));
   for (const key of allDates) get('opening').add(new Option(month(key),key));
   for (const r of regions) get('region').add(new Option(r,r));
-  for (const id of controls) {
-    if (Array.from(get(id).options).some(o=>o.value===params.get(id))) get(id).value=params.get(id);
+  function applyFilters() {
+    const params = new URLSearchParams(location.hash.split('?')[1] || '');
+    for (const id of controls) {
+      if (Array.from(get(id).options).some(o=>o.value===params.get(id))) get(id).value=params.get(id);
+    }
   }
+  applyFilters();
+
+  const updateSteps = periodStepper(get('month'));
 
   function share() {
     const chart = new URLSearchParams({month:get('month').value,metric:get('metric').value});
@@ -72,6 +89,7 @@ function setup(data) {
   }
 
   function trend() {
+    updateSteps();
     const key = get('month').value;
     const selected = rows.find(r=>r.month===key);
     const year = rows.filter(r=>r.month.slice(0,4)===key.slice(0,4));
@@ -80,11 +98,11 @@ function setup(data) {
     get('metric').options[0].disabled = !stats.n;
     const rates = get('metric').value === 'change';
     const cards = node('div',null,'totals');
-    cards.append(totalCard(selected,'canadabuys'), totalCard(selected,'notices'));
+    cards.append(totalCard(selected,'canadabuys',rates), totalCard(selected,'notices',rates));
     get('selected').replaceChildren(cards);
     get('period').textContent = month(year[0].month)+' – '+month(year.at(-1).month);
     get('scale').textContent = rates
-      ? 'Choose a month for counts. Bars left of centre show a drop and bars to the right show a rise. Both use the same percentage scale. A dash means no earlier comparison.'
+      ? 'Choose a month to see the totals. Bars show a drop to the left of centre and a rise to the right. Both columns use the same percentage scale. A dash means no annual comparison.'
       : 'Choose any month. Each column has its own scale from zero to that portal’s peak in this period.';
     const maximum = field => Math.max(1,...year.map(r=>Math.abs(r[field] ?? 0)));
     const bound = Math.max(maximum('ca'),maximum('cl'));
@@ -98,7 +116,7 @@ function setup(data) {
       b.onclick = () => {
         get('month').value = r.month;
         trend();
-        get('chart').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+        get('month').focus({preventScroll:true});
         get('trend').scrollIntoView({block:'start'});
       };
       return b;
@@ -140,12 +158,27 @@ function setup(data) {
     share();
   }
 
+  get('as-of').textContent = month(rows[0].month)+' to '+month(rows.at(-1).month)+' · Checked '+data.checked_at.slice(0,10)+' UTC';
   get('checked').textContent='Monthly series checked '+data.checked_at.slice(0,10)+' UTC. CanadaBuys file dated '+data.canada_modified_at.slice(0,10)+'.';
   get('edition').textContent='ChileCompra bulk file dated '+bulk.modified_at.slice(0,10)+' · '+month(allDates[0])+' to '+month(allDates.at(-1))+'. Some months are incomplete. “Open” describes the bidding method.';
   get('archive').textContent='ChileCompra '+bulk.year+' bulk file (large gzip)';
   get('archive').href='https://data.open-contracting.org/en/publication/144/download?name='+bulk.year+'.jsonl.gz';
   get('download').href=URL.createObjectURL(new Blob([csv(rows)],{type:'text/csv;charset=utf-8'}));
   for (const id of controls) get(id).onchange = ['month','metric'].includes(id) ? trend : regional;
+  get('reset-region').onclick = () => {
+    for (const id of ['region','opening','band']) get(id).selectedIndex = 0;
+    get('regions').querySelector('details').open = false;
+    if (location.hash.startsWith('#regions?')) history.replaceState(null, '', '#regions');
+    regional();
+    get('region').focus({preventScroll:true});
+    get('regions').scrollIntoView();
+  };
+  window.addEventListener('hashchange', () => {
+    if (!location.hash.includes('?')) return;
+    applyFilters();
+    trend();
+    regional();
+  });
   for (const id of ['share','share-region']) get(id).onclick = () => {
     const part = get(id).hash.split('?')[0].slice(1);
     get(part).scrollIntoView();

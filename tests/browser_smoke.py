@@ -4,6 +4,12 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json, os, shutil, tempfile, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
+from challenges_browser import check_challenges
+from saved_browser import check_saved
+from search_browser import check_search
+from us_browser import check_us
+from history_browser import check_history
+from international_browser import check_international
 ROOT = Path(__file__).resolve().parents[1]
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -117,6 +123,7 @@ def main():
                 expect(page.locator('#report')).to_contain_text(match)
                 expect(page.locator('#band')).to_have_value('2')
                 page.screenshot(path=str(out/'chile-mobile.png'))
+                page.click('#pick-view')
                 page.get_by_role('link',name='Canada & Nigeria').click()
                 expect(page.locator('#bars button')).to_have_count(4)
                 page.select_option('#ng',index=1)
@@ -137,6 +144,7 @@ def main():
                 page.screenshot(path=str(out/'nigeria-mobile.png'))
                 page.click('#reset')
                 expect(page.locator('#ng')).to_have_value('')
+                page.click('#pick-view')
                 page.click('a[href="../challenges/"]')
                 page.click('#bond')
                 expect(page.locator('#list article')).to_have_count(2)
@@ -163,6 +171,12 @@ def main():
                 page.locator('#list details summary').first.click()
                 expect(page.locator('#list details ul').first).to_be_visible()
                 page.screenshot(path=str(out/'tribunal-files.png'))
+                check_challenges(page, url)
+                check_saved(page, url)
+                check_search(page, url, snap)
+                check_us(page, url)
+                check_history(page, url)
+                check_international(page, url)
                 no=browser.new_context(java_script_enabled=False).new_page()
                 no.goto(url);expect(no.locator(".stamp")).to_contain_text(f"{len(records):,} distinct notice references")
                 no.get_by_role("link",name="Find tenders by delivery region").click()

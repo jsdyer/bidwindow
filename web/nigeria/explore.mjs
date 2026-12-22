@@ -1,3 +1,4 @@
+import {periodStepper} from '../chile/period.mjs';
 import {bands, compare, csv, example, share, sum} from './model.mjs';
 
 const el = id => document.getElementById(id);
@@ -42,6 +43,9 @@ function start(ca, ng) {
   const selectors = [el('ca'), el('ng')];
   const edition = [ca.edition, ng.edition];
   const year = el('year');
+  const range = el('range');
+  bands.forEach((name,i) => range.add(new Option(name + ' days', i)));
+  const updateSteps = periodStepper(year);
   let band, download;
   for (const entry of initial) year.add(new Option(entry.year, entry.year));
   [ca,ng].forEach((data, i) => {
@@ -55,27 +59,53 @@ function start(ca, ng) {
     '. ' + number(d.missing) + ' lacked dates and ' + number(d.rejected) + ' failed other date checks.').join(' ');
 
   function render(focus = '') {
+    updateSteps();
+    range.value = String(band);
     const methods = selectors.map(s => s.value);
+    el('methods').textContent = selectors.map((s,i) => portals[i] + ' · ' +
+      s.selectedOptions[0].text).join('   /   ');
+    el('starting-point').textContent = year.value === String(firstYear) && !methods.some(Boolean)
+      ? 'The starting year favours broad coverage in both archives.' : '';
     const results = compare(ca.rows, ng.rows, methods);
     const {bins} = results.find(r => r.year === Number(year.value));
     const label = bands[band] + ' days';
     el('totals').replaceChildren(...bins.map((counts, i) => {
       const card = make('div', '', 'total');
-      card.append(make('span', portals[i] + ' · ' + year.value),
-        make('strong', percent(share(counts,band))),
+      const headline = make('div', '', 'headline');
+      headline.append(make('strong', percent(share(counts,band))), make('span', label));
+      const portal = make('span', portals[i], 'portal');
+      portal.append(make('span', year.value, 'date'));
+      card.append(portal, headline,
         make('p', sum(counts) ? number(counts[band]) + ' of ' + number(sum(counts)) +
-          ' windows lasted ' + label + '.' : 'No eligible records with these filters.'));
+          ' eligible windows' : 'No eligible records with these filters.'));
       return card;
     }));
     const [left,right] = bins.map(counts => share(counts,band));
     const gap = Math.abs(left-right).toFixed(1);
-    let message = 'Try a different year or method to get records on both sides.';
+    let message;
+    const retry = el('try-year');
+    retry.hidden = true;
     if (left !== null && right !== null) {
       message = Number(gap) ? 'The share for ' + label + ' was ' + gap + ' percentage points higher in ' +
         (left > right ? 'CanadaBuys' : 'NOCOPO') + '.' : 'The shares were within 0.05 percentage points.';
       if (bins.some(counts => sum(counts) < 100)) message += ' At least one sample has fewer than 100 records.';
+    } else {
+      const overlap = results.filter(row => row.bins.every(counts => sum(counts) > 0));
+      if (overlap.length) {
+        const suggested = example(overlap);
+        message = 'Only years with eligible records in both archives can be compared.';
+        retry.textContent = 'Compare ' + suggested + ' with these filters';
+        retry.hidden = false;
+        retry.onclick = () => {
+          year.value = suggested;
+          render();
+          year.focus({preventScroll:true});
+          el('comparison').scrollIntoView();
+        };
+      } else message = 'No year has eligible records on both sides. Try a different method.';
     }
     el('finding').textContent = message;
+    el('follow').textContent = label + ' by year';
     el('bars').replaceChildren(...bands.map((name, index) =>
       row(name, bins, index, index === band, () => { band = index; render('bars'); })));
     el('year-title').textContent = 'Share lasting ' + label + ' by opening year';
@@ -106,10 +136,16 @@ function start(ca, ng) {
     render();
   }
   for (const control of [year,...selectors]) control.onchange = () => render();
+  range.onchange = () => {
+    band = Number(range.value);
+    render();
+  };
   el('reset').onclick = event => {
     event.preventDefault();
     history.replaceState(null, '', location.pathname + location.search);
     restore(new URLSearchParams());
+    year.focus({preventScroll:true});
+    el('comparison').scrollIntoView();
   };
   const fromHash = () => new URLSearchParams(location.hash.slice(1));
   window.addEventListener('hashchange', () => {
@@ -117,6 +153,8 @@ function start(ca, ng) {
   });
   restore(fromHash());
   el('explorer').hidden = false;
+  const section = location.hash.slice(1);
+  if (['comparison','years','sources'].includes(section)) el(section).scrollIntoView();
 }
 async function get(path) {
   const result = await fetch('../sources/' + path + '.json');

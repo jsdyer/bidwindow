@@ -1,12 +1,75 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>United States · Federal solicitations · Bid Window · CoolCode</title><link rel="canonical" href="https://coolcode.ca/bidwindow/us-opportunities/">
-<link rel="icon" type="image/svg+xml" href="../mark.svg"><link rel="stylesheet" href="../style.css"><script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
-</head><body>
-<header><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav><a href="../#browse">Browse chart</a><a href="../#extensions">Deadline history</a><a href="../#guides">Tender guides</a><a href="../#sources">Sources</a></nav></header>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Search U.S. federal solicitations by response date · Bid Window · CoolCode</title>
+<meta name="description" content="Search a first-page sample of U.S. federal solicitations. Explore response dates by day, filter by agency and check each notice on SAM.gov.">
+<link rel="canonical" href="https://coolcode.ca/bidwindow/us-opportunities/">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../structure.css?v=1"><link rel="stylesheet" href="us.css?v=1">
+<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="explore.mjs?v=1"></script>
+<script type="module" src="../navigation.mjs?v=1"></script></head><body data-no-coolcode-discovery>
+<a href="#main" class="skip">Skip to solicitations</a>
+<header><a href="https://coolcode.ca/" class="brand">CoolCode<span>.ca</span></a><nav><a href="#sam-search" hidden>Search</a><a href="#sam-days" hidden>Response calendar</a><a href="#sam-results">Notices</a><a href="#sam-sources">Sources</a></nav></header>
 <nav class="tool-views" aria-label="Tool views"><a href="../">Canadian tenders</a><a href="../challenges/">Bid challenges</a><a href="./" aria-current="page">U.S. solicitations</a><a href="../chile/">Canada &amp; Chile</a><a href="../nigeria/">Canada &amp; Nigeria</a></nav>
-<main class="source-view" id="main"><h1><img src="../mark.svg" width="36" height="36" alt=""> United States · Federal solicitations</h1>
-<p>Browse a sample of U.S. federal solicitations posted on SAM.gov in a seven-day window. Open a notice to check its current deadline and amendments.</p><div class="sam-controls"><label>Title, agency or notice ID <input type="search" id="sam-text"></label><label>Federal agency <select id="sam-agency"><option value="">All agencies</option></select></label>
-<label>Response date <select id="sam-deadline"><option value="">All dates</option><option value="upcoming">Today or later</option><option value="missing">Date not supplied</option></select></label>
-<label>Sort <select id="sam-sort"><option value="newest">Recently posted</option><option value="deadline">Earliest response date</option><option value="title">Title A–Z</option></select></label><button type="button" id="sam-clear">Clear filters</button></div><p id="sam-found" role="status"></p><!-- sam-opportunities --><p><a href="https://sam.gov/opportunities">Search all opportunities on SAM.gov ↗</a></p>
-<script type="module" src="explore.mjs"></script></main></body></html>
+<main class="source-view sam-page" id="main">
+<div class="lead">
+<div class="mast-title"><img src="../mark.svg" width="58" height="58" alt=""><div><p class="eyebrow">BID WINDOW / SAM.GOV SAMPLE</p><h1>U.S. solicitations</h1></div></div>
+<p class="intro">Browse a sample of U.S. federal solicitations. Open a title on SAM.gov to confirm the deadline, status and amendments.</p>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+</div>
+<section class="sam-panel" id="sam-search" aria-labelledby="sam-heading" hidden>
+  <div class="sam-row">
+    <h2 id="sam-heading">Find a solicitation</h2>
+    <button type="button" id="sam-clear">Clear filters</button>
+  </div>
+  <div class="sam-controls">
+    <label>Title, agency or notice ID<input type="search" id="sam-text" placeholder="Search this sample" autocomplete="off"></label>
+    <label>Federal agency<select id="sam-agency"><option value="">All agencies</option></select></label>
+    <label>Response date
+      <select id="sam-deadline">
+        <option value="">All dates</option>
+        <option value="upcoming">On or after start</option>
+        <option value="week">Within 7 days</option>
+        <option value="past">Before start</option>
+        <option value="missing">No usable date</option>
+        <optgroup label="Specific day" id="sam-specific"></optgroup>
+      </select>
+    </label>
+    <label>Start date<input type="date" id="sam-asof" min="0001-01-01" max="9999-12-25"></label>
+  </div>
+  <div class="sam-week">
+    <div>
+      <h3>Responses due</h3>
+      <p id="sam-range"></p>
+      <button id="sam-week" type="button" aria-pressed="false">Show this week</button>
+    </div>
+    <div id="sam-days" role="group" aria-label="Filter by response day"></div>
+  </div>
+  <p class="sam-note">Choose a day to filter. Counts reflect your search and agency. Dates follow the notice’s calendar. The start date defaults to today in UTC.</p>
+  <details class="sam-info"><summary>Sample coverage and privacy</summary>
+    <div id="sam-coverage"></div>
+    <p>This sample covers only the first page of a seven-day search. A date can appear here even after the response time has passed. When SAM.gov supplies a time zone offset, notice details also show the deadline in your device’s time zone.</p>
+    <p>Filters run in this browser and appear in the page address. Reloading or sharing sends them to CoolCode. Shared links search the latest sample. Opening a title sends the notice ID to SAM.gov.</p>
+    <p><a href="../sources/sam-opportunities.json">View saved sample (JSON)</a> · <a href="https://sam.gov/opportunities">Search all of SAM.gov</a></p>
+  </details>
+</section>
+<div id="sam-toolbar" class="sam-row" hidden>
+  <h2 id="sam-found" role="status"></h2>
+  <div class="sam-actions">
+    <label>Sort <select id="sam-sort"><option value="newest">Recently posted</option><option value="deadline">Earliest response date</option><option value="title">Title A–Z</option></select></label>
+    <button type="button" id="sam-share">Copy link</button>
+    <button type="button" id="sam-export">Download CSV</button>
+  </div>
+</div>
+<p id="sam-copy-status" role="status"></p>
+<label hidden id="sam-fallback">Copy this results link<input type="text" id="sam-link" readonly></label>
+<div class="sam-panel" id="sam-empty" hidden>
+  <h3>No matches in this sample</h3>
+  <p>Try fewer words, choose another date or search all of SAM.gov.</p>
+  <button type="button" id="sam-reset">Show all notices</button>
+</div>
+<div id="sam-results"><!-- sam-opportunities --></div>
+<div class="sam-end" id="sam-sources"><a href="https://sam.gov/opportunities">Search all opportunities on SAM.gov</a> <a href="../#sources">Canadian tender sources</a> <a href="#main">Back to top</a></div>
+</main></body></html>
