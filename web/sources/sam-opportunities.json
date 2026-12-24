@@ -1,8 +1,15 @@
 {
   "from": "2026-12-18",
   "to": "2026-12-24",
-  "total": 839,
+  "total": 840,
   "records": [
+    {
+      "notice": "8fee9398106a454c851f83454082fe2f",
+      "title": "R608--American Sign Language - Interpreter Coverage",
+      "posted": "2026-12-24",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.250-NETWORK CONTRACT OFFICE 10 (36C250)",
+      "deadline": "2026-12-29T13:00:00-05:00"
+    },
     {
       "notice": "643ab73d69044698adc6f26e3701b9be",
       "title": "Water System Maintenance",
@@ -695,14 +702,7 @@
       "posted": "2026-12-23",
       "agency": "INTERIOR, DEPARTMENT OF THE.DEPARTMENTAL OFFICES.NATIONAL PARK SERVICE CONTRACTING ACTIVITY",
       "deadline": "2027-01-04T09:00:00-07:00"
-    },
-    {
-      "notice": "843cbb137de6461081a82083fab540a0",
-      "title": "VALVE, SELENOID",
-      "posted": "2026-12-23",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2027-01-08T16:30:00-04:00"
     }
   ],
-  "checked_at": "2026-12-24T17:24:58+00:00"
+  "checked_at": "2026-12-24T20:43:43+00:00"
 }
