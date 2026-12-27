@@ -1,8 +1,22 @@
 {
-  "from": "2026-12-20",
-  "to": "2026-12-26",
-  "total": 631,
+  "from": "2026-12-21",
+  "to": "2026-12-27",
+  "total": 627,
   "records": [
+    {
+      "notice": "7f32a5516b354e2d84893caf392037f7",
+      "title": "6515-- PATIENT LIFTS",
+      "posted": "2026-12-27",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.256-NETWORK CONTRACT OFFICE 16 (36C256)",
+      "deadline": "2027-01-14T12:00:00-06:00"
+    },
+    {
+      "notice": "b421406abace41ff8021c06b6e72fad3",
+      "title": "CG27-HG27 Customs Coordinator",
+      "posted": "2026-12-26",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.AMC.ACC.ACC-OO.413TH CSB.0413 AQ HQ     CONTRACT AUG",
+      "deadline": "2026-12-28T12:00:00-10:00"
+    },
     {
       "notice": "8fee9398106a454c851f83454082fe2f",
       "title": "R608--American Sign Language - Interpreter Coverage",
@@ -688,21 +702,7 @@
       "posted": "2026-12-23",
       "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
       "deadline": "2027-01-22T16:30:00-04:00"
-    },
-    {
-      "notice": "8726b3ec51d448e597dec74a1223f474",
-      "title": "INSERT,THREA",
-      "posted": "2026-12-23",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2027-01-12T16:30:00-04:00"
-    },
-    {
-      "notice": "8659bdc4a659487ba0b33cec69010258",
-      "title": "Z--SUCR - Install Secondary Sewer Line",
-      "posted": "2026-12-23",
-      "agency": "INTERIOR, DEPARTMENT OF THE.DEPARTMENTAL OFFICES.NATIONAL PARK SERVICE CONTRACTING ACTIVITY",
-      "deadline": "2027-01-04T09:00:00-07:00"
     }
   ],
-  "checked_at": "2026-12-26T19:29:54+00:00"
+  "checked_at": "2026-12-27T17:26:40+00:00"
 }
