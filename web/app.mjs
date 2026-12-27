@@ -278,5 +278,5 @@ try{
   render();
   while(visible<Math.min(history.state?.visible||0,matched.length))next();
   $('search').hidden=$('browse').hidden=false;
-  if(!history.state?.bidFilters&&['#matches','#browse','#search-heading','#extensions','#guides','#sources','#snapshot-heading','#search'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
+  if(!history.state?.bidFilters&&['#matches','#browse','#search-heading','#order-desk','#extensions','#guides','#sources','#snapshot-heading','#search'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
 }catch(error){console.error(error);$('count').textContent='The interactive file could not load. Use the dated snapshot and CanadaBuys links below.';}

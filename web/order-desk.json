@@ -1,0 +1,42 @@
+{
+  "file": "orders-2026-12-26.json",
+  "archiveSha256": "8029b90cd9052407d1287899275d6cd0a78c66e04f832813ee2e875fadb38981",
+  "buyer": "Department of Public Works and Government Services (PSPC)",
+  "short": "Public Services and Procurement Canada",
+  "rowsPerPage": 8,
+  "rounds": [
+    {
+      "slug": "mounties",
+      "label": "Mounties",
+      "target": "Royal Canadian Mounted Police (RCMP)",
+      "question": "Which two were for the Mounties?",
+      "items": [
+        ["WS5967400952-Doc5967443537", "carriage", "Two-horse carriage", "One Landau carriage with accessories for Ottawa.", "one (1) two-horse Landau carriage, including ancillary items, to Ottawa, Ontario."],
+        ["WS5732602543-Doc5732660065", "helicopter", "Polar helicopter", "The Coast Guard was gathering feedback from industry.", "The Polar Helicopter Project Team is continuing to further refine the project requirements and always welcomes any additional industry feedback at any time."],
+        ["WS5791878547-Doc5856904474", "kennel", "Kennel truck box", "Up to 27 builds on RCMP trucks for police dogs, with delivery to Edmonton.", "The Royal Canadian Mounted Police requires up to a total of 27 builds on a RCMP supplied trucks as detailed within the statement of requirement. The trucks are used for the transport of Police dogs. The Contactor must deliver completed vehicle(s) to Edmonton, Alberta."]
+      ]
+    },
+    {
+      "slug": "parks",
+      "label": "Parks Canada",
+      "target": "Parks Canada Agency (PC)",
+      "question": "Which two were for Parks Canada?",
+      "items": [
+        ["WS6005052662-Doc6025050630", "fish", "Automated fish counters", "Fisheries and Oceans requested delivery to New Brunswick.", "The Department of Fisheries and Oceans requires the supply and delivery of Automated Fish Counting Systems before March 25 2027 to New Brunswick."],
+        ["WS6030333133-Doc6036767545", "scope", "Portable microscope", "A Raman microscope for archaeology and conservation work.", "one portable fibre optic coupled raman microscope to support archeologists and conservation work."],
+        ["WS6028517679-Doc6032092946", "logs", "Bundles of firewood", "10,000 bundles for the 2027 summer season at Wasagaming Campground in Manitoba.", "Parks Canada requires the supply and delivery of 10,000 individual bundles of kiln-dried (or a moisture content of 20% or lower if not kiln dried), certified pest-free and sustainably harvested firewood to the Wasagaming Campground Woodyard in Riding Mountain National Park (RMNP) of Canada, Wasagaming, MB for the 2027 summer season (May-September)."]
+      ]
+    },
+    {
+      "slug": "resources",
+      "label": "Natural Resources",
+      "target": "Department of Natural Resources  (NRCan)",
+      "question": "Which two were for Natural Resources Canada?",
+      "items": [
+        ["WS5998112936-Doc6000370045", "crusher", "Jaw crusher", "For laboratory research in Ottawa.", "a Jaw Crusher unit for laboratory-scale research to be delivered to Ottawa, Ontario."],
+        ["WS5713447516-Doc6031808931", "ladle", "Teapot ladle", "The request specified motorized tilt controls and a reusable steel form.", "a Teapot style Ladle with motorized tilt controls with one reusable steel ladle form"],
+        ["WS6003532665-Doc6010949976", "cart", "Electric golf carts", "Parks Canada sought three electric utility carts in Montréal.", "the acquisition of three (3) electric utility golf carts located in Montreal, Québec, Canada"]
+      ]
+    }
+  ]
+}

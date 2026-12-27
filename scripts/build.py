@@ -13,6 +13,7 @@ from collect import load
 import sam_opportunities
 import chile
 import bid_periods
+import order_desk
 from guides import write_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -126,6 +127,7 @@ def build(root=ROOT):
         shutil.copytree(web, stage)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
+        page = page.replace("<!-- order-desk -->", order_desk.render(stage))
         view = stage / "us-opportunities" / "index.html"
         if view.is_file():
             content = view.read_text(encoding="utf-8")

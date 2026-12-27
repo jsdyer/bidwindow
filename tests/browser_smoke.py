@@ -7,6 +7,7 @@ from playwright.sync_api import sync_playwright, expect
 from challenges_browser import check_challenges
 from saved_browser import check_saved
 from search_browser import check_search
+from order_browser import check_desk
 from us_browser import check_us
 from history_browser import check_history
 from international_browser import check_international
@@ -28,6 +29,7 @@ def main():
                 page=browser.new_page(viewport={"width":1280,"height":860})
                 errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
                 url=f"http://127.0.0.1:{http.server_port}/bidwindow/"
+                check_desk(browser,url)
                 page.goto(url);expect(page.locator("#count")).to_contain_text(f"{len(records):,} of {len(records):,}")
                 page.goto(url+'?buyer=department%3Assc-spc#matches')
                 expect(page.locator('#buyer')).to_have_value('department:ssc-spc')

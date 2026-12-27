@@ -3,6 +3,7 @@
 [Search CanadaBuys tender notices](https://coolcode.ca/bidwindow/) by delivery region, category, title, buyer, solicitation or notice reference.
 
 <!-- coolcode:guide -->
+Which two notices named the Mounties as end user? Choose between a carriage, a helicopter and a kennel truck box. Check the original wording, then look through all 408 notices from that contracting department in the December 26, 2026 file.
 Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer.
 Open a Shared Services Canada notice and choose Who has won contracts from this buyer? to rank suppliers by reported award value in Contract Patterns. These awards cover the department and can involve unrelated work.
 Archive scanning tenders checks English and French titles, with links to search for related contract disclosures.
@@ -12,6 +13,14 @@ Open Canada & Chile and select a month to compare the two portals with the same 
 Open Canada & Nigeria to see how often buyers allowed more than a month. Pick a duration to follow across years and change either buying method to see how the mix affects the results.
 Open Bid challenges to trace a Canadian International Trade Tribunal procurement file. Choose One bond, two bidders for a paired dispute or What did the court do? to compare selected judicial reviews. The year filter finds matching publications and each file includes its full saved sequence.
 <!-- /coolcode:guide -->
+
+## Who was it for?
+
+Try [the Mounties](https://coolcode.ca/bidwindow/?desk=mounties#order-desk), [Parks Canada](https://coolcode.ca/bidwindow/?desk=parks#order-desk) or [Natural Resources Canada](https://coolcode.ca/bidwindow/?desk=resources#order-desk). Pick two drawings or open the answer. **Check the original wording** supplies the title, tender type, publication date, exact end user, description excerpt, reference and solicitation link. The illustrated choices are CoolCode sketches. They do not depict specific models. The game scores exact matches to the end user field. Each answer link adds `.show` to the round key. It omits guesses and search text.
+
+The [December 26, 2026 extract](https://coolcode.ca/bidwindow/sources/orders-2026-12-26.json) contains all 408 of the 968 notices with the English contracting name `Department of Public Works and Government Services (PSPC)` in that day's [CanadaBuys open tender file](https://open.canada.ca/data/en/dataset/6abd20d4-7a1c-4b38-baa2-9525d0bb2fd2). Select the English end user name to check other requests for that organization. Each row counts once. We trim outer whitespace, keep combined entries together and leave the 21 blank entries unspecified. Eleven rows name the RCMP alone. Openings, awards, fulfilled orders and purchases are different things. The dated extract makes no claim about current status. The live search above the puzzle continues to use the daily file.
+
+For example, look up `WS5967400952-Doc5967443537` and `WS5791878547-Doc5856904474` in `referenceNumber-numeroReference`. Both list the RCMP in `endUserEntitiesName-nomEntitesUtilisateurFinal-eng`. The English descriptions specify one Landau carriage for Ottawa and up to 27 builds on RCMP-supplied trucks for police dogs, with delivery to Edmonton. The helicopter notice names the Canadian Coast Guard and asks for information. Compare `contractingEntityName-nomEntitContractante-eng`, `noticeType-avisType-eng` and `tenderDescription-descriptionAppelOffres-eng`. Only selected excerpts are retained. The archive search runs locally. An external lookup sends the public identifier to CanadaBuys.
 
 ## Search and save Canadian notices
 
@@ -73,6 +82,18 @@ The daily list may still contain a closing date in the past, a standing request 
 [Browse buyers, regions and deadline changes](https://coolcode.ca/bidwindow/explore/) · [Delivery region guide](https://coolcode.ca/bidwindow/delivery-regions/) · [Closing time and amendment guide](https://coolcode.ca/bidwindow/closing-dates/) · [Capture metadata](https://coolcode.ca/bidwindow/data/status.json). The guides contain real matching examples and work without JavaScript. The CSV export includes all currently filtered references. Filtering runs locally. Following an internal link saves the current filters in that browser history entry for Back. The tool does not keep a separate search log. The results link includes the filters in its address, so opening or sharing it can expose search terms. Opening a CanadaBuys search sends the reference or solicitation to that destination. The standard CoolCode visitor counter receives the tool ID.
 
 ## Expand or customize
+
+**Who was it for?** Edit `web/order-desk.json`. Add a round with a distinct lowercase slug, a label and question, the exact target end-user cell, and three unique references with two exact matches. Each item is a list of reference, symbol ID in `web/orders.svg`, label, explanation and a short exact excerpt from the English description with whitespace collapsed. Choose retained excerpts when using the current file. Set `rowsPerPage` to control the archived search. Preserve the existing file and round keys for earlier links. The pinned extract is independent of scheduled refreshes.
+
+To reproduce the December extract, supply the original CSV matching `csv_sha256` from the [retained snapshot](https://github.com/jsdyer/bidwindow/blob/63dfc539b99d06865dbe5ce5043e65f5f9316d25/snapshots/open.json.gz). The rolling CSV changes daily. Run the following with the reviewed file and compare the output. The extractor refuses to overwrite a file. It verifies the input digest, all matching references and retained fields and every selected excerpt. It omits contact fields, addresses and all other description text.
+
+```sh
+git show 63dfc539b99d06865dbe5ce5043e65f5f9316d25:snapshots/open.json.gz > /tmp/bidwindow-dec26.json.gz
+python3 scripts/order_desk.py /path/to/dec26.csv /tmp/bidwindow-dec26.json.gz /tmp/bidwindow-orders.json
+cmp /tmp/bidwindow-orders.json web/sources/orders-2026-12-26.json
+```
+
+Verify any new extract separately before adding a new dated file, matching configuration and archive digest. Keep earlier rounds tied to their own edition. Run the tests, build and browser checks below, commit only reviewed files, then push to main for Pages.
 
 Edit `web/settings.mjs` to change the number of initial results and chart rows. Use positive integers. Add a shortcut by appending an entry such as `{field:'window', value:'30', label:'30-day closings', icon:'month'}`. Use an existing single-select ID and option value. Counts follow the entire notice file even if only one page is visible. Use `future=1` for an upcoming-only link. See `web/clock.mjs` for time conversion and calendar export, `web/saved-model.mjs` for shortlist comparison, and `web/chile/period.mjs` for shared period navigation. Interface changes require no data refresh. Run the offline checks below, preview the build, and push tested source changes to `main` to deploy.
 

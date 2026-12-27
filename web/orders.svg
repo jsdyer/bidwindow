@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Original schematic illustrations. The lettering below each drawing names the item. -->
+  <defs>
+    <g id="wheel">
+      <circle r="19" fill="#e7f2ff" stroke-width="4"/>
+      <path d="M0-18V18M-18 0H18M13-13L-13 13M13 13L-13-13M-7 16L7-16M-16-7L16 7M-7-16L7 16M-16 7L16-7" stroke-width="1.5"/>
+      <circle r="4" fill="#ffbf41"/>
+    </g>
+    <g id="tire">
+      <circle r="13" fill="#173e73"/>
+      <circle r="8" fill="#e7f2ff"/>
+      <circle r="2.5" fill="#ffbf41"/>
+    </g>
+  </defs>
+  <symbol id="carriage" viewBox="0 0 160 96">
+    <path d="M10 60H146L155 56M28 63L40 37H81L89 64H120" fill="none"/>
+    <path d="M14 29Q38 33 40 10Q9 2 14 29M108 26Q90 25 90 10Q112 1 108 26" fill="#173e73"/>
+    <path d="M40 10L29 28M90 10L101 28" fill="none"/>
+    <path d="M14 29H49V39H78V29H108V42L97 48L92 61H51L41 46L19 41Z" fill="#ffbf41"/>
+    <path d="M53 40V56H77V40M61 45H68M125 52L112 28H132V23H115L111 14H105V30M128 28L136 44H147"/>
+    <use href="#wheel" x="30" y="65"/>
+    <use href="#wheel" transform="translate(123 69) scale(.8)"/>
+  </symbol>
+  <symbol id="helicopter" viewBox="0 0 160 96">
+    <path d="M45 13H154M13 38V67M1 48L25 58M3 62L24 44M99 13V31M77 69L71 79M120 69L125 79M57 80H136L143 76" fill="none"/>
+    <path d="M13 53L34 50L27 35H36L48 48H70L82 26H107L120 32H130Q139 34 151 56Q154 70 130 70H90L65 59L13 56Z" fill="#e7f2ff"/>
+    <path d="M72 41L83 26H109L119 31H92L88 40ZM116 35V68H129Q146 69 150 59H123V35Z" fill="#ffbf41"/>
+    <path d="M128 37L129 53H147Q140 40 133 37ZM94 39H109V53H94ZM80 45H87V53H76Z" fill="#173e73"/>
+    <circle cx="13" cy="53" r="4" fill="#ffbf41"/>
+  </symbol>
+  <symbol id="kennel" viewBox="0 0 160 96">
+    <path d="M7 28H83V65H5ZM86 30H111L128 48L146 52L149 69H83V30Z" fill="#e7f2ff"/>
+    <path d="M84 65H149V72H5V65ZM7 28L10 18H79L83 28Z" fill="#ffbf41"/>
+    <path d="M93 35H109L121 48H93Z" fill="#173e73"/>
+    <path d="M93 56H99M138 55H146M14 65V33H44V65M49 65V33H77V65M17 38H40V51H17ZM53 38H73V51H53ZM22 40V50M28 40V50M34 40V50M58 40V50M64 40V50M69 40V50M36 57H39M69 57H72" fill="none" stroke-width="2"/>
+    <use href="#tire" x="35" y="70"/><use href="#tire" x="122" y="70"/>
+  </symbol>
+  <symbol id="fish" viewBox="0 0 160 96">
+    <path d="M15 83Q23 76 31 83T47 83T63 83T79 83T95 83T111 83T127 83T143 83M40 74V30H120V74" fill="none"/>
+    <rect x="67" y="6" width="44" height="24" rx="3" fill="#ffbf41"/>
+    <path d="M74 13H81V23H74ZM87 13H94V23H87ZM101 13V23" fill="none" stroke-width="2"/>
+    <path d="M19 41L44 52Q85 18 141 57Q89 88 44 62L19 73Z" fill="#e7f2ff"/>
+    <path d="M109 40Q98 52 108 69M79 52L66 61H82Z" fill="#ffbf41"/>
+    <circle cx="122" cy="51" r="2.6" fill="#173e73"/>
+  </symbol>
+  <symbol id="scope" viewBox="0 0 160 96">
+    <path d="M73 20C22 26 24 74 73 78L78 69C44 65 43 38 78 31Z" fill="#ffbf41"/>
+    <path d="M53 76H106L117 85H43ZM72 56H112V62H72ZM83 62H97V76H83Z" fill="#e7f2ff"/>
+    <g transform="rotate(-35 81 28)">
+      <path d="M76 4H86V40H76ZM71 15H91V37H71Z" fill="#e7f2ff"/>
+      <path d="M74 2H88V8H74ZM72 40H82V47H72ZM85 40H92V44H85Z" fill="#173e73"/>
+    </g>
+    <circle cx="55" cy="34" r="8" fill="#e7f2ff"/>
+  </symbol>
+  <symbol id="logs" viewBox="0 0 160 96">
+    <path d="M26 51L96 11L137 29V57L74 88L25 81Z" fill="#ffbf41"/>
+    <path d="M59 36L105 49V73L115 68V44L69 31ZM26 51L74 63L137 29M74 63V88M25 66L74 75L137 41M45 56V84M60 60V86M52 58L116 20" fill="#e7f2ff"/>
+    <path d="M31 56L37 58M30 74L38 76M50 70L56 72M64 79L69 80M120 56L130 51M80 76L96 69M83 48L92 43" stroke-width="2"/>
+  </symbol>
+  <symbol id="crusher" viewBox="0 0 160 96">
+    <path d="M38 28H105V82H38ZM28 82H130V87H28Z" fill="#e7f2ff"/>
+    <path d="M39 6H101L86 28H54ZM51 36H89L79 70H68Z" fill="#ffbf41"/>
+    <path d="M48 40L58 58M50 47L58 62M72 43L81 38M74 48L80 45M107 70L119 82M50 76H88" stroke-width="2"/>
+    <use href="#wheel" transform="translate(110 49) scale(1.12)"/>
+  </symbol>
+  <symbol id="ladle" viewBox="0 0 160 96">
+    <path d="M87 70V59L125 30L133 30L105 69Z" fill="#ffbf41"/>
+    <path d="M36 32H108L101 83H48Z" fill="#e7f2ff"/>
+    <path d="M35 30H109V37H35ZM39 49H106V59H39Z" fill="#ffbf41"/>
+    <path d="M22 49V8H123V36M53 68H93M51 74H92M38 54H21" fill="none"/>
+    <circle cx="22" cy="54" r="10" fill="#ffbf41"/>
+    <circle cx="22" cy="54" r="4" fill="#173e73"/>
+  </symbol>
+  <symbol id="cart" viewBox="0 0 160 96">
+    <path d="M31 20L43 55M104 20L114 51M86 57L92 39M86 37L99 42" fill="none"/>
+    <path d="M22 19L31 12H115L122 19ZM18 48H70V56H51L63 63H92L106 48H134L140 68H17Z" fill="#ffbf41"/>
+    <path d="M53 46H45L39 30H50ZM52 40H68L74 46H52Z" fill="#173e73"/>
+    <use href="#tire" x="38" y="70"/><use href="#tire" x="119" y="70"/>
+  </symbol>
+</svg>
