@@ -21,3 +21,23 @@ class TestChallenges(unittest.TestCase):
         self.assertEqual(total,7)
         self.assertEqual(rows,[dict(item='123',name='A & B',file='PR-2024-001',date='2025-02-01',kind='Order')])
         with self.assertRaises(ValueError):parse_page(html,2024)
+
+    def test_failed_or_incomplete_check_keeps_both_years(self):
+        from datetime import date
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import challenges
+        with TemporaryDirectory() as tmp:
+            path=Path(tmp)/'challenges.json'
+            original=json.dumps({'checked':'2026-11-01','years':{'2025':[{'item':'10'}],'2026':[{'item':'12'}]}})
+            path.write_text(original)
+            for second in ([{'item':'13'}],PermissionError('denied')):
+                with patch.object(challenges,'TARGET',path),patch.object(challenges,'FIRST',2025),patch.object(challenges,'get_year',side_effect=[[{'item':'10'},{'item':'11'}],second]):
+                    with self.assertRaises((ValueError, PermissionError)):
+                        challenges.refresh(date(2026,12,28))
+                self.assertEqual(path.read_text(),original)
+                self.assertFalse(path.with_suffix('.pending').exists())
+
+    def test_denial_page_cannot_be_a_valid_edition(self):
+        with self.assertRaisesRegex(ValueError,'publication count'):
+            parse_page('<html>Forbidden</html>',2026)

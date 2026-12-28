@@ -17,7 +17,10 @@ def text(html):
 
 
 def parse_page(html, year):
-    total = int(re.search(r'<h2>(\d+)&nbsp;result', html)[1])
+    heading = re.search(r'<h2>(\d+)&nbsp;result', html)
+    if not heading:
+        raise ValueError('Missing CITT publication count')
+    total = int(heading[1])
     rows = []
     for li in re.findall(r'<li class="[^"]*list-item-expanded">(.*?)</li>', html, re.S):
         name = re.search(r'href="/citt-tcce/p/en/item/(\d+)/index.do">(.+?)</a>', li, re.S)
@@ -36,11 +39,20 @@ def parse_page(html, year):
 
 def get_year(year):
     results = []
+    expected = None
     for page in range(1, 21):
         url = INDEX.format(year) + f'?iframe=true&page={page}'
         req = Request(url, headers={'User-Agent': 'CoolCode.ca BidWindow (https://coolcode.ca/bidwindow/challenges/)'})
         with urlopen(req, timeout=30) as response:
-            total, rows = parse_page(response.read(800000).decode(), year)
+            if response.status != 200 or response.geturl() != url or response.headers.get('Content-Range'):
+                raise ValueError('Expected a complete CITT publication index')
+            body = response.read(800001)
+            if len(body)>800000:
+                raise ValueError('Oversized CITT publication index')
+            total, rows = parse_page(body.decode(), year)
+            if expected is not None and total != expected:
+                raise ValueError('CITT publication count changed between pages')
+            expected = total
         results.extend(rows)
         time.sleep(0.6)
         if len(results) >= total:
@@ -60,7 +72,11 @@ def refresh(today):
     for year in range(FIRST, today.year + 1):
         if str(year) in by_year and year < today.year - 1:
             continue
-        by_year[str(year)] = get_year(year)
+        updated = get_year(year)
+        prior = {row['item'] for row in by_year.get(str(year), [])}
+        if prior.difference(row['item'] for row in updated):
+            raise ValueError(f'CITT {year} no longer lists a saved publication. Review before replacement.')
+        by_year[str(year)] = updated
     edition = dict(checked=today.isoformat(), years=by_year)
     pending = TARGET.with_suffix('.pending')
     pending.write_text(json.dumps(edition, ensure_ascii=False, separators=(',', ':'))+'\n')

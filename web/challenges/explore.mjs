@@ -231,6 +231,11 @@ try{
   for(const year of Object.keys(data.years).reverse())$('year').add(new Option(year,year))
   for(const kind of [...new Set(rows.map(r=>r.kind))].sort())$('kind').add(new Option(kind,kind))
   $('edition').textContent='Canadian International Trade Tribunal · '+rows.length.toLocaleString('en-CA')+' publications since 2016 · Checked '+data.checked
+  const checked=Date.parse(data.checked+'T00:00:00Z')
+  if(!Number.isFinite(checked) || Date.now()-checked>11*86400000){
+    $('edition').append('. Recent decisions may be missing. ',
+      link('Check the Tribunal index','https://decisions.citt-tcce.gc.ca/citt-tcce/p/en/nav_date.do'))
+  }
   $('controls').hidden=false
   $('result-tools').hidden=false
   restore()
