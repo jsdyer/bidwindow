@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 import time
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 TARGET = Path(__file__).resolve().parents[1] / 'web/sources/challenges.json'
 INDEX = 'https://decisions.citt-tcce.gc.ca/citt-tcce/p/en/{}/nav_date.do'
@@ -37,13 +37,18 @@ def parse_page(html, year):
     return total, rows
 
 
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
 def get_year(year):
     results = []
     expected = None
     for page in range(1, 21):
         url = INDEX.format(year) + f'?iframe=true&page={page}'
         req = Request(url, headers={'User-Agent': 'CoolCode.ca BidWindow (https://coolcode.ca/bidwindow/challenges/)'})
-        with urlopen(req, timeout=30) as response:
+        with build_opener(NoRedirect()).open(req, timeout=30) as response:
             if response.status != 200 or response.geturl() != url or response.headers.get('Content-Range'):
                 raise ValueError('Expected a complete CITT publication index')
             body = response.read(800001)

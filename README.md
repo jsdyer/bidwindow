@@ -132,3 +132,20 @@ The browser check requires Playwright and Chromium. Set `CHROMIUM_EXECUTABLE` to
 The archives focus is a title heuristic. It uses the selected source date and keeps today through the end of the listed day. Official notices control deadlines. Contract reference searches can be empty or ambiguous.
 
 [Deadline history](https://coolcode.ca/bidwindow/#extensions) compares dated closing times for the same reference in consecutive distinct open-notice CSV editions. It excludes gaps and undated pairs. The first eight editions were reconstructed from the retained snapshots in Git. To reproduce that import in a separate full checkout without a ledger, run `python scripts/deadlines.py`. The collector extends the ledger automatically. Positive changes count as extensions even if later reversed. The denominator counts each comparable reference once. Buyer, title and link use the last dated appearance. Counts describe the sampled archive.
+
+### Independent tribunal check
+
+If the procurement index check is stale, the optional CoolCode source collector
+can read the two rolling annual CITT indexes using the same public metadata
+parser and completeness rules. It sends only yearly counts and digests. Both
+years must match the saved publication records exactly before the reviewed
+date can advance. A new year, new decision or correction requires a full
+review or regular import. No PDF, case title, party name or credential travels
+in the receipt.
+
+The watchdog App alone may dispatch the receiver on main. It validates the
+receipt, runs the project tests and builds the site before committing only
+the tribunal snapshot. The standard Pages workflow publishes it. Pin
+`scripts/challenges.py` and `scripts/vps_recovery.py` in the homepage
+source-recovery installer. Run the normal offline tests including
+`python3 -m unittest discover -s tests -p test_vps.py` before deployment.
