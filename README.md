@@ -3,6 +3,7 @@
 [Search CanadaBuys tender notices](https://coolcode.ca/bidwindow/) by delivery region, category, title, buyer, solicitation or notice reference.
 
 <!-- coolcode:guide -->
+Compare the typical time to bid for construction and services. Switch from Median to Average to see how requests with very distant closing dates change the picture. Pick two categories or open their notices, latest closing first.
 Which two notices named the Mounties as end user? Choose between a carriage, a helicopter and a kennel truck box. Check the original wording, then look through all 408 notices from that contracting department in the December 26, 2026 file.
 Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer.
 Open a Shared Services Canada notice and choose Who has won contracts from this buyer? to rank suppliers by reported award value in Contract Patterns. These awards cover the department and can involve unrelated work.
@@ -13,6 +14,12 @@ Open Canada & Chile and select a month to compare the two portals with the same 
 Open Canada & Nigeria to see how often buyers allowed more than a month. Pick a duration to follow across years and change either buying method to see how the mix affects the results.
 Open Bid challenges to trace a Canadian International Trade Tribunal procurement file. Choose One bond, two bidders for a paired dispute or What did the court do? to compare selected judicial reviews. The year filter finds matching publications and each file includes its full saved sequence.
 <!-- /coolcode:guide -->
+
+## How long do bidders get?
+
+[Compare calendar spans](https://coolcode.ca/bidwindow/long-deadlines/) from the publication date to the listed closing date. The two buttons use the same current CanadaBuys snapshot. Median takes the middle value, or the midpoint of the two middle values. Average adds the calendar spans and divides by the number of notices, rounded to a tenth of a day. The gap compares the displayed values. Each bar starts at zero and uses the larger of the two displayed spans as its scale. Counts include each distinct notice once in every listed category. Exclude missing or reversed dates, retain same-day notices and flag spans of at least 3,650 days. Links lead to the latest search in that category, including any undated notices.
+
+A snapshot overrepresents long-running entries. A supply arrangement or a request for information can have a different purpose from a single contract tender. These spans describe the dates in the file. Check the original notice for eligibility and time remaining. For an example, in the December 28, 2026 file, Services had a 41-day median and an 898-day rounded average, while Construction had a 55-day median and a 370.3-day average. Future files can change the ordering. The ordinary build runs `scripts/span_compare.py` against the retained capture. The first two categories in its ordering are the starting comparison. The buttons, selectors and bars use those summaries locally.
 
 ## Who was it for?
 

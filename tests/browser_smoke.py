@@ -57,6 +57,22 @@ def main():
                 page.click('#surprise')
                 expect(page.locator('#results article')).to_have_count(1)
                 page.goto(url+'long-deadlines/')
+                if page.locator("#bid-span").count():
+                    page.set_viewport_size({"width":320,"height":760})
+                    page.click('#span-average')
+                    expect(page.locator('#span-detail')).to_contain_text("Average days")
+                    assert not page.locator('#span-average').evaluate('e=>e.hasAttribute("data-coolcode-action")')
+                    assert page.locator('#span-median').evaluate('e=>e.hasAttribute("data-coolcode-action")')
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                    picks = page.locator('.span-filters select')
+                    if picks.first.locator('option').count() > 2:
+                        option = picks.first.locator('option:not(:disabled)').last
+                        name = option.text_content()
+                        picks.first.select_option(option.get_attribute("value"))
+                        expect(page.locator('.span-row b').first).to_have_text(name)
+                    page.click('#span-median')
+                    expect(page.locator('#span-detail')).to_contain_text("Median days")
+                    page.set_viewport_size({"width":1280,"height":860})
                 page.get_by_text('Open this five-year filter',exact=False).click()
                 expect(page.locator('#window')).to_have_value('long')
                 expect(page.locator('#sort')).to_have_value('latest')

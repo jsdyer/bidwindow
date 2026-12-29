@@ -6,6 +6,7 @@ import json
 from urllib.parse import urlencode
 
 from discovery import browse
+from span_compare import render_spans
 from collect import DATASET, DICTIONARY, OFFSET
 
 
@@ -108,9 +109,15 @@ def write_evidence(stage, capture, tool):
         folder = stage / path
         folder.mkdir()
         canonical = "https://coolcode.ca" + tool["url"] + path
+        compare = render_spans(notices, day) if path == "long-deadlines/" else ""
+        assets = ""
+        if compare:
+            assets = '<link rel="stylesheet" href="../spans.css"><script type="module" src="../spans.mjs"></script>'
+            if '/assets/tool-metrics.js' in root.read_text(encoding='utf-8'):
+                assets += '<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>'
         html = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · Bid Window</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta name="theme-color" content="#0a339a"><link rel="icon" type="image/svg+xml" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../structure.css?v=1"><meta name="referrer" content="no-referrer"></head>
-<body data-no-coolcode-discovery><a class="skip" href="#main">Skip to guide</a><header><a class="brand" href="../"><img src="../mark.svg" width="40" height="40" alt="">← Bid Window</a><a href="https://coolcode.ca/">CoolCode.ca</a></header><main class="guide" id="main"><p class="eyebrow">CANADABUYS / TENDER GUIDE</p><h1>{title}</h1>{evidence}{body}
+<title>{title} · Bid Window</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta name="theme-color" content="#0a339a"><link rel="icon" type="image/svg+xml" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../structure.css?v=1"><meta name="referrer" content="no-referrer">{assets}</head>
+<body data-no-coolcode-discovery><a class="skip" href="#main">Skip to guide</a><header><a class="brand" href="../"><img src="../mark.svg" width="40" height="40" alt="">← Bid Window</a><a href="https://coolcode.ca/">CoolCode.ca</a></header><main class="guide" id="main"><p class="eyebrow">CANADABUYS / TENDER GUIDE</p><h1>{title}</h1>{compare}{evidence}{body}
 <p>{catalogue} · {dictionary}</p></main><footer><a href="../">Search federal tenders</a></footer></body></html>'''
         (folder / "index.html").write_text(html, encoding="utf-8")
     sitemap = "".join(f"<url><loc>https://coolcode.ca{tool['url']}{p}</loc></url>\n" for p in ["", *pages, "us-opportunities/", "chile/", "nigeria/", "challenges/"])
