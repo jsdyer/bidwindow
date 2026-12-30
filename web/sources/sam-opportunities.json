@@ -1,7 +1,7 @@
 {
   "from": "2026-12-24",
   "to": "2026-12-30",
-  "total": 397,
+  "total": 401,
   "records": [
     {
       "notice": "fdf6a19fbd1d45ba8b818467df5bf0e0",
@@ -438,6 +438,13 @@
       "deadline": "2027-01-13T12:00:00-05:00"
     },
     {
+      "notice": "8ce3b80b99584fdda175da7bed84466a",
+      "title": "Performance Enhanced Real-time Ground Environment (PEREGRINE) Sentry Prototype (PSP) Solicitation",
+      "posted": "2026-12-30",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.SPACE DEVELOPMENT AGENCY.FA2401 SPACE DEVELOPMENT AGENCY SDA",
+      "deadline": "2027-01-15T17:00:00-05:00"
+    },
+    {
       "notice": "8c79011233204ded8d62faa660751020",
       "title": "Facility Investment Services for Marine Corp Air Station (MCAS) Cherry Point North Carolina and outlying fields Bogue, Atlantic, BT 11 and BT 9",
       "posted": "2026-12-30",
@@ -695,14 +702,7 @@
       "posted": "2026-12-30",
       "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSEA.NAVSEA HQ.NAVSEA HQ",
       "deadline": "2027-01-13T16:00:00-05:00"
-    },
-    {
-      "notice": "3211472d647041c9b2968c78db304f01",
-      "title": "$150M UNR SCIF HEMP AE SERVICES MATOC",
-      "posted": "2026-12-30",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION NORTHWESTERN.ENDIST OMAHA.W071 ENDIST OMAHA",
-      "deadline": "2027-01-18T14:00:00-06:00"
     }
   ],
-  "checked_at": "2026-12-30T21:04:37+00:00"
+  "checked_at": "2026-12-30T21:29:04+00:00"
 }
