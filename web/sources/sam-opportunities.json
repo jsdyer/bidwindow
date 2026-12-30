@@ -1,8 +1,15 @@
 {
   "from": "2026-12-24",
   "to": "2026-12-30",
-  "total": 340,
+  "total": 342,
   "records": [
+    {
+      "notice": "f20cdc25c09049c996fa10cd656ee5c4",
+      "title": "Battle Creek VAMC Annual Diesel Fuel Tank Services",
+      "posted": "2026-12-30",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.250-NETWORK CONTRACT OFFICE 10 (36C250)",
+      "deadline": "2027-01-05T15:00:00-05:00"
+    },
     {
       "notice": "ecefd3a5e78243d284d1845356df0905",
       "title": "CO MON ASSY A7A34",
@@ -37,6 +44,13 @@
       "posted": "2026-12-30",
       "agency": "TREASURY, DEPARTMENT OF THE.BUREAU OF ENGRAVING AND PRINTING.OFFICE OF THE CHIEF PROCUREMENT OFFICER",
       "deadline": "2027-02-23T16:00:00-06:00"
+    },
+    {
+      "notice": "e30438623edb4a27b7b504d303ec8db8",
+      "title": "3540--760-27-1-058-0004 -Shawnee CMOP  SPRINT REAR & SPRINT FRONT ASSY -(VA-27-00021910)",
+      "posted": "2026-12-30",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.NATIONAL CMOP OFFICE (36C770)",
+      "deadline": "2027-01-15T15:00:00-06:00"
     },
     {
       "notice": "dc4086aa20c24afdb924548bd6372b86",
@@ -198,6 +212,13 @@
       "posted": "2026-12-30",
       "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
       "deadline": "2027-02-05T16:00:00-04:00"
+    },
+    {
+      "notice": "94f03c4d3c9e4c37abb2a24838ca6d18",
+      "title": "KC-46 PISTON ACTUATOR TRUNNION",
+      "posted": "2026-12-30",
+      "agency": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AVIATION OGDEN.DLA  AVIATION AT OGDEN, UT",
+      "deadline": "2027-01-31T10:00:00-07:00"
     },
     {
       "notice": "8c79011233204ded8d62faa660751020",
@@ -681,28 +702,7 @@
       "posted": "2026-12-29",
       "agency": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA MARITIME.DLA MARITIME SHIPYARDS.DLA MARITIME - PUGET SOUND",
       "deadline": "2026-12-31T10:00:00-08:00"
-    },
-    {
-      "notice": "d01d74c7937b402893b1db43aacb69a1",
-      "title": "Janitorial Services, Recruiting Centers, Locations in NH and ME",
-      "posted": "2026-12-29",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION NORTH ATLANTIC.ENDIST NEW ENGLAND.W2SD ENDIST NEW ENGLAND",
-      "deadline": "2027-01-22T14:00:00-05:00"
-    },
-    {
-      "notice": "cfb4d2a1a7d64497bbeac092eeba1262",
-      "title": "Guatemala -  Hybrid Photovoltaic Solar System",
-      "posted": "2026-12-29",
-      "agency": "STATE, DEPARTMENT OF.STATE, DEPARTMENT OF.USEMBASSY GUATEMALA CITY",
-      "deadline": "2027-01-29T17:00:00-05:00"
-    },
-    {
-      "notice": "cf64a9ebc3fc4565a1de6513aa3d49d4",
-      "title": "48--VALVE,GLOBE, IN REPAIR/MODIFICATION OF",
-      "posted": "2026-12-29",
-      "agency": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
-      "deadline": "2027-01-28T16:30:00-04:00"
     }
   ],
-  "checked_at": "2026-12-30T15:08:33+00:00"
+  "checked_at": "2026-12-30T15:20:55+00:00"
 }
