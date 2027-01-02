@@ -1,8 +1,15 @@
 {
-  "from": "2026-12-26",
-  "to": "2027-01-01",
+  "from": "2026-12-27",
+  "to": "2027-01-02",
   "total": 503,
   "records": [
+    {
+      "notice": "56227596131b4f46b6218c6977a53847",
+      "title": "KUNS Wolfpack Cafe Renovation (NAF)",
+      "posted": "2027-01-01",
+      "agency": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.PACIFIC AIR FORCES.FA5215  766 ESS PKP",
+      "deadline": "2027-01-14T08:00:00-10:00"
+    },
     {
       "notice": "ffd60281f7c7436eaec32fa55d3b8aaa",
       "title": "Hurricane Debris Removal - CUGA - NPS",
@@ -695,14 +702,7 @@
       "posted": "2026-12-31",
       "agency": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION SOUTH PACIFIC.ENDIST LOS ANGELES.W075 ENDIST LOS ANGELES",
       "deadline": "2026-12-30T17:00:00-08:00"
-    },
-    {
-      "notice": "02d54e88e6ba4d1696355c69a9e2ba63",
-      "title": "W023-- Northwoods National Cemetery Office Trailer Lease",
-      "posted": "2026-12-31",
-      "agency": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.NATIONAL CEMETERY ADMIN (36C786)",
-      "deadline": "2027-01-06T16:00:00-05:00"
     }
   ],
-  "checked_at": "2027-01-01T21:44:15+00:00"
+  "checked_at": "2027-01-02T17:24:28+00:00"
 }
